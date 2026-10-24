@@ -13,7 +13,7 @@
 <Seo title={t('home.heroText')} description={t('home.heroTagline')} image="/webdeploy-logo.svg" />
 
 <svelte:head>
-	<link rel="preload" as="image" href="/images/neon-ruin-cafe-inwd.webp" fetchpriority="high" />
+	<link rel="preload" as="image" href="/images/neon-cafe-workshop.webp" fetchpriority="high" />
 </svelte:head>
 
 <div class="home-page">
