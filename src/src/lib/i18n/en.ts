@@ -49,8 +49,8 @@ export const en = {
 		ctaContact: 'Contact WebDeploy',
 		serviceSections: {
 			linux: {
-				eyebrow: 'Linux workstations',
-				title: 'Move to Linux with a plan',
+				title: 'Linux workstations',
+				subtitle: 'Move to Linux with a plan',
 				lead: 'We move your team from Windows to Linux workstations without stopping the work: an inventory first, a phased rollout, and support that stays after the switch.',
 				points: [
 					'Software inventory and compatibility check before anything changes',
@@ -61,8 +61,8 @@ export const en = {
 				linkLabel: 'Linux migration'
 			},
 			privacy: {
-				eyebrow: 'Encrypted storage',
-				title: 'Storage that respects your data',
+				title: 'Encrypted storage',
+				subtitle: 'Storage that respects your data',
 				lead: 'Private, encrypted storage and infrastructure designed to keep your business data in your hands, with clear answers about where it lives and who can read it.',
 				points: [
 					'Encryption for data at rest and in transit',
@@ -73,8 +73,8 @@ export const en = {
 				linkLabel: 'Talk to us about storage'
 			},
 			inwd: {
-				eyebrow: 'inwd managed infrastructure',
-				title: 'Managed infrastructure, defined in code',
+				title: 'inwd managed infrastructure',
+				subtitle: 'Managed infrastructure, defined in code',
 				lead: 'inwd treats servers, networks, and deployments as code. Changes go through familiar Git workflows, so every one is reviewed, tracked, and reversible.',
 				points: [
 					'Infrastructure changes through pull requests',

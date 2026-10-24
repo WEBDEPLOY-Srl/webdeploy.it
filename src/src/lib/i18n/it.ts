@@ -49,8 +49,8 @@ export const it = {
 		ctaContact: 'Contatta WebDeploy',
 		serviceSections: {
 			linux: {
-				eyebrow: 'Workstation Linux',
-				title: 'Passa a Linux con un piano',
+				title: 'Workstation Linux',
+				subtitle: 'Passa a Linux con un piano',
 				lead: 'Portiamo il tuo team da Windows a workstation Linux senza fermare il lavoro: prima un inventario, poi un passaggio graduale e un supporto che resta anche dopo.',
 				points: [
 					'Inventario del software e verifica di compatibilità prima di ogni modifica',
@@ -61,8 +61,8 @@ export const it = {
 				linkLabel: 'Migrazione a Linux'
 			},
 			privacy: {
-				eyebrow: 'Archiviazione cifrata',
-				title: 'Archiviazione che rispetta i tuoi dati',
+				title: 'Archiviazione cifrata',
+				subtitle: 'Archiviazione che rispetta i tuoi dati',
 				lead: 'Archiviazione e infrastruttura private e cifrate, pensate per mantenere i dati della tua attività sotto il tuo controllo, con risposte chiare su dove si trovano e chi può leggerli.',
 				points: [
 					'Cifratura dei dati a riposo e in transito',
@@ -73,8 +73,8 @@ export const it = {
 				linkLabel: "Parlaci dell'archiviazione"
 			},
 			inwd: {
-				eyebrow: 'Infrastruttura gestita inwd',
-				title: 'Infrastruttura gestita, definita nel codice',
+				title: 'Infrastruttura gestita inwd',
+				subtitle: 'Infrastruttura gestita, definita nel codice',
 				lead: 'inwd tratta server, reti e rilasci come codice. Le modifiche passano da workflow Git familiari, così ognuna è revisionata, tracciata e reversibile.',
 				points: [
 					'Modifiche all’infrastruttura tramite pull request',

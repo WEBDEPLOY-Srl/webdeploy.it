@@ -50,11 +50,8 @@
 		>
 			<div class="home-container home-service__layout">
 				<div class="home-service__copy">
-					<p class="home-eyebrow">
-						<span class="home-service__index">{String(index + 1).padStart(2, '0')}</span>
-						{t(`home.serviceSections.${service.key}.eyebrow`)}
-					</p>
 					<h3 id="home-service-{service.key}-title">{t(`home.serviceSections.${service.key}.title`)}</h3>
+					<p class="home-service__subtitle">{t(`home.serviceSections.${service.key}.subtitle`)}</p>
 					<p class="home-service__lead">{t(`home.serviceSections.${service.key}.lead`)}</p>
 					<ul class="home-service__points">
 						{#each tObj<string[]>(`home.serviceSections.${service.key}.points`) ?? [] as point}
@@ -134,12 +131,16 @@
 		padding: clamp(4rem, 8vw, 7rem) 0;
 	}
 
-	.home-section__intro {
-		max-width: 42rem;
-	}
 
 	.home-services {
 		padding-bottom: 0;
+	}
+
+	.home-section__intro > p:last-child {
+		margin: 1.25rem 0 0;
+		color: var(--color-text-body);
+		font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+		line-height: 1.7;
 	}
 
 	.home-service {
@@ -160,9 +161,13 @@
 		align-items: center;
 	}
 
-	.home-service__index {
-		margin-right: 0.75rem;
-		color: var(--color-secondary);
+	.home-service__subtitle {
+		margin: 0.75rem 0 0;
+		color: var(--color-primary);
+		font-family: var(--font-display);
+		font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+		line-height: 1.25;
+		text-transform: uppercase;
 	}
 
 	.home-service h3 {
@@ -260,7 +265,6 @@
 		text-transform: uppercase;
 	}
 
-	.home-section__intro > p:last-child,
 	.home-about__copy > p:not(.home-eyebrow),
 	.home-contact p:not(.home-eyebrow) {
 		max-width: 37rem;
