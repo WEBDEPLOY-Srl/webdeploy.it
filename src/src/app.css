@@ -242,12 +242,6 @@ body {
   height: 3rem;
 }
 
-.site-logo__wordmark {
-  font-size: 2.25rem;
-  line-height: 1;
-  letter-spacing: 0.04em;
-}
-
 .site-nav {
   gap: 1.5rem;
 }
@@ -315,10 +309,6 @@ body {
   .site-logo > div img {
     width: 2.5rem;
     height: 2.5rem;
-  }
-
-  .site-logo__wordmark {
-    font-size: 2rem;
   }
 
   .site-logo {

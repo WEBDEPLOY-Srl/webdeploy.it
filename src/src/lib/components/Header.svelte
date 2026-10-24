@@ -176,11 +176,6 @@
                         class="block h-12 w-12"
                     />
                 </div>
-                <span
-                    class="site-logo__wordmark font-display font-bold text-white uppercase group-hover:text-primary transition-colors"
-                >
-                    WebDeploy
-                </span>
             </a>
 
             <!-- Desktop Navigation -->
