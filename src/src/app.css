@@ -323,12 +323,96 @@ body {
 }
 
 .home-preview.retro-grid {
-  background-image: linear-gradient(to right, rgba(0, 240, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
+  background-color: var(--color-background-dark);
+  background-image: url('/images/inwd-circuit.svg');
+  background-repeat: repeat;
+  background-size: 640px 480px;
 }
 
 .home-preview .crt-scanlines {
   display: none;
+}
+
+.home-preview .home-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--color-background-dark);
+  background-image: url('/images/webdeploy-outpost.webp');
+  background-position: 68% center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.home-preview .home-hero::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(5, 10, 16, 0.98) 0%,
+    rgba(5, 10, 16, 0.96) 32%,
+    rgba(5, 10, 16, 0.86) 48%,
+    rgba(5, 10, 16, 0.58) 61%,
+    rgba(5, 10, 16, 0.18) 82%,
+    rgba(5, 10, 16, 0.08) 100%
+  );
+  content: '';
+  pointer-events: none;
+}
+
+.home-preview .home-hero .readable-hero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: min(52rem, calc(100vh - 4.75rem));
+  align-items: center;
+  background: transparent;
+}
+
+.home-preview .home-hero .readable-hero__content {
+  width: 100%;
+}
+
+.home-preview .home-hero__signature {
+  position: relative;
+  z-index: 1;
+}
+
+.home-preview .home-services {
+  background-color: rgba(5, 10, 16, 0.72);
+}
+
+.home-preview .home-contact {
+  background-color: rgba(5, 10, 16, 0.76);
+}
+
+@media (max-width: 639px) {
+  .home-preview .home-hero {
+    background-position: 78% center;
+  }
+
+  .home-preview .home-hero::before {
+    background: linear-gradient(
+      90deg,
+      rgba(5, 10, 16, 0.98) 0%,
+      rgba(5, 10, 16, 0.94) 48%,
+      rgba(5, 10, 16, 0.86) 74%,
+      rgba(5, 10, 16, 0.66) 100%
+    );
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .home-preview .home-hero::before {
+    background: linear-gradient(
+      90deg,
+      rgba(5, 10, 16, 0.98) 0%,
+      rgba(5, 10, 16, 0.96) 50%,
+      rgba(5, 10, 16, 0.86) 74%,
+      rgba(5, 10, 16, 0.68) 100%
+    );
+  }
 }
 
 .home-preview .site-footer a[href^="mailto:"] {

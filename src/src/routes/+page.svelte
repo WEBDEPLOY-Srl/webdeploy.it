@@ -7,39 +7,29 @@
 
 <Seo title={t('home.heroText')} description={t('home.heroTagline')} image="/webdeploy-logo.svg" />
 
-<div class="home-page">
-	<Hero
-		name={t('home.heroName')}
-		text={t('home.heroText')}
-		tagline={t('home.heroTagline')}
-		subtitle={t('home.heroSubtitle')}
-		eyebrow={t('home.heroEyebrow')}
-		readable={true}
-		actions={[
-			{ text: t('home.servicesBtn'), href: '/services', primary: true },
-			{ text: t('home.manifestoBtn'), href: '/developer-manifesto', primary: false }
-		]}
-	/>
+<svelte:head>
+	<link rel="preload" as="image" href="/images/webdeploy-outpost.webp" fetchpriority="high" />
+</svelte:head>
 
-	<section class="home-scene" aria-label={t('home.hqTitle')}>
-		<div class="home-container">
-			<figure class="home-scene__frame">
-				<img
-					src="/images/webdeploy-outpost.webp"
-					alt="A warmly lit outpost with a server rack and bar counter, set among city ruins at sunset."
-					width="1536"
-					height="1024"
-					loading="eager"
-					fetchpriority="high"
-					decoding="async"
-				/>
-				<figcaption class="home-scene__caption">
-					<span>WebDeploy / INWD</span>
-					<a href="/hq/index.html">{t('home.hqTitle')}</a>
-				</figcaption>
-			</figure>
+<div class="home-page">
+	<div class="home-hero">
+		<Hero
+			name={t('home.heroName')}
+			text={t('home.heroText')}
+			tagline={t('home.heroTagline')}
+			subtitle={t('home.heroSubtitle')}
+			eyebrow={t('home.heroEyebrow')}
+			readable={true}
+			actions={[
+				{ text: t('home.servicesBtn'), href: '/services', primary: true },
+				{ text: t('home.manifestoBtn'), href: '/developer-manifesto', primary: false }
+			]}
+		/>
+		<div class="home-hero__signature">
+			<span>WebDeploy / INWD</span>
+			<a href="/hq/index.html">{t('home.hqTitle')}</a>
 		</div>
-	</section>
+	</div>
 
 	<section class="home-section home-services" aria-labelledby="home-services-title">
 		<div class="home-container">
@@ -130,36 +120,27 @@
 		max-width: 42rem;
 	}
 
-	.home-scene__frame {
-		margin: 0;
-		padding: 0.75rem;
-		border: 1px solid rgba(0, 240, 255, 0.32);
-		background: var(--color-background-dark);
-	}
-
-	.home-scene__frame img {
-		display: block;
-		width: 100%;
-		height: auto;
-	}
-
-	.home-scene__caption {
+	.home-hero__signature {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
 		gap: 0.25rem 1rem;
-		padding: 0.45rem 0.25rem 0;
+		width: 100%;
+		max-width: 80rem;
+		margin: -1.25rem auto 0;
+		padding: 0 1rem 1rem;
 		color: var(--color-text-body);
 		font-family: var(--font-mono);
 		font-size: 0.8rem;
 		line-height: 1.5;
 	}
 
-	.home-scene__caption > a {
+	.home-hero__signature > a {
 		display: inline-flex;
 		min-height: 2.75rem;
 		align-items: center;
+		padding-inline: 0.25rem;
 		color: var(--color-primary);
 		font-family: var(--font-mono);
 		font-size: 0.875rem;
@@ -167,13 +148,13 @@
 		text-decoration: none;
 	}
 
-	.home-scene__caption > a:hover {
+	.home-hero__signature > a:hover {
 		color: white;
 		text-decoration: underline;
 		text-underline-offset: 0.25rem;
 	}
 
-	.home-scene__caption > a:focus-visible {
+	.home-hero__signature > a:focus-visible {
 		outline: 2px solid var(--color-primary);
 		outline-offset: 3px;
 	}
@@ -311,6 +292,10 @@
 		.home-container {
 			padding-inline: 1.5rem;
 		}
+
+		.home-hero__signature {
+			padding-inline: 1.5rem;
+		}
 	}
 
 	@media (min-width: 48rem) {
@@ -328,6 +313,10 @@
 
 	@media (min-width: 64rem) {
 		.home-container {
+			padding-inline: 2rem;
+		}
+
+		.home-hero__signature {
 			padding-inline: 2rem;
 		}
 

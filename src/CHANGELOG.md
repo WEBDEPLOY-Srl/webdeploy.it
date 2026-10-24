@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.28.3] - 2026-10-24
+
+### Changed
+- Used the supplied wasteland scene as an immersive homepage background while
+  preserving WebDeploy's cyan/magenta palette and original typography.
+- Replaced the homepage grid with a circuit-board pattern of chips, traces,
+  and connection points.
+
 ## [1.28.2] - 2026-10-24
 
 ### Changed
