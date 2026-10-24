@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://webdeploy.it/totem</loc>
-    <lastmod>2025-12-31</lastmod>
+    <lastmod>2026-10-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -35,7 +35,7 @@
   <!-- News -->
   <url>
     <loc>https://webdeploy.it/news</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-10-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -46,26 +46,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://webdeploy.it/news/open-source-release</loc>
-    <lastmod>2026-04-17</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://webdeploy.it/news/fosdem-2026</loc>
     <lastmod>2026-02-04</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://webdeploy.it/news/impeccable-style-website-transformation</loc>
-    <lastmod>2026-01-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://webdeploy.it/news/new-website-launch</loc>
-    <lastmod>2025-12-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>

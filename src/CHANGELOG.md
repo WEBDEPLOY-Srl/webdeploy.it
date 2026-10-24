@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.28.5] - 2026-10-24
+
+### Changed
+- Replaced the kiosk featured illustration with a lighting-corrected version of
+  the supplied product photograph, with portrait sizing and updated sharing metadata.
+- Kept only FOSDEM 2026 and PHP2Shell news active; moved the other five article
+  sources into `archive/news` and removed their listing and sitemap entries.
+
 ## [1.28.4] - 2026-10-24
 
 ### Changed

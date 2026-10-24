@@ -9,6 +9,8 @@
 		eyebrow?: string;
 		image?: string;
 		imageAlt?: string;
+		imageWidth?: number;
+		imageHeight?: number;
 		readable?: boolean;
 		actions?: Array<{
 			text: string;
@@ -25,6 +27,8 @@
 		eyebrow,
 		image,
 		imageAlt = '',
+		imageWidth = 400,
+		imageHeight = 400,
 		readable = false,
 		actions = []
 	}: Props = $props();
@@ -63,8 +67,8 @@
 					<img
 						src={image}
 						alt={imageAlt}
-						width="400"
-						height="400"
+						width={imageWidth}
+						height={imageHeight}
 						fetchpriority="high"
 						decoding="async"
 					/>
@@ -125,7 +129,7 @@
 					></div>
 					<div class="relative w-full h-full bg-black border-4 border-slate-700 shadow-2xl p-2">
 						<div
-							class="w-full h-full border-2 border-slate-800 bg-surface-dark relative overflow-hidden"
+							class="w-full h-full border-2 border-slate-800 bg-surface-dark relative overflow-hidden flex flex-col"
 						>
 							<div
 								class="h-8 bg-primary text-black flex items-center justify-between px-2 font-mono text-xs uppercase font-bold"
@@ -137,15 +141,15 @@
 									<div class="w-3 h-3 border border-black bg-black"></div>
 								</div>
 							</div>
-							<div class="p-4 flex-1">
+							<div class="flex min-h-0 flex-1 items-center justify-center p-4">
 								<img
 									src={image}
 									alt={imageAlt}
-									width="400"
-									height="400"
+									width={imageWidth}
+									height={imageHeight}
 									fetchpriority="high"
 									decoding="async"
-									class="w-full h-auto object-contain"
+									class="h-auto w-auto max-h-full max-w-full object-contain"
 								/>
 							</div>
 						</div>

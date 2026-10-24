@@ -30,54 +30,12 @@
 			/>
 
 			<NewsCard
-				title={t('news.openSourceRelease.title')}
-				date={t('news.openSourceRelease.date')}
-				image="/open-source-release.jpg"
-				href="/news/open-source-release"
-				description={t('news.openSourceRelease.description')}
-			/>
-
-			<NewsCard
 				title={t('news.fosdem2026.title')}
 				date={t('news.fosdem2026.date')}
 				image="/fosdem-2026.jpg"
 				href="/news/fosdem-2026"
 				description={t('news.fosdem2026.description')}
 			/>
-
-			<NewsCard
-				title={t('news.impeccable.title')}
-				date={t('news.impeccable.date')}
-				image="/news-impeccable.svg"
-				href="/news/impeccable-style-website-transformation"
-				description={t('news.impeccable.description')}
-			/>
-
-			<NewsCard
-				title={t('news.websiteLaunch.title')}
-				date={t('news.websiteLaunch.date')}
-				image="/webdeploy-logo.svg"
-				href="/news/new-website-launch"
-				description={t('news.websiteLaunch.description')}
-			/>
-
-			<!-- Hidden for future publication plan - old projects showcase
-			<NewsCard
-				title={t('news.galleriaPilotta.title')}
-				date={t('news.galleriaPilotta.date')}
-				image="/galleria-pilotta.png"
-				href="/news/galleria-pilotta-interactive-table"
-				description={t('news.galleriaPilotta.description')}
-			/>
-
-			<NewsCard
-				title={t('news.rimini.title')}
-				date={t('news.rimini.date')}
-				image="/rimini.png"
-				href="/news/visit-rimini-with-rimini-xperience"
-				description={t('news.rimini.description')}
-			/>
-			-->
 		</div>
 	</div>
 </div>

@@ -183,7 +183,7 @@ export const it = {
 	// Totem/Kiosk page
 	totem: {
 		heroName: 'Totem interattivo inWD',
-		diagramAlt: 'Schema del totem inWD Kiosk',
+		diagramAlt: 'Totem nero verticale con codice verde sullo schermo',
 		heroTagline: "L'alternativa open source basata su Linux ai sistemi kiosk Windows",
 		requestDemo: 'Richiedi una demo',
 		learnMore: 'Scopri di più',

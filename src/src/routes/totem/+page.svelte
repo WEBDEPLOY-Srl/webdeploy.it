@@ -9,15 +9,17 @@
 <Seo
 	title={t('totem.heroName')}
 	description={t('totem.heroTagline')}
-	image="/inwd-kiosk.svg"
+	image="/images/inwd-kiosk-photo.webp"
 />
 
 <!-- Hero Section -->
 <Hero
 	name={t('totem.heroName')}
 	tagline={t('totem.heroTagline')}
-	image="/inwd-kiosk.svg"
+	image="/images/inwd-kiosk-photo.webp"
 	imageAlt={t('totem.diagramAlt')}
+	imageWidth={898}
+	imageHeight={1752}
 	actions={[
 		{ text: t('totem.requestDemo'), href: 'mailto:info@webdeploy.it', primary: false },
 		{ text: t('totem.learnMore'), href: '#why-linux', primary: true }

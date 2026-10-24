@@ -183,7 +183,7 @@ export const en = {
 	// Totem/Kiosk page
 	totem: {
 		heroName: 'inWD Kiosk',
-		diagramAlt: 'inWD Kiosk diagram',
+		diagramAlt: 'Vertical black kiosk displaying green code on its screen',
 		heroTagline: 'Open Source Linux Alternative to Windows Kiosk Systems',
 		requestDemo: 'Request a Demo',
 		learnMore: 'Learn More',

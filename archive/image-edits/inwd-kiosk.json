@@ -1,0 +1,15 @@
+{
+  "source": "User-provided inwd-kiosk.jpg (original left unchanged)",
+  "sourceDimensions": {
+    "width": 1206,
+    "height": 2353
+  },
+  "method": "Built-in image_gen image editing; selected output converted to WebP",
+  "asset": "src/static/images/inwd-kiosk-photo.webp",
+  "dimensions": {
+    "width": 898,
+    "height": 1752
+  },
+  "firstPassPrompt": "Edit the supplied phone photograph as a conservative photographic retouch for the inWD Kiosk product page. Input image is the edit target, not an inspiration for a new scene. Correct the strong orange/yellow indoor-light cast and uneven exposure: use neutral, believable white balance while retaining the natural warm wood wall; lift shadow detail in the black metal kiosk housing, control screen glare and highlights, reduce phone noise, and apply modest natural sharpening. Keep the real hardware exactly the same: its tall portrait screen, black frame and lower enclosure, proportions, every visible physical feature, placement, surrounding wall and floor, and the existing green falling-code screen content. Do not replace or redesign the screen content, add branding or readable labels, invent missing hardware or a base outside the crop, remove surroundings, or stylize it as an illustration. Preserve the original portrait composition and photographed perspective; only a very small leveling correction if needed. Maintain realistic materials and restrained contrast, not a glossy synthetic product render. Keep the original crop boundaries and aspect ratio close to 1206 by 2353. Return one photorealistic enhanced photograph with an opaque background.",
+  "finalPassPrompt": "Lighting-only photographic correction of Image 1, the ORIGINAL phone photograph. Image 2 is only a guide for neutral white balance and improved exposure; DO NOT copy its composition or invented detail. Produce a pixel-aligned edit of Image 1: preserve its exact camera perspective, skew, crop boundaries, relative margins, black kiosk geometry, frame widths, background wall features, floor, and every existing physical feature. Do not straighten, center, zoom, uncrop, extend or rebuild the kiosk. In the original photo the lower enclosure continues beyond the bottom edge: keep that exact cutoff; do NOT reveal a new bottom panel rim, complete ventilation slots, feet, or any hardware not actually visible in Image 1. Keep the green code screen's original arrangement unchanged. Only neutralize the overly orange light cast, gently lift existing dark detail and tame the washed-out blue screen glare, retaining natural warm wood and realistic contrast. No structural retouch, no new labels or text, no illustration. The result should be unmistakably the same phone photo with improved color and exposure. Preserve original portrait ratio 1206:2353, opaque background."
+}
