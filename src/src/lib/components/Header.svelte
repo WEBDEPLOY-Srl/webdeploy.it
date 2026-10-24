@@ -171,15 +171,15 @@
                     <img
                         src="/webdeploy-icon.png"
                         alt="WebDeploy"
-                        width="32"
-                        height="32"
-                        class="block h-8 w-8"
+                        width="48"
+                        height="48"
+                        class="block h-12 w-12"
                     />
                 </div>
                 <span
                     class="site-logo__wordmark font-display font-bold text-white uppercase group-hover:text-primary transition-colors"
                 >
-                    WebDeploy_
+                    WebDeploy
                 </span>
             </a>
 

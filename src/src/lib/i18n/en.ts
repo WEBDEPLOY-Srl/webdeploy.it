@@ -26,7 +26,7 @@ export const en = {
 		heroText: 'developing greatness',
 		heroSubtitle: 'A look into the Future<void>',
 		heroEyebrow: 'WebDeploy / open source',
-		heroTagline: 'Open source software and infrastructure for teams that want clear, dependable systems.',
+		heroTagline: 'Work and operate with open source software and infrastructure for teams that want clear, dependable systems.',
 		heroImageAlt: 'WebDeploy logo',
 		manifestoBtn: 'Developer Manifesto',
 		systemOnline: 'System Online',

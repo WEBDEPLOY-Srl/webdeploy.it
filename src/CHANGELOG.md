@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.28.4] - 2026-10-24
+
+### Changed
+- Enlarged the header logo and removed the wordmark's trailing underscore.
+- Updated the homepage hero description and removed the small hero labels.
+- Reorganized the homepage services into an introduction and service rows.
+- Disabled the homepage circuit background while keeping the scene backdrop.
+- Moved Interactive WebDeploy HQ into `archive/interactive-hq`, outside the
+  published website, with restoration instructions.
+
 ## [1.28.3] - 2026-10-24
 
 ### Changed

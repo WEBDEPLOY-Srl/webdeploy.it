@@ -18,50 +18,53 @@
 			text={t('home.heroText')}
 			tagline={t('home.heroTagline')}
 			subtitle={t('home.heroSubtitle')}
-			eyebrow={t('home.heroEyebrow')}
 			readable={true}
 			actions={[
 				{ text: t('home.servicesBtn'), href: '/services', primary: true },
 				{ text: t('home.manifestoBtn'), href: '/developer-manifesto', primary: false }
 			]}
 		/>
-		<div class="home-hero__signature">
-			<span>WebDeploy / INWD</span>
-			<a href="/hq/index.html">{t('home.hqTitle')}</a>
-		</div>
 	</div>
 
 	<section class="home-section home-services" aria-labelledby="home-services-title">
-		<div class="home-container">
+		<div class="home-container home-services__layout">
 			<div class="home-section__intro">
 				<p class="home-eyebrow">{t('home.servicesEyebrow')}</p>
 				<h2 id="home-services-title">{t('home.servicesTitle')}</h2>
 				<p>{t('home.servicesDescription')}</p>
 			</div>
-			<div class="home-features">
-				<FeatureCard
-					title={t('home.features.linux.title')}
-					details={t('home.features.linux.details')}
-					iconSrc="/icon-linux.svg"
-					readable={true}
-					href="/services#linux"
-					linkLabel={t('home.features.linux.linkLabel')}
-				/>
-				<FeatureCard
-					title={t('home.features.privacy.title')}
-					details={t('home.features.privacy.details')}
-					iconSrc="/icon-privacy.svg"
-					readable={true}
-				/>
-				<FeatureCard
-					title={t('home.features.inwd.title')}
-					details={t('home.features.inwd.details')}
-					iconSrc="/icon-inwd.svg"
-					readable={true}
-					href="/services#inwd"
-					linkLabel={t('home.features.inwd.linkLabel')}
-				/>
-			</div>
+			<ul class="home-service-directory">
+				<li>
+					<FeatureCard
+						title={t('home.features.linux.title')}
+						details={t('home.features.linux.details')}
+						iconSrc="/icon-linux.svg"
+						readable={true}
+						href="/services#linux"
+						linkLabel={t('home.features.linux.linkLabel')}
+					/>
+				</li>
+				<li>
+					<FeatureCard
+						title={t('home.features.privacy.title')}
+						details={t('home.features.privacy.details')}
+						iconSrc="/icon-privacy.svg"
+						readable={true}
+						href="/contacts"
+						linkLabel={t('home.ctaContact')}
+					/>
+				</li>
+				<li>
+					<FeatureCard
+						title={t('home.features.inwd.title')}
+						details={t('home.features.inwd.details')}
+						iconSrc="/icon-inwd.svg"
+						readable={true}
+						href="/services#inwd"
+						linkLabel={t('home.features.inwd.linkLabel')}
+					/>
+				</li>
+			</ul>
 		</div>
 	</section>
 
@@ -120,43 +123,16 @@
 		max-width: 42rem;
 	}
 
-	.home-hero__signature {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.25rem 1rem;
-		width: 100%;
-		max-width: 80rem;
-		margin: -1.25rem auto 0;
-		padding: 0 1rem 1rem;
-		color: var(--color-text-body);
-		font-family: var(--font-mono);
-		font-size: 0.8rem;
-		line-height: 1.5;
+	.home-services__layout {
+		display: grid;
+		gap: 2.5rem;
 	}
 
-	.home-hero__signature > a {
-		display: inline-flex;
-		min-height: 2.75rem;
-		align-items: center;
-		padding-inline: 0.25rem;
-		color: var(--color-primary);
-		font-family: var(--font-mono);
-		font-size: 0.875rem;
-		line-height: 1.5;
-		text-decoration: none;
-	}
-
-	.home-hero__signature > a:hover {
-		color: white;
-		text-decoration: underline;
-		text-underline-offset: 0.25rem;
-	}
-
-	.home-hero__signature > a:focus-visible {
-		outline: 2px solid var(--color-primary);
-		outline-offset: 3px;
+	.home-service-directory {
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
 
 	.home-eyebrow {
@@ -189,12 +165,6 @@
 		color: var(--color-text-body);
 		font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
 		line-height: 1.7;
-	}
-
-	.home-features {
-		display: grid;
-		gap: 2.5rem;
-		margin-top: clamp(2.5rem, 5vw, 4rem);
 	}
 
 	.home-about {
@@ -292,18 +262,9 @@
 		.home-container {
 			padding-inline: 1.5rem;
 		}
-
-		.home-hero__signature {
-			padding-inline: 1.5rem;
-		}
 	}
 
 	@media (min-width: 48rem) {
-		.home-features {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			gap: 2rem;
-		}
-
 		.home-contact__content {
 			flex-direction: row;
 			align-items: end;
@@ -316,8 +277,10 @@
 			padding-inline: 2rem;
 		}
 
-		.home-hero__signature {
-			padding-inline: 2rem;
+		.home-services__layout {
+			grid-template-columns: minmax(16rem, 0.7fr) minmax(0, 1.3fr);
+			gap: clamp(2rem, 5vw, 5rem);
+			align-items: start;
 		}
 
 		.home-about__content {
