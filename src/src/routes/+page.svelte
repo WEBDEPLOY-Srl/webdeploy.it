@@ -46,6 +46,7 @@
 			id="home-service-{service.key}"
 			class="home-service"
 			class:home-service--alt={index % 2 === 1}
+			class:home-service--last={index === services.length - 1}
 			aria-labelledby="home-service-{service.key}-title"
 		>
 			<div class="home-container home-service__layout">
@@ -58,8 +59,8 @@
 							<li>{point}</li>
 						{/each}
 					</ul>
-					<a href={service.href} class="home-service__link">
-						{t(`home.serviceSections.${service.key}.linkLabel`)} <span aria-hidden="true">→</span>
+					<a href={service.href} class="home-service__link btn-cta-primary">
+						{t(`home.serviceSections.${service.key}.linkLabel`)}
 					</a>
 				</div>
 				<figure class="home-service__visual" class:home-service__visual--diagram={service.diagram}>
@@ -143,16 +144,26 @@
 		line-height: 1.7;
 	}
 
+	/* Matches the kiosk page call-to-action band. */
 	.home-service {
-		padding: clamp(3.5rem, 7vw, 6rem) 0;
+		position: relative;
+		padding: 5rem 0;
+		background: var(--color-secondary);
+		color: black;
 	}
 
-	.home-service + .home-service {
-		border-top: 1px solid rgba(0, 240, 255, 0.12);
+	.home-service::before {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 0.5rem;
+		background: rgba(0, 240, 255, 0.5);
+		content: '';
 	}
 
-	.home-service--alt {
-		background: rgba(14, 22, 33, 0.68);
+	.home-service--last {
+		border-bottom: 0.5rem solid rgba(0, 240, 255, 0.5);
 	}
 
 	.home-service__layout {
@@ -161,36 +172,43 @@
 		align-items: center;
 	}
 
-	.home-service__subtitle {
-		margin: 0.75rem 0 0;
-		color: var(--color-primary);
+	.home-service h3 {
+		margin: 0;
+		color: black;
 		font-family: var(--font-display);
-		font-size: clamp(1.25rem, 2.2vw, 1.625rem);
-		line-height: 1.25;
+		font-size: 2.25rem;
+		font-weight: 400;
+		line-height: 1.1;
 		text-transform: uppercase;
 	}
 
-	.home-service h3 {
-		margin: 0;
-		color: white;
-		font-family: var(--font-display);
-		font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-		font-weight: 400;
-		line-height: 1.12;
+	.home-service__subtitle {
+		margin: 0.75rem 0 0;
+		color: black;
+		font-family: var(--font-mono);
+		font-size: 1.125rem;
+		font-weight: 700;
+		line-height: 1.5;
 		text-transform: uppercase;
+	}
+
+	.home-service__lead,
+	.home-service__points li {
+		color: rgba(0, 0, 0, 0.8);
+		font-family: var(--font-mono);
+		font-size: 1.125rem;
+		font-weight: 700;
+		line-height: 1.55;
 	}
 
 	.home-service__lead {
 		max-width: 37rem;
-		margin: 1.25rem 0 0;
-		color: var(--color-text-body);
-		font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
-		line-height: 1.7;
+		margin: 1.5rem 0 0;
 	}
 
 	.home-service__points {
 		display: grid;
-		gap: 0.75rem;
+		gap: 0.5rem;
 		max-width: 37rem;
 		margin: 1.5rem 0 0;
 		padding: 0;
@@ -200,19 +218,33 @@
 	.home-service__points li {
 		position: relative;
 		padding-left: 1.5rem;
-		color: var(--color-text-body);
-		font-size: 1rem;
-		line-height: 1.6;
 	}
 
 	.home-service__points li::before {
 		position: absolute;
-		top: 0.6em;
+		top: 0.7em;
 		left: 0;
 		width: 0.5rem;
 		height: 0.5rem;
-		background: var(--color-primary);
+		background: black;
 		content: '';
+	}
+
+	.home-service__link {
+		display: inline-block;
+		margin-top: 2.5rem;
+		padding: 1rem 2.5rem;
+		font-family: var(--font-mono);
+		font-size: 1.125rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-decoration: none;
+		text-transform: uppercase;
+	}
+
+	.home-service__link:focus-visible {
+		outline: 2px solid black;
+		outline-offset: 4px;
 	}
 
 	.home-service__visual {
@@ -222,10 +254,9 @@
 		max-width: 31rem;
 		aspect-ratio: 4 / 3;
 		margin: 0;
-		border: 1px solid rgba(0, 240, 255, 0.32);
-		background:
-			radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.12), transparent 65%),
-			var(--color-background-dark);
+		border: 2px solid black;
+		background: var(--color-background-dark);
+		box-shadow: 8px 8px 0 0 rgba(255, 255, 255, 0.5);
 	}
 
 	.home-service__visual img {
@@ -299,8 +330,7 @@
 		height: auto;
 	}
 
-	.home-about__copy > a,
-	.home-service__link {
+	.home-about__copy > a {
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.75rem;
@@ -313,15 +343,13 @@
 		text-decoration: none;
 	}
 
-	.home-about__copy > a:hover,
-	.home-service__link:hover {
+	.home-about__copy > a:hover {
 		color: white;
 		text-decoration: underline;
 		text-underline-offset: 0.25rem;
 	}
 
 	.home-about__copy > a:focus-visible,
-	.home-service__link:focus-visible,
 	.home-contact__action:focus-visible {
 		outline: 2px solid var(--color-primary);
 		outline-offset: 3px;
@@ -369,6 +397,10 @@
 	}
 
 	@media (min-width: 40rem) {
+		.home-service h3 {
+			font-size: 3rem;
+		}
+
 		.home-container {
 			padding-inline: 1.5rem;
 		}
