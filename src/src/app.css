@@ -4,6 +4,24 @@
    FONTS: Self-hosted @font-face definitions
    ========================================== */
 
+/* Noto Sans - Regular (400) */
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/noto-sans-400-latin.woff') format('woff');
+}
+
+/* Noto Sans - Bold (700) */
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/noto-sans-700-latin.woff') format('woff');
+}
+
 /* Space Mono - Regular (400) */
 @font-face {
   font-family: 'Space Mono';
@@ -319,33 +337,128 @@ body {
 /* Homepage reading mode keeps the site's palette and display face while making
    navigation, supporting copy, and controls easier to scan. */
 .home-preview {
-  --home-rule: rgba(148, 163, 184, 0.34);
+  --home-ink: #101820;
+  --home-steel: #1c2b36;
+  --home-light: #f2e5cc;
+  --home-amber: #f1b55b;
+  --home-muted: #b8bbb2;
+  --home-cyan: #7ec6cc;
+  --home-font-reading: 'Noto Sans', sans-serif;
+  --home-rule: rgba(184, 187, 178, 0.3);
+  background-color: var(--home-ink);
+  color-scheme: dark;
+  scrollbar-color: var(--home-amber) var(--home-ink);
 }
 
 .home-preview.retro-grid {
-  background-image: linear-gradient(to right, rgba(0, 240, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
+  background-color: var(--home-ink);
+  background-image: none;
 }
 
 .home-preview .crt-scanlines {
   display: none;
 }
 
+.home-preview .site-header {
+  --home-rule: rgba(184, 187, 178, 0.3);
+  border-bottom-color: var(--home-rule);
+  background-color: rgba(28, 43, 54, 0.98);
+  backdrop-filter: none;
+}
+
+.home-preview .site-logo > div {
+  border-color: var(--home-amber);
+}
+
+.home-preview .site-logo:hover > div {
+  background-color: var(--home-amber);
+}
+
+.home-preview .site-logo__wordmark {
+  color: var(--home-light);
+}
+
+.home-preview .site-logo:hover .site-logo__wordmark {
+  color: var(--home-amber);
+}
+
+.home-preview .site-nav > a,
+.home-preview .site-nav button,
+.home-preview .site-mobile-nav a,
+.home-preview .site-nav .dropdown-menu a {
+  color: var(--home-light);
+  font-family: var(--home-font-reading);
+}
+
+.home-preview .site-nav > a:hover,
+.home-preview .site-nav button:hover,
+.home-preview .site-mobile-nav a:hover,
+.home-preview .site-nav .dropdown-menu a:hover {
+  color: var(--home-amber);
+}
+
+.home-preview .site-nav .dropdown-menu,
+.home-preview .site-mobile-nav {
+  border-color: var(--home-rule);
+  background-color: var(--home-steel);
+}
+
+.home-preview .site-nav .dropdown-menu a:hover,
+.home-preview .site-mobile-nav a:hover {
+  background-color: rgba(241, 181, 91, 0.1);
+}
+
+.home-preview .header-control {
+  border-color: var(--home-amber);
+  color: var(--home-amber);
+  font-family: var(--home-font-reading);
+}
+
+.home-preview .header-control:hover {
+  background-color: var(--home-amber);
+  color: var(--home-ink);
+}
+
+.home-preview :is(a, button):focus-visible {
+  outline: 3px solid var(--home-amber);
+  outline-offset: 3px;
+}
+
+.home-preview .home-directory :is(a, button):focus-visible,
+.home-preview .home-contact :is(a, button):focus-visible {
+  outline-color: var(--home-ink);
+}
+
+.home-preview *::selection {
+  background-color: var(--home-amber);
+  color: var(--home-ink);
+}
+
 .home-preview .site-footer a:hover {
-  color: var(--color-primary);
+  color: var(--home-amber);
+}
+
+.home-preview .site-footer a[href^="mailto:"] {
+  border-color: var(--home-rule);
+  color: var(--home-muted);
+}
+
+.home-preview .site-footer a[href^="mailto:"]:hover {
+  color: var(--home-amber);
 }
 
 .home-preview .site-footer {
   border-top: 1px solid var(--home-rule);
+  background-color: var(--home-steel);
 }
 
 .home-preview .site-footer__description,
 .home-preview .site-footer__links,
 .home-preview .site-footer__links a {
-  font-family: var(--font-reading);
+  font-family: var(--home-font-reading);
   font-size: 1rem;
   line-height: 1.55;
-  color: var(--color-text-body);
+  color: var(--home-muted);
 }
 
 .home-preview .site-footer h4 {
@@ -356,6 +469,7 @@ body {
   font-weight: 400;
   letter-spacing: normal;
   text-transform: uppercase;
+  color: var(--home-light);
 }
 
 .home-preview .site-footer__legal {
@@ -363,12 +477,13 @@ body {
   font-family: var(--font-reading);
   font-size: 0.875rem;
   line-height: 1.5;
-  color: var(--color-text-body);
+  color: var(--home-muted);
 }
 
 .home-preview .home-consent {
   border-color: var(--home-rule);
   box-shadow: none;
+  background-color: var(--home-steel);
 }
 
 .home-preview .home-consent:hover {
@@ -377,8 +492,8 @@ body {
 }
 
 .home-preview .home-consent p {
-  font-family: var(--font-reading);
-  color: var(--color-text-body);
+  font-family: var(--home-font-reading);
+  color: var(--home-light);
 }
 
 .home-preview .home-consent p:first-child {
@@ -386,13 +501,45 @@ body {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: none;
-  color: var(--color-primary);
+  color: var(--home-amber);
 }
 
 .home-preview .home-consent button {
   min-height: 2.75rem;
-  font-family: var(--font-reading);
+  font-family: var(--home-font-reading);
   font-size: 0.875rem;
+}
+
+.home-preview .home-consent .btn-retro-secondary {
+  border-color: var(--home-rule);
+  color: var(--home-light);
+  box-shadow: none;
+}
+
+.home-preview .home-consent .btn-retro-secondary:hover {
+  background-color: var(--home-steel);
+  color: var(--home-amber);
+  box-shadow: none;
+  transform: none;
+}
+
+.home-preview .home-consent .btn-retro-primary {
+  border-color: var(--home-amber);
+  color: var(--home-amber);
+  box-shadow: none;
+}
+
+.home-preview .home-consent .btn-retro-primary:hover {
+  background-color: var(--home-amber);
+  color: var(--home-ink);
+  box-shadow: none;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-preview * {
+    scroll-behavior: auto !important;
+  }
 }
 
 /* CRT scanlines effect */

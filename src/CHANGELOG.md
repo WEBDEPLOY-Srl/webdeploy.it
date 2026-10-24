@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.28.1] - 2026-10-24
+
+### Changed
+- Restyled the homepage as a WebDeploy workshop in the INWD world, using the
+  supplied wasteland bar artwork, warm amber accents, and a service directory.
+- Kept the interactive HQ available through a direct link from the homepage.
+
 ## [1.28.0] - 2026-10-22
 
 ### Added
