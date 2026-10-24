@@ -47,20 +47,51 @@ export const it = {
 		ctaTitle: 'Iniziamo con una conversazione',
 		ctaDescription: 'Raccontaci a cosa stai lavorando e dove ti serve un partner affidabile.',
 		ctaContact: 'Contatta WebDeploy',
-		features: {
+		tux: {
+			eyebrow: 'Liberati',
+			title: 'Fuori dalla finestra',
+			description: 'Tux non ha aspettato il prossimo aggiornamento forzato. Quando il tuo team è pronto a lasciarsi Windows alle spalle, pianifichiamo il passaggio e restiamo anche dopo.',
+			canvasLabel: 'Animazione: Tux, il pinguino di Linux, sfonda una finestra di vetro e si allontana sorridendo.',
+			replay: 'Riguarda',
+			play: "Avvia l'animazione"
+		},
+		serviceSections: {
 			linux: {
+				eyebrow: 'Workstation Linux',
 				title: 'Passa a Linux con un piano',
-				details: 'Migrazione e supporto per workstation Linux stabili, utili e sotto il tuo controllo.',
+				lead: 'Portiamo il tuo team da Windows a workstation Linux senza fermare il lavoro: prima un inventario, poi un passaggio graduale e un supporto che resta anche dopo.',
+				points: [
+					'Inventario del software e verifica di compatibilità prima di ogni modifica',
+					'Passaggio graduale che conserva dati, profili e impostazioni',
+					'Formazione costruita su come lavora davvero ogni team',
+					'Gestione continua, aggiornamenti e aiuto quando qualcosa si rompe'
+				],
 				linkLabel: 'Migrazione a Linux'
 			},
 			privacy: {
+				eyebrow: 'Archiviazione cifrata',
 				title: 'Archiviazione che rispetta i tuoi dati',
-				details: 'Archiviazione e infrastruttura private e cifrate, pensate per mantenere i dati della tua attività sotto il tuo controllo.'
+				lead: 'Archiviazione e infrastruttura private e cifrate, pensate per mantenere i dati della tua attività sotto il tuo controllo, con risposte chiare su dove si trovano e chi può leggerli.',
+				points: [
+					'Cifratura dei dati a riposo e in transito',
+					'Software open source, senza vincoli proprietari',
+					'Accessi decisi da te, verificati e documentati',
+					'Backup pianificati in base a come devi ripristinare'
+				],
+				linkLabel: "Parlaci dell'archiviazione"
 			},
 			inwd: {
+				eyebrow: 'Infrastruttura gestita inwd',
 				title: 'Infrastruttura gestita, definita nel codice',
-				details: 'Workflow Git familiari per rendere le modifiche all’infrastruttura visibili, ripetibili e più semplici da gestire.',
-				linkLabel: 'Infrastruttura gestita'
+				lead: 'inwd tratta server, reti e rilasci come codice. Le modifiche passano da workflow Git familiari, così ognuna è revisionata, tracciata e reversibile.',
+				points: [
+					'Modifiche all’infrastruttura tramite pull request',
+					'Ritorno a qualsiasi stato precedente dalla cronologia Git',
+					'Strumenti open source e processi trasparenti',
+					'Monitoraggio con avvisi proattivi'
+				],
+				linkLabel: 'Infrastruttura gestita',
+				imageAlt: 'Diagramma dell’infrastruttura inwd: rack di server collegati a un hub di orchestrazione gestito da Git e riga di comando'
 			}
 		}
 	},

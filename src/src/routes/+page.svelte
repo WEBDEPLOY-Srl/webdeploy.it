@@ -1,8 +1,14 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
+	import { t, tObj } from '$lib/i18n';
 	import Hero from '$lib/components/Hero.svelte';
-	import FeatureCard from '$lib/components/FeatureCard.svelte';
 	import Seo from '$lib/components/Seo.svelte';
+	import TuxBreakout from '$lib/components/TuxBreakout.svelte';
+
+	const services = [
+		{ key: 'linux', href: '/services#linux', image: '/icon-linux.svg', diagram: false },
+		{ key: 'privacy', href: '/contacts', image: '/icon-privacy.svg', diagram: false },
+		{ key: 'inwd', href: '/services#inwd', image: '/inwd-infra.svg', diagram: true }
+	];
 </script>
 
 <Seo title={t('home.heroText')} description={t('home.heroTagline')} image="/webdeploy-logo.svg" />
@@ -26,47 +32,68 @@
 		/>
 	</div>
 
+	<section class="home-section home-tux" aria-labelledby="home-tux-title">
+		<div class="home-container home-tux__layout">
+			<div class="home-tux__copy">
+				<p class="home-eyebrow">{t('home.tux.eyebrow')}</p>
+				<h2 id="home-tux-title">{t('home.tux.title')}</h2>
+				<p>{t('home.tux.description')}</p>
+			</div>
+			<TuxBreakout />
+		</div>
+	</section>
+
 	<section class="home-section home-services" aria-labelledby="home-services-title">
-		<div class="home-container home-services__layout">
+		<div class="home-container">
 			<div class="home-section__intro">
 				<p class="home-eyebrow">{t('home.servicesEyebrow')}</p>
 				<h2 id="home-services-title">{t('home.servicesTitle')}</h2>
 				<p>{t('home.servicesDescription')}</p>
 			</div>
-			<ul class="home-service-directory">
-				<li>
-					<FeatureCard
-						title={t('home.features.linux.title')}
-						details={t('home.features.linux.details')}
-						iconSrc="/icon-linux.svg"
-						readable={true}
-						href="/services#linux"
-						linkLabel={t('home.features.linux.linkLabel')}
-					/>
-				</li>
-				<li>
-					<FeatureCard
-						title={t('home.features.privacy.title')}
-						details={t('home.features.privacy.details')}
-						iconSrc="/icon-privacy.svg"
-						readable={true}
-						href="/contacts"
-						linkLabel={t('home.ctaContact')}
-					/>
-				</li>
-				<li>
-					<FeatureCard
-						title={t('home.features.inwd.title')}
-						details={t('home.features.inwd.details')}
-						iconSrc="/icon-inwd.svg"
-						readable={true}
-						href="/services#inwd"
-						linkLabel={t('home.features.inwd.linkLabel')}
-					/>
-				</li>
-			</ul>
 		</div>
 	</section>
+
+	{#each services as service, index (service.key)}
+		<section
+			id="home-service-{service.key}"
+			class="home-service"
+			class:home-service--alt={index % 2 === 1}
+			aria-labelledby="home-service-{service.key}-title"
+		>
+			<div class="home-container home-service__layout">
+				<div class="home-service__copy">
+					<p class="home-eyebrow">
+						<span class="home-service__index">{String(index + 1).padStart(2, '0')}</span>
+						{t(`home.serviceSections.${service.key}.eyebrow`)}
+					</p>
+					<h3 id="home-service-{service.key}-title">{t(`home.serviceSections.${service.key}.title`)}</h3>
+					<p class="home-service__lead">{t(`home.serviceSections.${service.key}.lead`)}</p>
+					<ul class="home-service__points">
+						{#each tObj<string[]>(`home.serviceSections.${service.key}.points`) ?? [] as point}
+							<li>{point}</li>
+						{/each}
+					</ul>
+					<a href={service.href} class="home-service__link">
+						{t(`home.serviceSections.${service.key}.linkLabel`)} <span aria-hidden="true">→</span>
+					</a>
+				</div>
+				<figure class="home-service__visual" class:home-service__visual--diagram={service.diagram}>
+					{#if service.diagram}
+						<img
+							src={service.image}
+							alt={t(`home.serviceSections.${service.key}.imageAlt`)}
+							width="800"
+							height="400"
+							loading="lazy"
+							decoding="async"
+						/>
+					{:else}
+						<img src={service.image} alt="" width="160" height="160" loading="lazy" decoding="async" />
+					{/if}
+				</figure>
+			</div>
+		</section>
+	{/each}
 
 	<section class="home-section home-about" aria-labelledby="home-about-title">
 		<div class="home-container home-about__content">
@@ -123,16 +150,115 @@
 		max-width: 42rem;
 	}
 
-	.home-services__layout {
-		display: grid;
-		gap: 2.5rem;
+	.home-tux {
+		border-block: 1px solid rgba(0, 240, 255, 0.18);
+		background: rgba(14, 22, 33, 0.68);
 	}
 
-	.home-service-directory {
-		min-width: 0;
+	.home-tux__layout {
+		display: grid;
+		gap: clamp(2rem, 5vw, 4rem);
+		align-items: center;
+	}
+
+	.home-services {
+		padding-bottom: 0;
+	}
+
+	.home-service {
+		padding: clamp(3.5rem, 7vw, 6rem) 0;
+	}
+
+	.home-service + .home-service {
+		border-top: 1px solid rgba(0, 240, 255, 0.12);
+	}
+
+	.home-service--alt {
+		background: rgba(14, 22, 33, 0.68);
+	}
+
+	.home-service__layout {
+		display: grid;
+		gap: clamp(2rem, 5vw, 4rem);
+		align-items: center;
+	}
+
+	.home-service__index {
+		margin-right: 0.75rem;
+		color: var(--color-secondary);
+	}
+
+	.home-service h3 {
 		margin: 0;
+		color: white;
+		font-family: var(--font-display);
+		font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+		font-weight: 400;
+		line-height: 1.12;
+		text-transform: uppercase;
+	}
+
+	.home-service__lead {
+		max-width: 37rem;
+		margin: 1.25rem 0 0;
+		color: var(--color-text-body);
+		font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+		line-height: 1.7;
+	}
+
+	.home-service__points {
+		display: grid;
+		gap: 0.75rem;
+		max-width: 37rem;
+		margin: 1.5rem 0 0;
 		padding: 0;
 		list-style: none;
+	}
+
+	.home-service__points li {
+		position: relative;
+		padding-left: 1.5rem;
+		color: var(--color-text-body);
+		font-size: 1rem;
+		line-height: 1.6;
+	}
+
+	.home-service__points li::before {
+		position: absolute;
+		top: 0.6em;
+		left: 0;
+		width: 0.5rem;
+		height: 0.5rem;
+		background: var(--color-primary);
+		content: '';
+	}
+
+	.home-service__visual {
+		display: grid;
+		place-items: center;
+		width: 100%;
+		max-width: 31rem;
+		aspect-ratio: 4 / 3;
+		margin: 0;
+		border: 1px solid rgba(0, 240, 255, 0.32);
+		background:
+			radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.12), transparent 65%),
+			var(--color-background-dark);
+	}
+
+	.home-service__visual img {
+		width: clamp(6rem, 30%, 10rem);
+		height: auto;
+	}
+
+	.home-service__visual--diagram {
+		aspect-ratio: auto;
+		padding: 0.75rem;
+	}
+
+	.home-service__visual--diagram img {
+		display: block;
+		width: 100%;
 	}
 
 	.home-eyebrow {
@@ -158,6 +284,7 @@
 	}
 
 	.home-section__intro > p:last-child,
+	.home-tux__copy > p:not(.home-eyebrow),
 	.home-about__copy > p:not(.home-eyebrow),
 	.home-contact p:not(.home-eyebrow) {
 		max-width: 37rem;
@@ -192,7 +319,8 @@
 		height: auto;
 	}
 
-	.home-about__copy > a {
+	.home-about__copy > a,
+	.home-service__link {
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.75rem;
@@ -205,13 +333,15 @@
 		text-decoration: none;
 	}
 
-	.home-about__copy > a:hover {
+	.home-about__copy > a:hover,
+	.home-service__link:hover {
 		color: white;
 		text-decoration: underline;
 		text-underline-offset: 0.25rem;
 	}
 
 	.home-about__copy > a:focus-visible,
+	.home-service__link:focus-visible,
 	.home-contact__action:focus-visible {
 		outline: 2px solid var(--color-primary);
 		outline-offset: 3px;
@@ -277,10 +407,24 @@
 			padding-inline: 2rem;
 		}
 
-		.home-services__layout {
-			grid-template-columns: minmax(16rem, 0.7fr) minmax(0, 1.3fr);
-			gap: clamp(2rem, 5vw, 5rem);
-			align-items: start;
+		.home-tux__layout {
+			grid-template-columns: minmax(16rem, 0.75fr) minmax(0, 1.25fr);
+		}
+
+		.home-service__layout {
+			grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+		}
+
+		.home-service__visual {
+			justify-self: end;
+		}
+
+		.home-service--alt .home-service__copy {
+			order: 2;
+		}
+
+		.home-service--alt .home-service__visual {
+			justify-self: start;
 		}
 
 		.home-about__content {

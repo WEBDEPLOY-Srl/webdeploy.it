@@ -47,20 +47,51 @@ export const en = {
 		ctaTitle: 'Start with a conversation',
 		ctaDescription: 'Tell us what you are working on and where you need a dependable partner.',
 		ctaContact: 'Contact WebDeploy',
-		features: {
+		tux: {
+			eyebrow: 'Break free',
+			title: 'Out through the window',
+			description: 'Tux did not wait for the next forced update. When your team is ready to leave Windows behind, we plan the move and stay for what comes after.',
+			canvasLabel: 'Animation: Tux, the Linux penguin, breaks through a glass window and waddles away smiling.',
+			replay: 'Replay',
+			play: 'Play animation'
+		},
+		serviceSections: {
 			linux: {
+				eyebrow: 'Linux workstations',
 				title: 'Move to Linux with a plan',
-				details: 'Migration and support for Linux workstations that stay stable, useful, and under your control.',
+				lead: 'We move your team from Windows to Linux workstations without stopping the work: an inventory first, a phased rollout, and support that stays after the switch.',
+				points: [
+					'Software inventory and compatibility check before anything changes',
+					'Phased rollout that carries over data, profiles, and settings',
+					'Training shaped around how each team actually works',
+					'Ongoing management, updates, and help when something breaks'
+				],
 				linkLabel: 'Linux migration'
 			},
 			privacy: {
+				eyebrow: 'Encrypted storage',
 				title: 'Storage that respects your data',
-				details: 'Private, encrypted storage and infrastructure designed to keep your business data in your hands.'
+				lead: 'Private, encrypted storage and infrastructure designed to keep your business data in your hands, with clear answers about where it lives and who can read it.',
+				points: [
+					'Encryption for data at rest and in transit',
+					'Open source software, with no proprietary lock-in',
+					'Access you decide, reviewed and documented',
+					'Backups planned around how you need to recover'
+				],
+				linkLabel: 'Talk to us about storage'
 			},
 			inwd: {
+				eyebrow: 'inwd managed infrastructure',
 				title: 'Managed infrastructure, defined in code',
-				details: 'Use familiar Git workflows to make infrastructure changes visible, repeatable, and easier to manage.',
-				linkLabel: 'Managed infrastructure'
+				lead: 'inwd treats servers, networks, and deployments as code. Changes go through familiar Git workflows, so every one is reviewed, tracked, and reversible.',
+				points: [
+					'Infrastructure changes through pull requests',
+					'Rollback to any earlier state from Git history',
+					'Open source tools and transparent processes',
+					'Monitoring with proactive alerts'
+				],
+				linkLabel: 'Managed infrastructure',
+				imageAlt: 'inwd infrastructure diagram: server racks linked to an orchestration hub driven from Git and the command line'
 			}
 		}
 	},
