@@ -2,7 +2,6 @@
 	import { t, tObj } from '$lib/i18n';
 	import Hero from '$lib/components/Hero.svelte';
 	import Seo from '$lib/components/Seo.svelte';
-	import TuxBreakout from '$lib/components/TuxBreakout.svelte';
 
 	const services = [
 		{ key: 'linux', href: '/services#linux', image: '/icon-linux.svg', diagram: false },
@@ -31,17 +30,6 @@
 			]}
 		/>
 	</div>
-
-	<section class="home-section home-tux" aria-labelledby="home-tux-title">
-		<div class="home-container home-tux__layout">
-			<div class="home-tux__copy">
-				<p class="home-eyebrow">{t('home.tux.eyebrow')}</p>
-				<h2 id="home-tux-title">{t('home.tux.title')}</h2>
-				<p>{t('home.tux.description')}</p>
-			</div>
-			<TuxBreakout />
-		</div>
-	</section>
 
 	<section class="home-section home-services" aria-labelledby="home-services-title">
 		<div class="home-container">
@@ -148,17 +136,6 @@
 
 	.home-section__intro {
 		max-width: 42rem;
-	}
-
-	.home-tux {
-		border-block: 1px solid rgba(0, 240, 255, 0.18);
-		background: rgba(14, 22, 33, 0.68);
-	}
-
-	.home-tux__layout {
-		display: grid;
-		gap: clamp(2rem, 5vw, 4rem);
-		align-items: center;
 	}
 
 	.home-services {
@@ -284,7 +261,6 @@
 	}
 
 	.home-section__intro > p:last-child,
-	.home-tux__copy > p:not(.home-eyebrow),
 	.home-about__copy > p:not(.home-eyebrow),
 	.home-contact p:not(.home-eyebrow) {
 		max-width: 37rem;
@@ -405,10 +381,6 @@
 	@media (min-width: 64rem) {
 		.home-container {
 			padding-inline: 2rem;
-		}
-
-		.home-tux__layout {
-			grid-template-columns: minmax(16rem, 0.75fr) minmax(0, 1.25fr);
 		}
 
 		.home-service__layout {

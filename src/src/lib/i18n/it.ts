@@ -47,14 +47,6 @@ export const it = {
 		ctaTitle: 'Iniziamo con una conversazione',
 		ctaDescription: 'Raccontaci a cosa stai lavorando e dove ti serve un partner affidabile.',
 		ctaContact: 'Contatta WebDeploy',
-		tux: {
-			eyebrow: 'Liberati',
-			title: 'Fuori dalla finestra',
-			description: 'Tux non ha aspettato il prossimo aggiornamento forzato. Quando il tuo team è pronto a lasciarsi Windows alle spalle, pianifichiamo il passaggio e restiamo anche dopo.',
-			canvasLabel: 'Animazione: Tux, il pinguino di Linux, sfonda una finestra di vetro e si allontana sorridendo.',
-			replay: 'Riguarda',
-			play: "Avvia l'animazione"
-		},
 		serviceSections: {
 			linux: {
 				eyebrow: 'Workstation Linux',

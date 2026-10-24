@@ -47,14 +47,6 @@ export const en = {
 		ctaTitle: 'Start with a conversation',
 		ctaDescription: 'Tell us what you are working on and where you need a dependable partner.',
 		ctaContact: 'Contact WebDeploy',
-		tux: {
-			eyebrow: 'Break free',
-			title: 'Out through the window',
-			description: 'Tux did not wait for the next forced update. When your team is ready to leave Windows behind, we plan the move and stay for what comes after.',
-			canvasLabel: 'Animation: Tux, the Linux penguin, breaks through a glass window and waddles away smiling.',
-			replay: 'Replay',
-			play: 'Play animation'
-		},
 		serviceSections: {
 			linux: {
 				eyebrow: 'Linux workstations',
