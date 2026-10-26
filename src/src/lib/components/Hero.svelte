@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import { t } from '$lib/i18n';
 	import TiltedArt from '$lib/components/TiltedArt.svelte';
 
@@ -13,6 +14,8 @@
 		imageWidth?: number;
 		imageHeight?: number;
 		readable?: boolean;
+		/** Custom visual for the readable hero, shown in place of the image. */
+		visual?: Snippet;
 		actions?: Array<{
 			text: string;
 			href: string;
@@ -31,6 +34,7 @@
 		imageWidth = 400,
 		imageHeight = 400,
 		readable = false,
+		visual,
 		actions = []
 	}: Props = $props();
 </script>
@@ -63,7 +67,11 @@
 				{/if}
 			</div>
 
-			{#if image}
+			{#if visual}
+				<div class="readable-hero__visual">
+					{@render visual()}
+				</div>
+			{:else if image}
 				<div class="readable-hero__art">
 					<TiltedArt
 						src={image}
@@ -274,6 +282,10 @@
 
 	.readable-hero__art {
 		width: min(100%, 22rem);
+		justify-self: center;
+	}
+
+	.readable-hero__visual {
 		justify-self: center;
 	}
 

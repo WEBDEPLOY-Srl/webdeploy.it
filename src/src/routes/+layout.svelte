@@ -123,7 +123,7 @@
 </svelte:head>
 
 <div
-	class="retro-grid bg-background-dark min-h-screen relative selection:bg-secondary selection:text-white"
+	class="site-shell bg-background-dark min-h-screen relative selection:bg-secondary selection:text-white"
 	class:home-preview={$page.url.pathname === '/'}
 >
 	<!-- Skip to main content link for keyboard users -->

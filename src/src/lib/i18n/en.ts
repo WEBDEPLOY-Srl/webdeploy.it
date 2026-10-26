@@ -216,6 +216,32 @@ export const en = {
 		heroTagline: 'Open Source Linux Alternative to Windows Kiosk Systems',
 		requestDemo: 'Request a Demo',
 		learnMore: 'Learn More',
+		demo: {
+			label: 'Interactive kiosk demo',
+			switchLabel: 'Kiosk system',
+			windows: 'Windows kiosk',
+			inwd: 'inWD Kiosk',
+			brand: 'inWD Kiosk',
+			welcome: 'Welcome',
+			prompt: 'Tap a tile to explore',
+			back: 'Back',
+			footer: 'Sonmi OS · Linux',
+			hours: {
+				title: 'Opening hours',
+				items: ['Mon–Fri 9:00–19:00', 'Saturday 10:00–18:00', 'Sunday closed']
+			},
+			map: {
+				title: 'Find your way',
+				items: ['Ground floor: reception, café', 'First floor: exhibition', 'Second floor: library']
+			},
+			events: {
+				title: 'Today',
+				items: ['10:30 Guided tour', '14:00 Open source workshop', '17:00 Linux install party']
+			},
+			updating: 'Working on updates',
+			complete: '% complete',
+			dontTurnOff: 'Don’t turn off your kiosk. This will take a while.'
+		},
 		features: {
 			openSource: {
 				title: 'Open Source Foundation',

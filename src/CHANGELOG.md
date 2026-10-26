@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.34.0] - 2026-10-26
+
+### Added
+- Interactive kiosk demo in the inWD Kiosk hero: the kiosk frame with a live
+  screen. A switch in the kiosk's base flips between a Windows kiosk stuck on
+  a never-ending forced update and the inWD Kiosk app, which visitors can tap
+  through (opening hours, floor guide, today's events).
+
+### Changed
+- The inWD Kiosk hero no longer shows the tilted photo with the pixel
+  backdrop.
+
+### Removed
+- The retro grid background behind every page.
+
 ## [1.33.1] - 2026-10-26
 
 ### Changed

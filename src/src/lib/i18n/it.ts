@@ -216,6 +216,32 @@ export const it = {
 		heroTagline: "L'alternativa open source basata su Linux ai sistemi kiosk Windows",
 		requestDemo: 'Richiedi una demo',
 		learnMore: 'Scopri di più',
+		demo: {
+			label: 'Demo interattiva del totem',
+			switchLabel: 'Sistema del totem',
+			windows: 'Totem Windows',
+			inwd: 'inWD Kiosk',
+			brand: 'inWD Kiosk',
+			welcome: 'Benvenuto',
+			prompt: 'Tocca un riquadro per esplorare',
+			back: 'Indietro',
+			footer: 'Sonmi OS · Linux',
+			hours: {
+				title: 'Orari di apertura',
+				items: ['Lun–Ven 9:00–19:00', 'Sabato 10:00–18:00', 'Domenica chiuso']
+			},
+			map: {
+				title: 'Orientati',
+				items: ['Piano terra: reception, bar', 'Primo piano: mostra', 'Secondo piano: biblioteca']
+			},
+			events: {
+				title: 'Oggi',
+				items: ['10:30 Visita guidata', '14:00 Workshop open source', '17:00 Linux install party']
+			},
+			updating: 'Aggiornamenti in corso',
+			complete: '% completato',
+			dontTurnOff: 'Non spegnere il totem. Ci vorrà un po’.'
+		},
 		features: {
 			openSource: {
 				title: 'Fondamenta open source',

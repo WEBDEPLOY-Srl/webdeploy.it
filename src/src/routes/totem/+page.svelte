@@ -2,6 +2,7 @@
 	import { t, tObj } from '$lib/i18n';
 	import Hero from '$lib/components/Hero.svelte';
 	import Seo from '$lib/components/Seo.svelte';
+	import KioskDemo from '$lib/components/KioskDemo.svelte';
 
 	const features = ['openSource', 'windowsFree', 'developer'];
 	const reasons = ['freedom', 'security', 'performance'];
@@ -18,15 +19,15 @@
 		name={t('totem.heroName')}
 		tagline={t('totem.heroTagline')}
 		readable={true}
-		image="/images/inwd-kiosk-photo.webp"
-		imageAlt={t('totem.diagramAlt')}
-		imageWidth={898}
-		imageHeight={1752}
 		actions={[
 			{ text: t('totem.learnMore'), href: '#why-linux', primary: true },
 			{ text: t('totem.requestDemo'), href: 'mailto:info@webdeploy.it', primary: false }
 		]}
-	/>
+	>
+		{#snippet visual()}
+			<KioskDemo />
+		{/snippet}
+	</Hero>
 
 	<section class="kiosk-section kiosk-features" aria-label={t('totem.heroName')}>
 		<div class="page-container kiosk-columns">
