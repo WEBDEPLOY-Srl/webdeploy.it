@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.32.2] - 2026-10-26
+
+### Changed
+- Homepage open source tool grid: added KDE Plasma and Wayland, and every
+  tile now links to the project's website or repository in a new tab.
+
 ## [1.32.1] - 2026-10-26
 
 ### Changed

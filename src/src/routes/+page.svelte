@@ -18,6 +18,7 @@
 		siForgejo,
 		siGrafana,
 		siJitsi,
+		siKdeplasma,
 		siLetsencrypt,
 		siLinux,
 		siListmonk,
@@ -36,6 +37,7 @@
 		siTemporal,
 		siThunderbird,
 		siTrivy,
+		siWayland,
 		siWireguard
 	} from 'simple-icons';
 
@@ -70,65 +72,67 @@
 		}
 	];
 
-	// Open source tools we run, from the company and infra repositories. Tools without a
-	// Simple Icons logo fall back to a pixel initial.
-	type Tool = { name: string; icon?: { path: string } };
+	// Open source tools we run, from the company and infra repositories, each linked to its
+	// project site or repository. Tools without a Simple Icons logo fall back to a pixel initial.
+	type Tool = { name: string; url: string; icon?: { path: string } };
 	const toolGroups: { key: string; tools: Tool[] }[] = [
 		{
 			key: 'company',
 			tools: [
-				{ name: 'Forgejo', icon: siForgejo },
-				{ name: 'Planka' },
-				{ name: 'AFFiNE', icon: siAffine },
-				{ name: 'Nextcloud', icon: siNextcloud },
-				{ name: 'Collabora Online', icon: siCollaboraonline },
-				{ name: 'Penpot', icon: siPenpot },
-				{ name: 'Matrix', icon: siMatrix },
-				{ name: 'FluffyChat' },
-				{ name: 'Jitsi Meet', icon: siJitsi },
-				{ name: 'Stalwart' },
-				{ name: 'listmonk', icon: siListmonk },
-				{ name: 'n8n', icon: siN8n },
-				{ name: 'Matomo', icon: siMatomo },
-				{ name: 'Actual Budget', icon: siActualbudget },
-				{ name: 'Thunderbird', icon: siThunderbird },
-				{ name: 'Firefox', icon: siFirefox },
-				{ name: 'Arch Linux', icon: siArchlinux }
+				{ name: 'Forgejo', url: 'https://forgejo.org', icon: siForgejo },
+				{ name: 'Planka', url: 'https://planka.app' },
+				{ name: 'AFFiNE', url: 'https://affine.pro', icon: siAffine },
+				{ name: 'Nextcloud', url: 'https://nextcloud.com', icon: siNextcloud },
+				{ name: 'Collabora Online', url: 'https://www.collaboraonline.com', icon: siCollaboraonline },
+				{ name: 'Penpot', url: 'https://penpot.app', icon: siPenpot },
+				{ name: 'Matrix', url: 'https://matrix.org', icon: siMatrix },
+				{ name: 'FluffyChat', url: 'https://fluffychat.im' },
+				{ name: 'Jitsi Meet', url: 'https://jitsi.org/jitsi-meet/', icon: siJitsi },
+				{ name: 'Stalwart', url: 'https://stalw.art' },
+				{ name: 'listmonk', url: 'https://listmonk.app', icon: siListmonk },
+				{ name: 'n8n', url: 'https://n8n.io', icon: siN8n },
+				{ name: 'Matomo', url: 'https://matomo.org', icon: siMatomo },
+				{ name: 'Actual Budget', url: 'https://actualbudget.org', icon: siActualbudget },
+				{ name: 'Thunderbird', url: 'https://www.thunderbird.net', icon: siThunderbird },
+				{ name: 'Firefox', url: 'https://www.firefox.com', icon: siFirefox },
+				{ name: 'Arch Linux', url: 'https://archlinux.org', icon: siArchlinux },
+				{ name: 'KDE Plasma', url: 'https://kde.org/plasma-desktop/', icon: siKdeplasma },
+				{ name: 'Wayland', url: 'https://wayland.freedesktop.org', icon: siWayland }
 			]
 		},
 		{
 			key: 'infrastructure',
 			tools: [
-				{ name: 'Linux', icon: siLinux },
-				{ name: 'Debian', icon: siDebian },
-				{ name: 'Alpine Linux', icon: siAlpinelinux },
-				{ name: 'Ansible', icon: siAnsible },
-				{ name: 'OpenTofu', icon: siOpentofu },
-				{ name: 'Docker', icon: siDocker },
-				{ name: 'Caddy', icon: siCaddy },
-				{ name: 'Let’s Encrypt', icon: siLetsencrypt },
-				{ name: 'NGINX', icon: siNginx },
-				{ name: 'WireGuard', icon: siWireguard },
-				{ name: 'PostgreSQL', icon: siPostgresql },
-				{ name: 'MariaDB', icon: siMariadb },
-				{ name: 'Valkey' },
-				{ name: 'Ory', icon: siOry },
-				{ name: 'SuperTokens' },
-				{ name: 'Temporal', icon: siTemporal }
+				{ name: 'Linux', url: 'https://kernel.org', icon: siLinux },
+				{ name: 'Debian', url: 'https://www.debian.org', icon: siDebian },
+				{ name: 'Alpine Linux', url: 'https://alpinelinux.org', icon: siAlpinelinux },
+				{ name: 'Ansible', url: 'https://github.com/ansible/ansible', icon: siAnsible },
+				{ name: 'OpenTofu', url: 'https://opentofu.org', icon: siOpentofu },
+				{ name: 'Docker', url: 'https://github.com/moby/moby', icon: siDocker },
+				{ name: 'Caddy', url: 'https://caddyserver.com', icon: siCaddy },
+				{ name: 'Let’s Encrypt', url: 'https://letsencrypt.org', icon: siLetsencrypt },
+				{ name: 'NGINX', url: 'https://nginx.org', icon: siNginx },
+				{ name: 'WireGuard', url: 'https://www.wireguard.com', icon: siWireguard },
+				{ name: 'PostgreSQL', url: 'https://www.postgresql.org', icon: siPostgresql },
+				{ name: 'MariaDB', url: 'https://mariadb.org', icon: siMariadb },
+				{ name: 'Valkey', url: 'https://valkey.io' },
+				{ name: 'Ory', url: 'https://www.ory.sh', icon: siOry },
+				{ name: 'SuperTokens', url: 'https://supertokens.com' },
+				{ name: 'Temporal', url: 'https://temporal.io', icon: siTemporal }
 			]
 		},
 		{
 			key: 'operations',
 			tools: [
-				{ name: 'Grafana', icon: siGrafana },
-				{ name: 'Prometheus', icon: siPrometheus },
-				{ name: 'Loki' },
-				{ name: 'ntfy', icon: siNtfy },
-				{ name: 'BorgBackup', icon: siBorgbackup },
-				{ name: 'Woodpecker CI' },
-				{ name: 'Trivy', icon: siTrivy },
-				{ name: 'Suricata' },
-				{ name: 'Fail2Ban' }
+				{ name: 'Grafana', url: 'https://grafana.com/oss/grafana/', icon: siGrafana },
+				{ name: 'Prometheus', url: 'https://prometheus.io', icon: siPrometheus },
+				{ name: 'Loki', url: 'https://grafana.com/oss/loki/' },
+				{ name: 'ntfy', url: 'https://ntfy.sh', icon: siNtfy },
+				{ name: 'BorgBackup', url: 'https://www.borgbackup.org', icon: siBorgbackup },
+				{ name: 'Woodpecker CI', url: 'https://woodpecker-ci.org' },
+				{ name: 'Trivy', url: 'https://trivy.dev', icon: siTrivy },
+				{ name: 'Suricata', url: 'https://suricata.io' },
+				{ name: 'Fail2Ban', url: 'https://github.com/fail2ban/fail2ban' }
 			]
 		}
 	];
@@ -222,13 +226,15 @@
 						<h3 id="home-tools-{group.key}">{t(`home.toolGroups.${group.key}`)}</h3>
 						<ul class="home-tools__grid" aria-labelledby="home-tools-{group.key}">
 							{#each group.tools as tool (tool.name)}
-								<li class="home-tools__tile">
-									{#if tool.icon}
-										<svg viewBox="0 0 24 24" aria-hidden="true"><path d={tool.icon.path} /></svg>
-									{:else}
-										<span class="home-tools__initial" aria-hidden="true">{tool.name[0]}</span>
-									{/if}
-									<span>{tool.name}</span>
+								<li>
+									<a class="home-tools__tile" href={tool.url} target="_blank" rel="noopener noreferrer">
+										{#if tool.icon}
+											<svg viewBox="0 0 24 24" aria-hidden="true"><path d={tool.icon.path} /></svg>
+										{:else}
+											<span class="home-tools__initial" aria-hidden="true">{tool.name[0]}</span>
+										{/if}
+										<span>{tool.name}</span>
+									</a>
 								</li>
 							{/each}
 						</ul>
@@ -478,6 +484,7 @@
 		gap: 0.625rem;
 		align-items: center;
 		justify-content: center;
+		height: 100%;
 		min-height: 6rem;
 		padding: 1rem 0.5rem;
 		border: 1px solid rgba(0, 240, 255, 0.16);
@@ -487,7 +494,13 @@
 		font-size: 0.75rem;
 		line-height: 1.3;
 		text-align: center;
+		text-decoration: none;
 		transition: border-color 150ms, color 150ms;
+	}
+
+	.home-tools__tile:focus-visible {
+		outline: 2px solid var(--color-primary);
+		outline-offset: 2px;
 	}
 
 	.home-tools__tile svg,
