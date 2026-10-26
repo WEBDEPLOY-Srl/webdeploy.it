@@ -10,7 +10,7 @@ import subprocess, sys, math, random
 random.seed(5)
 src, out = sys.argv[1], sys.argv[2]
 GW, GH = 128, 72          # the art's own pixel grid
-MX, MY = 14, 12           # room around the image, in art pixels
+MX, MY = 22, 16           # room around the image, in art pixels
 raw = subprocess.run(['magick', src, '-filter', 'box', '-resize', f'{GW}x{GH}!', '-depth', '8', 'rgb:-'], capture_output=True, check=True).stdout
 img = [[tuple(raw[(y*GW+x)*3:(y*GW+x)*3+3]) for x in range(GW)] for y in range(GH)]
 def lum(c): return 0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2]
@@ -53,6 +53,8 @@ for name, (n, edge, inward, outward, cap) in edges.items():
             t = (j - s_ + 0.5) / L * 2 - 1
             # Bumpy semicircle: a few lobes so the outline reads as cumulus, then quantised to cells.
             d = int(h * math.sqrt(max(0, 1 - t * t)) + 0.5)
+            if (name == 'bottom' and (j < 16 or j > GW - 17)) or (name in ('left', 'right') and j > GH - 22):
+                continue
             for k in range(d):
                 ix, iy = inward(j, min(k, 6))
                 c = img[iy][ix]
@@ -60,6 +62,42 @@ for name, (n, edge, inward, outward, cap) in edges.items():
                     c = img[edge(j)[1]][edge(j)[0]]
                 a = 1 - 0.5 * (k / max(1, d))
                 put(*outward(j, k), c, a)
+
+# One big cumulus wrapping each bottom corner, coloured from the art at its nearest point,
+# with sunset-lit tops where the cloud rises clear of the image.
+def cumulus(cx, cy, scale):
+    lobes = [(0, 0.12, 0.95, 0.3), (-0.55, -0.05, 0.36, 0.38), (-0.15, -0.28, 0.45, 0.5),
+             (0.3, -0.18, 0.4, 0.44), (0.66, 0.0, 0.3, 0.32)]
+    pts = set()
+    for dx, dy, rx, ry in lobes:
+        ex, ey, a, b = cx + dx * scale, cy + dy * scale, rx * scale, ry * scale
+        for y in range(int(ey - b) - 1, int(ey + b) + 2):
+            for x in range(int(ex - a) - 1, int(ex + a) + 2):
+                if ((x - ex) / a) ** 2 + ((y - ey) / b) ** 2 <= 1 and y <= cy + 0.3 * scale:
+                    pts.add((x, y))
+    return pts
+
+def inside(x, y): return MX <= x < MX + GW and MY <= y < MY + GH
+for cx in (MX - 1, MX + GW):
+    pts = cumulus(cx, MY + GH + 3, 22)
+    # Flat cel shading from the clouds in this corner of the art: lit rim, lavender body, dark base.
+    region = sorted((img[GH - 1 - k][min(GW - 1, max(0, j))]
+                     for k in range(14) for j in range(cx - MX - 16, cx - MX + 16)
+                     if is_cloud(img[GH - 1 - k][min(GW - 1, max(0, j))])), key=lum)
+    lit, glow = region[-1], region[int(len(region) * 0.93)]
+    body, base = region[int(len(region) * 0.72)], region[int(len(region) * 0.45)]
+    for x, y in pts:
+        if inside(x, y) or not (0 <= x < GW + 2 * MX and 0 <= y < GH + 2 * MY):
+            continue
+        if (x, y - 1) not in pts:
+            c = lit
+        elif (x, y - 2) not in pts:
+            c = glow
+        elif (x, y + 2) not in pts:
+            c = base
+        else:
+            c = body
+        put(x, y, c, 0.92)
 
 # Underlay the border row behind the image itself, so no seam shows where its anti-aliased
 # edge meets the continuation.

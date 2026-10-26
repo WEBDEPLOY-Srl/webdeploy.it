@@ -78,7 +78,7 @@
 			shatter: false,
 			backdrop: 'none',
 			// Clouds grown from those touching the art's edges (scripts/cloud-edge.py).
-			extension: { src: '/images/backdrops/borg-cube-cloud-edge.svg', x: 10.9375, y: 16.6667 }
+			extension: { src: '/images/backdrops/borg-cube-cloud-edge.svg', x: 17.1875, y: 22.2222 }
 		},
 		{
 			key: 'inwd',
