@@ -14,6 +14,8 @@
 		shatter?: boolean;
 		/** Load immediately, for art above the fold. */
 		eager?: boolean;
+		/** Decoration behind the art: sparse pixels, pixel clouds, INWD leaves or nothing. */
+		backdrop?: 'pixels' | 'clouds' | 'leaves' | 'none';
 	}
 
 	let {
@@ -25,11 +27,12 @@
 		sizes,
 		side = 'right',
 		shatter = false,
-		eager = false
+		eager = false,
+		backdrop = 'pixels'
 	}: Props = $props();
 </script>
 
-<figure class="tilted-art tilted-art--{side}" class:is-visible={!shatter}>
+<figure class="tilted-art tilted-art--{side} tilted-art--{backdrop}" class:is-visible={!shatter}>
 	<div class="tilted-art__frame">
 		<img
 			{src}
@@ -69,6 +72,25 @@
 		background-size: 96px 96px, 152px 152px;
 		mask-image: radial-gradient(ellipse at center, black 25%, transparent 70%);
 		content: '';
+	}
+
+	.tilted-art--none::before {
+		content: none;
+	}
+
+	/* Stepped pixel clouds lit by a sunset, scattered around the art. */
+	.tilted-art--clouds::before {
+		inset: -18% -16%;
+		background: url('/images/backdrops/pixel-clouds.svg') center / 100% 100% no-repeat;
+		mask-image: none;
+	}
+
+	/* The inwd.org leaf edge, pixelated, growing up behind the bottom of the art. */
+	.tilted-art--leaves::before {
+		inset: auto -14% -8%;
+		height: 42%;
+		background: url('/images/backdrops/inwd-leaves.svg') center bottom / auto 100% repeat-x;
+		mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
 	}
 
 	/* Hung back at an angle; when revealed it swings to face the viewer. With `shatter` the art

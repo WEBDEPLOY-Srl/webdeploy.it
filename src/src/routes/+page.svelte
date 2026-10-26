@@ -54,6 +54,7 @@
 		height: number;
 		side: 'left' | 'right';
 		shatter: boolean;
+		backdrop: 'pixels' | 'clouds' | 'leaves' | 'none';
 	};
 	const services: Service[] = [
 		{
@@ -63,7 +64,8 @@
 			width: 1672,
 			height: 941,
 			side: 'right',
-			shatter: true
+			shatter: true,
+			backdrop: 'none'
 		},
 		{
 			key: 'privacy',
@@ -72,7 +74,8 @@
 			width: 1672,
 			height: 941,
 			side: 'left',
-			shatter: false
+			shatter: false,
+			backdrop: 'clouds'
 		},
 		{
 			key: 'inwd',
@@ -81,7 +84,8 @@
 			width: 1448,
 			height: 1086,
 			side: 'right',
-			shatter: false
+			shatter: false,
+			backdrop: 'leaves'
 		}
 	];
 
@@ -220,6 +224,7 @@
 						height={service.height}
 						side={service.side}
 						shatter={service.shatter}
+						backdrop={service.backdrop}
 					/>
 				</div>
 			</div>
