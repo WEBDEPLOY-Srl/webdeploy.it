@@ -96,23 +96,32 @@
 		</div>
 	</section>
 
-	<section class="kiosk-section kiosk-contact" aria-labelledby="kiosk-contact-title">
-		<div class="page-container kiosk-contact__content">
-			<div>
-				<h2 id="kiosk-contact-title" class="section-title">{t('totem.cta.title')}</h2>
-				<p class="section-lead">{t('totem.cta.description')}</p>
-				<p class="kiosk-contact__details">
-					<strong>{t('totem.cta.email')}:</strong> info@webdeploy.it<br />
-					<strong>{t('totem.cta.partnership')}:</strong>
-					{t('totem.cta.poweredBy')}
-					<a href="https://m4ss.net" target="_blank" rel="noopener noreferrer">
-						m4ss.net
-						<span class="sr-only">{t('common.opensInNewTab')}</span>
-					</a>
-					Sonmi OS
-				</p>
-			</div>
-			<a href="mailto:info@webdeploy.it" class="btn-action">{t('totem.cta.button')}</a>
+	<!-- CTA Section -->
+	<section class="py-20 bg-secondary relative overflow-hidden">
+		<div class="absolute top-0 left-0 w-full h-2 bg-primary/50"></div>
+		<div class="absolute bottom-0 left-0 w-full h-2 bg-primary/50"></div>
+		<div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+			<h2 class="text-4xl sm:text-5xl font-display uppercase text-black mb-6">
+				{t('totem.cta.title')}
+			</h2>
+			<p class="text-black/80 font-bold font-mono text-lg mb-10">
+				{t('totem.cta.description')}
+			</p>
+			<a
+				href="mailto:info@webdeploy.it"
+				class="btn-cta-primary inline-block text-lg font-bold py-4 px-10 uppercase tracking-widest"
+			>
+				{t('totem.cta.button')}
+			</a>
+
+			<p class="mt-8 text-black font-mono">
+				<strong>{t('totem.cta.email')}:</strong> info@webdeploy.it<br />
+				<strong>{t('totem.cta.partnership')}:</strong> {t('totem.cta.poweredBy')}
+				<a href="https://m4ss.net" target="_blank" rel="noopener noreferrer" class="underline">
+					m4ss.net
+					<span class="sr-only">{t('common.opensInNewTab')}</span>
+				</a> Sonmi OS
+			</p>
 		</div>
 	</section>
 </div>
@@ -195,59 +204,9 @@
 		line-height: 1.6;
 	}
 
-	.kiosk-contact {
-		position: relative;
-		overflow: hidden;
-	}
-
-	.kiosk-contact::after {
-		position: absolute;
-		top: 1.5rem;
-		right: max(1rem, calc((100% - 80rem) / 2));
-		width: clamp(3rem, 11vw, 9rem);
-		height: 3px;
-		background: var(--color-secondary);
-		content: '';
-	}
-
-	.kiosk-contact__content {
-		display: flex;
-		flex-direction: column;
-		gap: 2rem;
-		align-items: flex-start;
-	}
-
-	.kiosk-contact__content .btn-action {
-		flex-shrink: 0;
-		margin-top: 0;
-	}
-
-	.kiosk-contact__details {
-		margin: 1.5rem 0 0;
-		color: var(--color-text-body);
-		font-family: var(--font-mono);
-		font-size: 0.875rem;
-		line-height: 1.8;
-	}
-
-	.kiosk-contact__details strong {
-		color: var(--color-primary);
-	}
-
-	.kiosk-contact__details a {
-		color: var(--color-primary);
-		text-underline-offset: 0.2rem;
-	}
-
 	@media (min-width: 48rem) {
 		.kiosk-columns {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
-
-		.kiosk-contact__content {
-			flex-direction: row;
-			align-items: end;
-			justify-content: space-between;
 		}
 	}
 
