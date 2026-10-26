@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { t, tObj } from '$lib/i18n';
 	import Hero from '$lib/components/Hero.svelte';
-	import FeatureCard from '$lib/components/FeatureCard.svelte';
 	import Seo from '$lib/components/Seo.svelte';
-	import { scrollReveal } from '$lib/actions/scrollReveal';
+
+	const features = ['openSource', 'windowsFree', 'developer'];
+	const reasons = ['freedom', 'security', 'performance'];
 </script>
 
 <Seo
@@ -12,178 +13,247 @@
 	image="/images/inwd-kiosk-photo.webp"
 />
 
-<!-- Hero Section -->
-<Hero
-	name={t('totem.heroName')}
-	tagline={t('totem.heroTagline')}
-	image="/images/inwd-kiosk-photo.webp"
-	imageAlt={t('totem.diagramAlt')}
-	imageWidth={898}
-	imageHeight={1752}
-	actions={[
-		{ text: t('totem.requestDemo'), href: 'mailto:info@webdeploy.it', primary: false },
-		{ text: t('totem.learnMore'), href: '#why-linux', primary: true }
-	]}
-/>
+<div class="kiosk-page">
+	<Hero
+		name={t('totem.heroName')}
+		tagline={t('totem.heroTagline')}
+		readable={true}
+		image="/images/inwd-kiosk-photo.webp"
+		imageAlt={t('totem.diagramAlt')}
+		imageWidth={898}
+		imageHeight={1752}
+		actions={[
+			{ text: t('totem.learnMore'), href: '#why-linux', primary: true },
+			{ text: t('totem.requestDemo'), href: 'mailto:info@webdeploy.it', primary: false }
+		]}
+	/>
 
-<!-- Features Section -->
-<section class="py-24 bg-background-dark relative">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-		<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-			<FeatureCard
-				title={t('totem.features.openSource.title')}
-				details={t('totem.features.openSource.details')}
-				variant="primary"
-				animationDelay={0}
-			/>
-			<FeatureCard
-				title={t('totem.features.windowsFree.title')}
-				details={t('totem.features.windowsFree.details')}
-				variant="primary"
-				animationDelay={100}
-			/>
-			<FeatureCard
-				title={t('totem.features.developer.title')}
-				details={t('totem.features.developer.details')}
-				variant="secondary"
-				animationDelay={200}
-			/>
-		</div>
-	</div>
-</section>
-
-<!-- Why Linux Section -->
-<section id="why-linux" class="py-24 bg-surface-dark border-y-2 border-primary/20 scroll-mt-24">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-		<h2 class="text-4xl font-display uppercase text-white text-center mb-16">
-			{t('totem.whyLinux.title')}
-		</h2>
-
-		<div class="grid md:grid-cols-3 gap-8">
-			<!-- Freedom -->
-			<div class="card-retro bg-background-dark p-8 scroll-animate" use:scrollReveal={{ delay: 0 }}>
-				<h3 class="text-xl font-display uppercase text-primary mb-4">
-					{t('totem.whyLinux.freedom.title')}
-				</h3>
-				<ul class="space-y-3">
-					{#each tObj<string[]>('totem.whyLinux.freedom.items') || [] as item}
-						<li class="text-slate-400 text-sm flex items-start gap-2">
-							<span class="text-primary">•</span>
-							{item}
-						</li>
-					{/each}
-				</ul>
-			</div>
-
-			<!-- Security -->
-			<div class="card-retro bg-background-dark p-8 scroll-animate" use:scrollReveal={{ delay: 100 }}>
-				<h3 class="text-xl font-display uppercase text-primary mb-4">
-					{t('totem.whyLinux.security.title')}
-				</h3>
-				<ul class="space-y-3">
-					{#each tObj<string[]>('totem.whyLinux.security.items') || [] as item}
-						<li class="text-slate-400 text-sm flex items-start gap-2">
-							<span class="text-primary">•</span>
-							{item}
-						</li>
-					{/each}
-				</ul>
-			</div>
-
-			<!-- Performance -->
-			<div class="card-retro bg-background-dark p-8 scroll-animate" use:scrollReveal={{ delay: 200 }}>
-				<h3 class="text-xl font-display uppercase text-secondary mb-4">
-					{t('totem.whyLinux.performance.title')}
-				</h3>
-				<ul class="space-y-3">
-					{#each tObj<string[]>('totem.whyLinux.performance.items') || [] as item}
-						<li class="text-slate-400 text-sm flex items-start gap-2">
-							<span class="text-secondary">•</span>
-							{item}
-						</li>
-					{/each}
-				</ul>
-			</div>
-		</div>
-	</div>
-</section>
-
-<!-- Sonmi Partnership Section -->
-<section class="py-24 bg-background-dark">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-		<div class="grid lg:grid-cols-2 gap-16 items-center">
-			<div>
-				<h2 class="text-3xl font-display uppercase text-white mb-6">{t('totem.sonmi.title')}</h2>
-				<p class="text-slate-400 mb-8">{t('totem.sonmi.description')}</p>
-				<ul class="space-y-4">
-					{#each tObj<string[]>('totem.sonmi.features') || [] as feature}
-						<li class="text-slate-400 flex items-start gap-2">
-							<span class="text-primary">•</span>
-							{feature}
-						</li>
-					{/each}
-				</ul>
-			</div>
-
-			<div class="card-retro bg-surface-dark p-8">
-				<h3 class="text-2xl font-display uppercase text-primary mb-6">{t('totem.iac.title')}</h3>
-				<p class="text-slate-400 mb-6">{t('totem.iac.description')}</p>
-				<ul class="space-y-3">
-					{#each tObj<string[]>('totem.iac.features') || [] as feature}
-						<li class="text-slate-400 text-sm flex items-start gap-2">
-							<span class="text-secondary">•</span>
-							{feature}
-						</li>
-					{/each}
-				</ul>
-			</div>
-		</div>
-	</div>
-</section>
-
-<!-- Applications Section -->
-<section class="py-24 bg-surface-dark border-y-2 border-primary/20">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-		<h2 class="text-4xl font-display uppercase text-white text-center mb-6">
-			{t('totem.applications.title')}
-		</h2>
-		<p class="text-slate-400 text-center mb-12">{t('totem.applications.description')}</p>
-
-		<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-			{#each tObj<string[]>('totem.applications.items') || [] as item}
-				<div class="bg-background-dark border-2 border-primary/30 p-6 hover:border-primary transition-colors">
-					<p class="text-slate-400">{item}</p>
+	<section class="kiosk-section kiosk-features" aria-label={t('totem.heroName')}>
+		<div class="page-container kiosk-columns">
+			{#each features as key (key)}
+				<div class="kiosk-column">
+					<h2>{t(`totem.features.${key}.title`)}</h2>
+					<p class="section-lead">{t(`totem.features.${key}.details`)}</p>
 				</div>
 			{/each}
 		</div>
-	</div>
-</section>
+	</section>
 
-<!-- CTA Section -->
-<section class="py-20 bg-secondary relative overflow-hidden">
-	<div class="absolute top-0 left-0 w-full h-2 bg-primary/50"></div>
-	<div class="absolute bottom-0 left-0 w-full h-2 bg-primary/50"></div>
-	<div class="max-w-4xl mx-auto px-4 text-center relative z-10">
-		<h2 class="text-4xl sm:text-5xl font-display uppercase text-black mb-6">
-			{t('totem.cta.title')}
-		</h2>
-		<p class="text-black/80 font-bold font-mono text-lg mb-10">
-			{t('totem.cta.description')}
-		</p>
-		<a
-			href="mailto:info@webdeploy.it"
-			class="btn-cta-primary inline-block text-lg font-bold py-4 px-10 uppercase tracking-widest"
-		>
-			{t('totem.cta.button')}
-		</a>
+	<section
+		id="why-linux"
+		class="kiosk-section kiosk-section--band scroll-mt-24"
+		aria-labelledby="kiosk-why-title"
+	>
+		<div class="page-container">
+			<h2 id="kiosk-why-title" class="section-title">{t('totem.whyLinux.title')}</h2>
+			<div class="kiosk-columns kiosk-columns--spaced">
+				{#each reasons as key (key)}
+					<div class="kiosk-column">
+						<h3>{t(`totem.whyLinux.${key}.title`)}</h3>
+						<ul class="section-points">
+							{#each tObj<string[]>(`totem.whyLinux.${key}.items`) ?? [] as item}
+								<li>{item}</li>
+							{/each}
+						</ul>
+					</div>
+				{/each}
+			</div>
+		</div>
+	</section>
 
-		<p class="mt-8 text-black font-mono">
-			<strong>{t('totem.cta.email')}:</strong> info@webdeploy.it<br />
-			<strong>{t('totem.cta.partnership')}:</strong> {t('totem.cta.poweredBy')}
-			<a href="https://m4ss.net" target="_blank" rel="noopener noreferrer" class="underline">
-				m4ss.net
-				<span class="sr-only">{t('common.opensInNewTab')}</span>
-			</a> Sonmi OS
-		</p>
-	</div>
-</section>
+	<section class="kiosk-section" aria-labelledby="kiosk-sonmi-title">
+		<div class="page-container kiosk-split">
+			<div>
+				<h2 id="kiosk-sonmi-title" class="section-title">{t('totem.sonmi.title')}</h2>
+				<p class="section-lead">{t('totem.sonmi.description')}</p>
+				<ul class="section-points">
+					{#each tObj<string[]>('totem.sonmi.features') ?? [] as feature}
+						<li>{feature}</li>
+					{/each}
+				</ul>
+			</div>
+			<div class="kiosk-panel">
+				<h3>{t('totem.iac.title')}</h3>
+				<p class="section-lead">{t('totem.iac.description')}</p>
+				<ul class="section-points">
+					{#each tObj<string[]>('totem.iac.features') ?? [] as feature}
+						<li>{feature}</li>
+					{/each}
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="kiosk-section kiosk-section--band" aria-labelledby="kiosk-applications-title">
+		<div class="page-container">
+			<h2 id="kiosk-applications-title" class="section-title">{t('totem.applications.title')}</h2>
+			<p class="section-lead">{t('totem.applications.description')}</p>
+			<ul class="kiosk-tiles">
+				{#each tObj<string[]>('totem.applications.items') ?? [] as item}
+					<li>{item}</li>
+				{/each}
+			</ul>
+		</div>
+	</section>
+
+	<section class="kiosk-section kiosk-contact" aria-labelledby="kiosk-contact-title">
+		<div class="page-container kiosk-contact__content">
+			<div>
+				<h2 id="kiosk-contact-title" class="section-title">{t('totem.cta.title')}</h2>
+				<p class="section-lead">{t('totem.cta.description')}</p>
+				<p class="kiosk-contact__details">
+					<strong>{t('totem.cta.email')}:</strong> info@webdeploy.it<br />
+					<strong>{t('totem.cta.partnership')}:</strong>
+					{t('totem.cta.poweredBy')}
+					<a href="https://m4ss.net" target="_blank" rel="noopener noreferrer">
+						m4ss.net
+						<span class="sr-only">{t('common.opensInNewTab')}</span>
+					</a>
+					Sonmi OS
+				</p>
+			</div>
+			<a href="mailto:info@webdeploy.it" class="btn-action">{t('totem.cta.button')}</a>
+		</div>
+	</section>
+</div>
+
+<style>
+	.kiosk-page {
+		font-family: var(--font-reading, system-ui, sans-serif);
+	}
+
+	.kiosk-section {
+		padding: clamp(4rem, 8vw, 7rem) 0;
+	}
+
+	.kiosk-section--band {
+		border-block: 1px solid rgba(0, 240, 255, 0.18);
+		background: rgba(14, 22, 33, 0.68);
+	}
+
+	.kiosk-features {
+		padding-top: 0;
+	}
+
+	.kiosk-columns {
+		display: grid;
+		gap: 2.5rem clamp(2rem, 4vw, 3.5rem);
+	}
+
+	.kiosk-columns--spaced {
+		margin-top: clamp(2.5rem, 5vw, 3.5rem);
+	}
+
+	.kiosk-column {
+		padding-top: 1.25rem;
+		border-top: 2px solid var(--color-primary);
+	}
+
+	.kiosk-column h2,
+	.kiosk-column h3,
+	.kiosk-panel h3 {
+		margin: 0;
+		color: var(--color-secondary);
+		font-family: var(--font-display);
+		font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+		font-weight: 400;
+		line-height: 1.2;
+		text-transform: uppercase;
+	}
+
+	.kiosk-column .section-lead {
+		margin-top: 0.75rem;
+		font-size: 1rem;
+	}
+
+	.kiosk-split {
+		display: grid;
+		gap: clamp(2.5rem, 6vw, 5rem);
+		align-items: start;
+	}
+
+	.kiosk-panel {
+		padding: clamp(1.5rem, 3vw, 2.25rem);
+		border: 1px solid rgba(0, 240, 255, 0.16);
+		background: var(--color-background-dark);
+	}
+
+	.kiosk-tiles {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+		gap: 0.75rem;
+		margin: 2rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.kiosk-tiles li {
+		padding: 1.25rem;
+		border: 1px solid rgba(0, 240, 255, 0.16);
+		background: var(--color-background-dark);
+		color: var(--color-text-body);
+		line-height: 1.6;
+	}
+
+	.kiosk-contact {
+		position: relative;
+		overflow: hidden;
+	}
+
+	.kiosk-contact::after {
+		position: absolute;
+		top: 1.5rem;
+		right: max(1rem, calc((100% - 80rem) / 2));
+		width: clamp(3rem, 11vw, 9rem);
+		height: 3px;
+		background: var(--color-secondary);
+		content: '';
+	}
+
+	.kiosk-contact__content {
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+		align-items: flex-start;
+	}
+
+	.kiosk-contact__content .btn-action {
+		flex-shrink: 0;
+		margin-top: 0;
+	}
+
+	.kiosk-contact__details {
+		margin: 1.5rem 0 0;
+		color: var(--color-text-body);
+		font-family: var(--font-mono);
+		font-size: 0.875rem;
+		line-height: 1.8;
+	}
+
+	.kiosk-contact__details strong {
+		color: var(--color-primary);
+	}
+
+	.kiosk-contact__details a {
+		color: var(--color-primary);
+		text-underline-offset: 0.2rem;
+	}
+
+	@media (min-width: 48rem) {
+		.kiosk-columns {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.kiosk-contact__content {
+			flex-direction: row;
+			align-items: end;
+			justify-content: space-between;
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.kiosk-split {
+			grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+		}
+	}
+</style>

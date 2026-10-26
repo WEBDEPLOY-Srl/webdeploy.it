@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { t } from '$lib/i18n';
+	import TiltedArt from '$lib/components/TiltedArt.svelte';
 
 	interface Props {
 		name: string;
@@ -63,14 +64,13 @@
 			</div>
 
 			{#if image}
-				<div class="readable-hero__mark">
-					<img
+				<div class="readable-hero__art">
+					<TiltedArt
 						src={image}
 						alt={imageAlt}
 						width={imageWidth}
 						height={imageHeight}
-						fetchpriority="high"
-						decoding="async"
+						eager
 					/>
 				</div>
 			{/if}
@@ -272,18 +272,9 @@
 		text-decoration: none;
 	}
 
-	.readable-hero__mark {
-		width: min(100%, 24rem);
+	.readable-hero__art {
+		width: min(100%, 22rem);
 		justify-self: center;
-		padding: clamp(1rem, 3vw, 1.75rem);
-		border: 1px solid rgba(0, 240, 255, 0.35);
-		background: rgba(14, 22, 33, 0.55);
-	}
-
-	.readable-hero__mark img {
-		display: block;
-		width: 100%;
-		height: auto;
 	}
 
 	@media (min-width: 40rem) {
@@ -291,7 +282,7 @@
 			padding-inline: 1.5rem;
 		}
 
-		.readable-hero__mark {
+		.readable-hero__art {
 			justify-self: end;
 		}
 

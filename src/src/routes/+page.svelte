@@ -2,7 +2,7 @@
 	import { t, tObj } from '$lib/i18n';
 	import Hero from '$lib/components/Hero.svelte';
 	import Seo from '$lib/components/Seo.svelte';
-	import { pixelWindowBreak } from '$lib/actions/pixelWindowBreak';
+	import TiltedArt from '$lib/components/TiltedArt.svelte';
 	import {
 		siActualbudget,
 		siAffine,
@@ -46,7 +46,16 @@
 	import { linkdingLogo } from '$lib/assets/linkdingLogo';
 
 	// Side each illustration hangs on; only the Linux art shatters its pixel window.
-	const services = [
+	type Service = {
+		key: string;
+		href: string;
+		image: string;
+		width: number;
+		height: number;
+		side: 'left' | 'right';
+		shatter: boolean;
+	};
+	const services: Service[] = [
 		{
 			key: 'linux',
 			href: '/services#linux',
@@ -172,11 +181,11 @@
 	</div>
 
 	<section class="home-section home-services" aria-labelledby="home-services-title">
-		<div class="home-container">
+		<div class="page-container">
 			<div class="home-section__intro">
-				<p class="home-eyebrow">{t('home.servicesEyebrow')}</p>
-				<h2 id="home-services-title">{t('home.servicesTitle')}</h2>
-				<p>{t('home.servicesDescription')}</p>
+				<p class="section-eyebrow">{t('home.servicesEyebrow')}</p>
+				<h2 id="home-services-title" class="section-title">{t('home.servicesTitle')}</h2>
+				<p class="section-lead">{t('home.servicesDescription')}</p>
 			</div>
 		</div>
 	</section>
@@ -187,48 +196,43 @@
 			class="home-service home-service--art-{service.side}"
 			aria-labelledby="home-service-{service.key}-title"
 		>
-			<div class="home-container home-service__layout">
+			<div class="page-container home-service__layout">
 				<div class="home-service__copy">
 					<h3 id="home-service-{service.key}-title">{t(`home.serviceSections.${service.key}.title`)}</h3>
 					<p class="home-service__subtitle">{t(`home.serviceSections.${service.key}.subtitle`)}</p>
-					<p class="home-service__lead">{t(`home.serviceSections.${service.key}.lead`)}</p>
-					<ul class="home-service__points">
+					<p class="section-lead">{t(`home.serviceSections.${service.key}.lead`)}</p>
+					<ul class="section-points">
 						{#each tObj<string[]>(`home.serviceSections.${service.key}.points`) ?? [] as point}
 							<li>{point}</li>
 						{/each}
 					</ul>
-					<a href={service.href} class="home-action">
+					<a href={service.href} class="btn-action">
 						{t(`home.serviceSections.${service.key}.linkLabel`)} <span aria-hidden="true">→</span>
 					</a>
 				</div>
-				<figure class="home-service__gallery" class:is-visible={!service.shatter}>
-					<div class="home-service__frame">
-						<img
-							src="/images/{service.image}.webp"
-							srcset="/images/{service.image}-800.webp 800w, /images/{service.image}.webp {service.width}w"
-							sizes="(min-width: 64rem) 45vw, 100vw"
-							alt={t(`home.serviceSections.${service.key}.imageAlt`)}
-							width={service.width}
-							height={service.height}
-							loading="lazy"
-							decoding="async"
-						/>
-						{#if service.shatter}
-							<canvas class="home-service__window" use:pixelWindowBreak aria-hidden="true"></canvas>
-						{/if}
-					</div>
-				</figure>
+				<div class="home-service__art">
+					<TiltedArt
+						src="/images/{service.image}.webp"
+						srcset="/images/{service.image}-800.webp 800w, /images/{service.image}.webp {service.width}w"
+						sizes="(min-width: 64rem) 45vw, 100vw"
+						alt={t(`home.serviceSections.${service.key}.imageAlt`)}
+						width={service.width}
+						height={service.height}
+						side={service.side}
+						shatter={service.shatter}
+					/>
+				</div>
 			</div>
 		</section>
 	{/each}
 
 	<section class="home-section home-about" aria-labelledby="home-about-title">
-		<div class="home-container home-about__content">
+		<div class="page-container home-about__content">
 			<div class="home-about__copy">
-				<p class="home-eyebrow">{t('home.aboutEyebrow')}</p>
-				<h2 id="home-about-title">{t('home.aboutTitle')}</h2>
-				<p>{t('home.aboutDescription')}</p>
-				<a href="/developer-manifesto" class="home-action">
+				<p class="section-eyebrow">{t('home.aboutEyebrow')}</p>
+				<h2 id="home-about-title" class="section-title">{t('home.aboutTitle')}</h2>
+				<p class="section-lead">{t('home.aboutDescription')}</p>
+				<a href="/developer-manifesto" class="btn-action">
 					{t('home.aboutLink')} <span aria-hidden="true">→</span>
 				</a>
 			</div>
@@ -259,13 +263,13 @@
 	</section>
 
 	<section class="home-section home-contact" aria-labelledby="home-contact-title">
-		<div class="home-container home-contact__content">
+		<div class="page-container home-contact__content">
 			<div>
-				<p class="home-eyebrow">{t('home.ctaEyebrow')}</p>
-				<h2 id="home-contact-title">{t('home.ctaTitle')}</h2>
-				<p>{t('home.ctaDescription')}</p>
+				<p class="section-eyebrow">{t('home.ctaEyebrow')}</p>
+				<h2 id="home-contact-title" class="section-title">{t('home.ctaTitle')}</h2>
+				<p class="section-lead">{t('home.ctaDescription')}</p>
 			</div>
-			<a href="/contacts" class="home-action">{t('home.ctaContact')}</a>
+			<a href="/contacts" class="btn-action">{t('home.ctaContact')}</a>
 		</div>
 	</section>
 </div>
@@ -273,13 +277,6 @@
 <style>
 	.home-page {
 		font-family: var(--font-reading, system-ui, sans-serif);
-	}
-
-	.home-container {
-		width: 100%;
-		max-width: 80rem;
-		margin-inline: auto;
-		padding-inline: 1rem;
 	}
 
 	.home-section {
@@ -291,13 +288,6 @@
 		padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
 	}
 
-	.home-section__intro > p:last-child {
-		margin: 1.25rem 0 0;
-		color: var(--color-text-body);
-		font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
-		line-height: 1.7;
-	}
-
 	.home-service {
 		padding: clamp(4rem, 9vw, 8rem) 0;
 		overflow-x: clip;
@@ -307,6 +297,11 @@
 		display: grid;
 		gap: clamp(3rem, 6vw, 5rem);
 		align-items: center;
+	}
+
+	/* Art leads on small screens; on wide ones it hangs on the side the data names. */
+	.home-service__art {
+		order: -1;
 	}
 
 	.home-service h3 {
@@ -326,135 +321,6 @@
 		font-size: clamp(1.25rem, 2.2vw, 1.625rem);
 		line-height: 1.25;
 		text-transform: uppercase;
-	}
-
-	.home-service__lead {
-		max-width: 37rem;
-		margin: 1.25rem 0 0;
-		color: var(--color-text-body);
-		font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
-		line-height: 1.7;
-	}
-
-	.home-service__points {
-		display: grid;
-		gap: 0.75rem;
-		max-width: 37rem;
-		margin: 1.5rem 0 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.home-service__points li {
-		position: relative;
-		padding-left: 1.5rem;
-		color: var(--color-text-body);
-		font-size: 1rem;
-		line-height: 1.6;
-	}
-
-	.home-service__points li::before {
-		position: absolute;
-		top: 0.6em;
-		left: 0;
-		width: 0.5rem;
-		height: 0.5rem;
-		background: var(--color-primary);
-		content: '';
-	}
-
-	/* The art hangs in 3D like a gallery canvas, its outer edge nearest the viewer. */
-	.home-service__gallery {
-		--tilt: -10deg;
-		position: relative;
-		order: -1;
-		margin: 0;
-		padding: 1.5rem;
-		perspective: 1000px;
-	}
-
-	/* Sparse logo-coloured pixels behind the art, densest at its centre. Two tile sizes keep
-	   the repeat from showing. */
-	.home-service__gallery::before {
-		position: absolute;
-		inset: -14% -10%;
-		background-image:
-			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' shape-rendering='crispEdges'%3E%3Crect x='56' y='68' width='4' height='4' fill='%2300f0ff' fill-opacity='1'/%3E%3Crect x='64' y='72' width='4' height='4' fill='%2300f0ff' fill-opacity='0.55'/%3E%3Crect x='64' y='60' width='4' height='4' fill='%23ff00ff' fill-opacity='0.55'/%3E%3Crect x='12' y='56' width='4' height='4' fill='%2300f0ff' fill-opacity='0.55'/%3E%3Crect x='8' y='68' width='4' height='4' fill='%23ff00ff' fill-opacity='0.35'/%3E%3Crect x='76' y='48' width='4' height='4' fill='%2300f0ff' fill-opacity='0.55'/%3E%3Crect x='76' y='0' width='4' height='4' fill='%23ff00ff' fill-opacity='0.35'/%3E%3C/svg%3E"),
-			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='152' height='152' shape-rendering='crispEdges'%3E%3Crect x='72' y='20' width='4' height='4' fill='%2300f0ff' fill-opacity='0.8'/%3E%3Crect x='108' y='96' width='4' height='4' fill='%23ff00ff' fill-opacity='0.8'/%3E%3Crect x='32' y='48' width='4' height='4' fill='%2300f0ff' fill-opacity='1'/%3E%3Crect x='0' y='56' width='4' height='4' fill='%23ff00ff' fill-opacity='1'/%3E%3Crect x='4' y='24' width='4' height='4' fill='%2300f0ff' fill-opacity='1'/%3E%3Crect x='104' y='4' width='4' height='4' fill='%23ff00ff' fill-opacity='1'/%3E%3Crect x='88' y='12' width='4' height='4' fill='%2300f0ff' fill-opacity='0.35'/%3E%3Crect x='148' y='92' width='4' height='4' fill='%23ff00ff' fill-opacity='0.55'/%3E%3Crect x='52' y='92' width='4' height='4' fill='%23ff00ff' fill-opacity='0.8'/%3E%3C/svg%3E");
-		background-position: center;
-		background-size: 96px 96px, 152px 152px;
-		mask-image: radial-gradient(ellipse at center, black 25%, transparent 70%);
-		content: '';
-	}
-
-	/* Hung back at an angle; when revealed it swings to face the viewer. The Linux art starts
-	   inside a pixel window like the Windows logo, which shatters as it swings. The other art
-	   is rendered already revealed. */
-	.home-service__frame {
-		position: relative;
-		transform: translateZ(-5rem) rotateY(var(--tilt)) rotateX(3deg);
-		transform-style: preserve-3d;
-		transition: transform 1100ms cubic-bezier(0.2, 0.8, 0.2, 1);
-	}
-
-	.home-service__frame img {
-		display: block;
-		width: 100%;
-		height: auto;
-		box-shadow:
-			0 2rem 3rem -1.5rem rgba(0, 0, 0, 0.6),
-			0 0 0 1px color-mix(in srgb, var(--color-primary) 35%, transparent);
-	}
-
-	.home-service__window {
-		position: absolute;
-		top: -0.75rem;
-		left: -0.75rem;
-		width: calc(100% + 1.5rem);
-		height: calc(100% + 0.75rem + 3.5rem);
-		transform: translateZ(1px);
-		pointer-events: none;
-	}
-
-	.home-service__gallery:global(.is-visible) .home-service__frame {
-		transform: translateZ(0) rotateY(calc(var(--tilt) * 0.3)) rotateX(1deg);
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.home-service__frame {
-			transition: none;
-		}
-	}
-
-	.home-eyebrow {
-		margin: 0 0 1rem;
-		color: var(--color-primary);
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		font-weight: 700;
-		letter-spacing: 0.12em;
-		line-height: 1.5;
-		text-transform: uppercase;
-	}
-
-	.home-section h2 {
-		margin: 0;
-		color: white;
-		font-family: var(--font-display);
-		font-size: clamp(2rem, 4.5vw, 3.25rem);
-		font-weight: 400;
-		letter-spacing: normal;
-		line-height: 1.08;
-		text-transform: uppercase;
-	}
-
-	.home-about__copy > p:not(.home-eyebrow),
-	.home-contact p:not(.home-eyebrow) {
-		max-width: 37rem;
-		margin: 1.25rem 0 0;
-		color: var(--color-text-body);
-		font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
-		line-height: 1.7;
 	}
 
 	.home-about {
@@ -549,34 +415,7 @@
 		color: var(--color-secondary);
 	}
 
-	/* Solid action button shared by every section CTA on the page. */
-	.home-action {
-		display: inline-flex;
-		gap: 0.5rem;
-		align-items: center;
-		justify-content: center;
-		min-height: 3rem;
-		margin-top: 1.5rem;
-		padding: 0.75rem 1.25rem;
-		background: var(--color-primary);
-		color: var(--color-background-dark);
-		font-family: var(--font-mono);
-		font-size: 0.875rem;
-		font-weight: 700;
-		letter-spacing: 0.04em;
-		text-decoration: none;
-	}
-
-	.home-action:hover {
-		background: white;
-	}
-
-	.home-action:focus-visible {
-		outline: 2px solid var(--color-primary);
-		outline-offset: 3px;
-	}
-
-	.home-contact__content .home-action {
+	.home-contact__content .btn-action {
 		margin-top: 0;
 	}
 
@@ -602,12 +441,6 @@
 		align-items: flex-start;
 	}
 
-	@media (min-width: 40rem) {
-		.home-container {
-			padding-inline: 1.5rem;
-		}
-	}
-
 	@media (min-width: 48rem) {
 		.home-contact__content {
 			flex-direction: row;
@@ -617,10 +450,6 @@
 	}
 
 	@media (min-width: 64rem) {
-		.home-container {
-			padding-inline: 2rem;
-		}
-
 		.home-service__layout {
 			grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
 		}
@@ -629,13 +458,8 @@
 			grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
 		}
 
-		.home-service--art-right .home-service__gallery {
-			--tilt: -22deg;
+		.home-service--art-right .home-service__art {
 			order: 0;
-		}
-
-		.home-service--art-left .home-service__gallery {
-			--tilt: 22deg;
 		}
 
 		.home-about__content {

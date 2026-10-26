@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.33.0] - 2026-10-26
+
+### Changed
+- Redesigned the inWD Kiosk page in the homepage style: readable hero with
+  the kiosk photo hung at an angle over the pixel backdrop, left-aligned
+  section titles, square cyan bullet lists, bordered panels and tiles in place
+  of the retro cards, and a contact section with a solid action button in
+  place of the magenta call-to-action band.
+
+### Added
+- Shared page section styles in the global stylesheet (container, eyebrow,
+  section title, lead, bullet list, action button) and a `TiltedArt`
+  component for angled artwork with the pixel backdrop and the optional
+  shattering pixel window; the homepage now uses both.
+
 ## [1.32.5] - 2026-10-26
 
 ### Changed

@@ -582,6 +582,116 @@ body {
 }
 
 /* ==========================================
+   PAGE SECTIONS: shared by the homepage and product pages
+   ========================================== */
+
+.page-container {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.section-eyebrow {
+  margin: 0 0 1rem;
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.section-title {
+  margin: 0;
+  color: white;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+
+.section-lead {
+  max-width: 37rem;
+  margin: 1.25rem 0 0;
+  color: var(--color-text-body);
+  font-family: var(--font-reading, system-ui, sans-serif);
+  font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+  line-height: 1.7;
+}
+
+/* Square cyan bullets in the logo colour. */
+.section-points {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 37rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.section-points li {
+  position: relative;
+  padding-left: 1.5rem;
+  color: var(--color-text-body);
+  font-family: var(--font-reading, system-ui, sans-serif);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.section-points li::before {
+  position: absolute;
+  top: 0.6em;
+  left: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--color-primary);
+  content: '';
+}
+
+/* Solid action button for section calls to action. */
+.btn-action {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-primary);
+  color: var(--color-background-dark);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.btn-action:hover {
+  background: white;
+}
+
+.btn-action:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (min-width: 40rem) {
+  .page-container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .page-container {
+    padding-inline: 2rem;
+  }
+}
+
+/* ==========================================
    BUTTONS: Retro style system
    ========================================== */
 
