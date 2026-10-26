@@ -41,7 +41,11 @@ export const it = {
 		hqTitle: 'La sede virtuale interattiva di WebDeploy',
 		hqFrameTitle: 'Sede virtuale interattiva di WebDeploy: bar al neon e scrivanie degli sviluppatori, in 2D o 3D',
 		hqHint: "Premi T o il pulsante 2D/3D per entrare · M per l'audio · C per muoverti liberamente nella scena 3D",
-		aboutImageAlt: 'Illustrazione della sede di WebDeploy',
+		toolGroups: {
+			company: 'Per gestire l’azienda',
+			infrastructure: 'Infrastruttura',
+			operations: 'Servizi gestiti'
+		},
 		aboutLink: 'Leggi il manifesto per chi sviluppa',
 		ctaEyebrow: 'Inizia da qui',
 		ctaTitle: 'Iniziamo con una conversazione',

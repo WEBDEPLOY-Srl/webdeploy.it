@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.32.0] - 2026-10-26
+
+### Added
+- The homepage "Our approach" section now shows a grid of the open source
+  tools WebDeploy runs, grouped into running the company, infrastructure,
+  and managed services, replacing the headquarters illustration. Logos come
+  from Simple Icons (CC0), inlined at build time; tools without one show a
+  pixel initial.
+
 ## [1.31.7] - 2026-10-26
 
 ### Changed

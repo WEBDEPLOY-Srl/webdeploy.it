@@ -3,6 +3,37 @@
 	import Hero from '$lib/components/Hero.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { pixelWindowBreak } from '$lib/actions/pixelWindowBreak';
+	import {
+		siActualbudget,
+		siAffine,
+		siAlpinelinux,
+		siAnsible,
+		siBorgbackup,
+		siCaddy,
+		siCaldotcom,
+		siCollaboraonline,
+		siDebian,
+		siDocker,
+		siForgejo,
+		siGrafana,
+		siJitsi,
+		siListmonk,
+		siMariadb,
+		siMatomo,
+		siMatrix,
+		siN8n,
+		siNextcloud,
+		siNginx,
+		siNtfy,
+		siOpentofu,
+		siOry,
+		siPenpot,
+		siPostgresql,
+		siPrometheus,
+		siTemporal,
+		siTrivy,
+		siWireguard
+	} from 'simple-icons';
 
 	// Side each illustration hangs on; only the Linux art shatters its pixel window.
 	const services = [
@@ -32,6 +63,63 @@
 			height: 1086,
 			side: 'right',
 			shatter: false
+		}
+	];
+
+	// Open source tools we run, from the company and infra repositories. Tools without a
+	// Simple Icons logo fall back to a pixel initial.
+	type Tool = { name: string; icon?: { path: string } };
+	const toolGroups: { key: string; tools: Tool[] }[] = [
+		{
+			key: 'company',
+			tools: [
+				{ name: 'Forgejo', icon: siForgejo },
+				{ name: 'Planka' },
+				{ name: 'AFFiNE', icon: siAffine },
+				{ name: 'Nextcloud', icon: siNextcloud },
+				{ name: 'Collabora Online', icon: siCollaboraonline },
+				{ name: 'Penpot', icon: siPenpot },
+				{ name: 'Matrix', icon: siMatrix },
+				{ name: 'Jitsi Meet', icon: siJitsi },
+				{ name: 'Stalwart' },
+				{ name: 'listmonk', icon: siListmonk },
+				{ name: 'n8n', icon: siN8n },
+				{ name: 'Matomo', icon: siMatomo },
+				{ name: 'Actual Budget', icon: siActualbudget },
+				{ name: 'Cal.com', icon: siCaldotcom }
+			]
+		},
+		{
+			key: 'infrastructure',
+			tools: [
+				{ name: 'Debian', icon: siDebian },
+				{ name: 'Alpine Linux', icon: siAlpinelinux },
+				{ name: 'Ansible', icon: siAnsible },
+				{ name: 'OpenTofu', icon: siOpentofu },
+				{ name: 'Docker', icon: siDocker },
+				{ name: 'Caddy', icon: siCaddy },
+				{ name: 'NGINX', icon: siNginx },
+				{ name: 'WireGuard', icon: siWireguard },
+				{ name: 'PostgreSQL', icon: siPostgresql },
+				{ name: 'MariaDB', icon: siMariadb },
+				{ name: 'Valkey' },
+				{ name: 'Ory', icon: siOry },
+				{ name: 'Temporal', icon: siTemporal }
+			]
+		},
+		{
+			key: 'operations',
+			tools: [
+				{ name: 'Grafana', icon: siGrafana },
+				{ name: 'Prometheus', icon: siPrometheus },
+				{ name: 'Loki' },
+				{ name: 'ntfy', icon: siNtfy },
+				{ name: 'BorgBackup', icon: siBorgbackup },
+				{ name: 'Woodpecker CI' },
+				{ name: 'Trivy', icon: siTrivy },
+				{ name: 'Suricata' },
+				{ name: 'Fail2Ban' }
+			]
 		}
 	];
 </script>
@@ -110,16 +198,6 @@
 
 	<section class="home-section home-about" aria-labelledby="home-about-title">
 		<div class="home-container home-about__content">
-			<figure class="home-about__image">
-				<img
-					src="/webdeploy-hq.svg"
-					alt={t('home.aboutImageAlt')}
-					width="1200"
-					height="514"
-					loading="lazy"
-					decoding="async"
-				/>
-			</figure>
 			<div class="home-about__copy">
 				<p class="home-eyebrow">{t('home.aboutEyebrow')}</p>
 				<h2 id="home-about-title">{t('home.aboutTitle')}</h2>
@@ -127,6 +205,25 @@
 				<a href="/developer-manifesto">
 					{t('home.aboutLink')} <span aria-hidden="true">→</span>
 				</a>
+			</div>
+			<div class="home-tools">
+				{#each toolGroups as group (group.key)}
+					<div class="home-tools__group">
+						<h3 id="home-tools-{group.key}">{t(`home.toolGroups.${group.key}`)}</h3>
+						<ul class="home-tools__grid" aria-labelledby="home-tools-{group.key}">
+							{#each group.tools as tool (tool.name)}
+								<li class="home-tools__tile">
+									{#if tool.icon}
+										<svg viewBox="0 0 24 24" aria-hidden="true"><path d={tool.icon.path} /></svg>
+									{:else}
+										<span class="home-tools__initial" aria-hidden="true">{tool.name[0]}</span>
+									{/if}
+									<span>{tool.name}</span>
+								</li>
+							{/each}
+						</ul>
+					</div>
+				{/each}
 			</div>
 		</div>
 	</section>
@@ -341,18 +438,75 @@
 		align-items: center;
 	}
 
-	.home-about__image {
-		width: min(100%, 31rem);
-		margin: 0;
-		padding: 0.75rem;
-		border: 1px solid rgba(0, 240, 255, 0.32);
-		background: var(--color-background-dark);
+	.home-tools {
+		display: grid;
+		gap: 2rem;
 	}
 
-	.home-about__image img {
-		display: block;
-		width: 100%;
-		height: auto;
+	.home-tools h3 {
+		margin: 0 0 0.75rem;
+		color: var(--color-secondary);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	.home-tools__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.home-tools__tile {
+		display: flex;
+		flex-direction: column;
+		gap: 0.625rem;
+		align-items: center;
+		justify-content: center;
+		min-height: 6rem;
+		padding: 1rem 0.5rem;
+		border: 1px solid rgba(0, 240, 255, 0.16);
+		background: var(--color-background-dark);
+		color: var(--color-text-body);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		line-height: 1.3;
+		text-align: center;
+		transition: border-color 150ms, color 150ms;
+	}
+
+	.home-tools__tile svg,
+	.home-tools__initial {
+		width: 1.75rem;
+		height: 1.75rem;
+		color: var(--color-primary);
+		transition: color 150ms;
+	}
+
+	.home-tools__tile svg {
+		fill: currentColor;
+	}
+
+	.home-tools__initial {
+		font-family: var(--font-display);
+		font-size: 2rem;
+		line-height: 1.75rem;
+		text-align: center;
+	}
+
+	.home-tools__tile:hover {
+		border-color: var(--color-secondary);
+		color: white;
+	}
+
+	.home-tools__tile:hover svg,
+	.home-tools__tile:hover .home-tools__initial {
+		color: var(--color-secondary);
 	}
 
 	.home-about__copy > a {
@@ -477,7 +631,13 @@
 		}
 
 		.home-about__content {
-			grid-template-columns: minmax(16rem, 0.8fr) minmax(0, 1fr);
+			grid-template-columns: minmax(16rem, 0.7fr) minmax(0, 1.3fr);
+			align-items: start;
+		}
+
+		.home-about__copy {
+			position: sticky;
+			top: 6rem;
 		}
 	}
 </style>

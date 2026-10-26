@@ -41,7 +41,11 @@ export const en = {
 		hqTitle: 'Interactive WebDeploy HQ',
 		hqFrameTitle: 'Interactive WebDeploy HQ: neon bar and developer desks, switchable between 2D and 3D',
 		hqHint: "Press T or the 2D/3D button to step inside · M for sound · C for free camera in 3D",
-		aboutImageAlt: 'Illustration of WebDeploy headquarters',
+		toolGroups: {
+			company: 'Running the company',
+			infrastructure: 'Infrastructure',
+			operations: 'Managed services'
+		},
 		aboutLink: 'Read the developer manifesto',
 		ctaEyebrow: 'Start here',
 		ctaTitle: 'Start with a conversation',
