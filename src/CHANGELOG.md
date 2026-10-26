@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.31.2] - 2026-10-26
+
+### Changed
+- Only the Linux workstations section keeps the shattering pixel window; the
+  encrypted storage and inwd illustrations are shown at rest without motion.
+- Homepage service sections use only the logo colours: magenta subtitles,
+  cyan bullets and links, replacing the per-illustration accents.
+
 ## [1.31.1] - 2026-10-26
 
 ### Changed

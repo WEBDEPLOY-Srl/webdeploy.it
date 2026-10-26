@@ -4,7 +4,7 @@
 	import Seo from '$lib/components/Seo.svelte';
 	import { pixelWindowBreak } from '$lib/actions/pixelWindowBreak';
 
-	// Each illustration sets its own accent and the side it hangs on.
+	// Side each illustration hangs on; only the Linux art shatters its pixel window.
 	const services = [
 		{
 			key: 'linux',
@@ -13,7 +13,7 @@
 			width: 1672,
 			height: 941,
 			side: 'right',
-			accent: '#ffb347'
+			shatter: true
 		},
 		{
 			key: 'privacy',
@@ -22,7 +22,7 @@
 			width: 1672,
 			height: 941,
 			side: 'left',
-			accent: '#5cf08a'
+			shatter: false
 		},
 		{
 			key: 'inwd',
@@ -31,7 +31,7 @@
 			width: 1448,
 			height: 1086,
 			side: 'right',
-			accent: '#ff7ab0'
+			shatter: false
 		}
 	];
 </script>
@@ -71,7 +71,6 @@
 		<section
 			id="home-service-{service.key}"
 			class="home-service home-service--art-{service.side}"
-			style="--service-accent: {service.accent};"
 			aria-labelledby="home-service-{service.key}-title"
 		>
 			<div class="home-container home-service__layout">
@@ -88,7 +87,7 @@
 						{t(`home.serviceSections.${service.key}.linkLabel`)} <span aria-hidden="true">→</span>
 					</a>
 				</div>
-				<figure class="home-service__gallery">
+				<figure class="home-service__gallery" class:is-visible={!service.shatter}>
 					<div class="home-service__frame">
 						<img
 							src="/images/{service.image}.webp"
@@ -100,7 +99,9 @@
 							loading="lazy"
 							decoding="async"
 						/>
-						<canvas class="home-service__window" use:pixelWindowBreak aria-hidden="true"></canvas>
+						{#if service.shatter}
+							<canvas class="home-service__window" use:pixelWindowBreak aria-hidden="true"></canvas>
+						{/if}
 					</div>
 				</figure>
 			</div>
@@ -193,7 +194,7 @@
 
 	.home-service__subtitle {
 		margin: 0.75rem 0 0;
-		color: var(--service-accent);
+		color: var(--color-secondary);
 		font-family: var(--font-display);
 		font-size: clamp(1.25rem, 2.2vw, 1.625rem);
 		line-height: 1.25;
@@ -231,7 +232,7 @@
 		left: 0;
 		width: 0.5rem;
 		height: 0.5rem;
-		background: var(--service-accent);
+		background: var(--color-primary);
 		content: '';
 	}
 
@@ -248,13 +249,14 @@
 	.home-service__gallery::before {
 		position: absolute;
 		inset: -12% -8%;
-		background: radial-gradient(ellipse at center, color-mix(in srgb, var(--service-accent) 38%, transparent), transparent 65%);
+		background: radial-gradient(ellipse at center, color-mix(in srgb, var(--color-primary) 38%, transparent), transparent 65%);
 		filter: blur(40px);
 		content: '';
 	}
 
-	/* Hung back at an angle inside a pixel window like the Windows logo; when revealed it swings
-	   to face the viewer and the window shatters, its pixels falling to the ground below. */
+	/* Hung back at an angle; when revealed it swings to face the viewer. The Linux art starts
+	   inside a pixel window like the Windows logo, which shatters as it swings. The other art
+	   is rendered already revealed. */
 	.home-service__frame {
 		position: relative;
 		transform: translateZ(-5rem) rotateY(var(--tilt)) rotateX(3deg);
@@ -268,7 +270,7 @@
 		height: auto;
 		box-shadow:
 			0 2rem 3rem -1.5rem rgba(0, 0, 0, 0.6),
-			0 0 0 1px color-mix(in srgb, var(--service-accent) 35%, transparent);
+			0 0 0 1px color-mix(in srgb, var(--color-primary) 35%, transparent);
 	}
 
 	.home-service__window {
@@ -365,7 +367,7 @@
 		align-items: center;
 		min-height: 2.75rem;
 		margin-top: 1.25rem;
-		color: var(--service-accent);
+		color: var(--color-primary);
 		font-family: var(--font-mono);
 		font-size: 0.875rem;
 		font-weight: 700;
@@ -387,7 +389,7 @@
 	}
 
 	.home-service__link:focus-visible {
-		outline: 2px solid var(--service-accent);
+		outline: 2px solid var(--color-primary);
 		outline-offset: 3px;
 	}
 
