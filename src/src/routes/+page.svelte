@@ -40,6 +40,7 @@
 		siWayland,
 		siWireguard
 	} from 'simple-icons';
+	import { furilabsLogo } from '$lib/assets/furilabsLogo';
 
 	// Side each illustration hangs on; only the Linux art shatters its pixel window.
 	const services = [
@@ -74,7 +75,11 @@
 
 	// Open source tools we run, from the company and infra repositories, each linked to its
 	// project site or repository. Tools without a Simple Icons logo fall back to a pixel initial.
-	type Tool = { name: string; url: string; icon?: { path: string } };
+	type Tool = {
+		name: string;
+		url: string;
+		icon?: { path: string; viewBox?: string; transform?: string };
+	};
 	const toolGroups: { key: string; tools: Tool[] }[] = [
 		{
 			key: 'company',
@@ -97,7 +102,8 @@
 				{ name: 'Firefox', url: 'https://www.firefox.com', icon: siFirefox },
 				{ name: 'Arch Linux', url: 'https://archlinux.org', icon: siArchlinux },
 				{ name: 'KDE Plasma', url: 'https://kde.org/plasma-desktop/', icon: siKdeplasma },
-				{ name: 'Wayland', url: 'https://wayland.freedesktop.org', icon: siWayland }
+				{ name: 'Wayland', url: 'https://wayland.freedesktop.org', icon: siWayland },
+				{ name: 'FuriLabs', url: 'https://furilabs.com', icon: furilabsLogo }
 			]
 		},
 		{
@@ -229,7 +235,9 @@
 								<li>
 									<a class="home-tools__tile" href={tool.url} target="_blank" rel="noopener noreferrer">
 										{#if tool.icon}
-											<svg viewBox="0 0 24 24" aria-hidden="true"><path d={tool.icon.path} /></svg>
+											<svg viewBox={tool.icon.viewBox ?? '0 0 24 24'} aria-hidden="true">
+												<path d={tool.icon.path} transform={tool.icon.transform} />
+											</svg>
 										{:else}
 											<span class="home-tools__initial" aria-hidden="true">{tool.name[0]}</span>
 										{/if}
@@ -511,7 +519,10 @@
 		transition: color 150ms;
 	}
 
+	/* Height-led so wide wordmarks such as FuriLabs keep their proportions. */
 	.home-tools__tile svg {
+		width: auto;
+		max-width: 100%;
 		fill: currentColor;
 	}
 
