@@ -53,7 +53,7 @@
             const customIcon = L.divIcon({
                 className: "custom-marker",
                 html: `<div class="w-8 h-8 bg-primary border-2 border-black flex items-center justify-center text-black font-bold">
-					<span class="material-symbols-outlined text-lg" aria-hidden="true">location_on</span>
+					<span class="pixel-icon pixel-icon-map-pin" aria-hidden="true"></span>
 				</div>`,
                 iconSize: [32, 32],
                 iconAnchor: [16, 32],

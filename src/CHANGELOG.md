@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.30.0] - 2026-10-26
+
+### Changed
+- Replaced the Material Symbols icon font with the free, MIT-licensed
+  Pixelarticons set (self-hosted woff2, license shipped alongside): header
+  dropdown chevrons, mobile menu toggle, map marker, and the LinkedIn and
+  Instagram share buttons.
+
+### Removed
+- Material Symbols Outlined font (300 KB).
+
 ## [1.29.5] - 2026-10-24
 
 ### Changed

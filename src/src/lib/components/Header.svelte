@@ -198,9 +198,9 @@
                     >
                         {t("nav.products")}
                         <span
-                            class="material-symbols-outlined text-sm"
-                            aria-hidden="true">expand_more</span
-                        >
+                            class="pixel-icon pixel-icon-chevron-down"
+                            aria-hidden="true"
+                        ></span>
                     </button>
                     <div
                         id="products-menu"
@@ -247,9 +247,9 @@
                     >
                         {t("nav.services")}
                         <span
-                            class="material-symbols-outlined text-sm"
-                            aria-hidden="true">expand_more</span
-                        >
+                            class="pixel-icon pixel-icon-chevron-down"
+                            aria-hidden="true"
+                        ></span>
                     </button>
                     <div
                         id="services-menu"
@@ -309,9 +309,12 @@
                     aria-expanded={mobileMenuOpen}
                     aria-controls="mobile-menu"
                 >
-                    <span class="material-symbols-outlined" aria-hidden="true">
-                        {mobileMenuOpen ? "close" : "menu"}
-                    </span>
+                    <span
+                        class="pixel-icon {mobileMenuOpen
+                            ? 'pixel-icon-close'
+                            : 'pixel-icon-menu'}"
+                        aria-hidden="true"
+                    ></span>
                 </button>
             </div>
         </div>
