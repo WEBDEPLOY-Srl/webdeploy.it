@@ -197,7 +197,7 @@
 							<li>{point}</li>
 						{/each}
 					</ul>
-					<a href={service.href} class="home-service__link">
+					<a href={service.href} class="home-action">
 						{t(`home.serviceSections.${service.key}.linkLabel`)} <span aria-hidden="true">→</span>
 					</a>
 				</div>
@@ -228,7 +228,7 @@
 				<p class="home-eyebrow">{t('home.aboutEyebrow')}</p>
 				<h2 id="home-about-title">{t('home.aboutTitle')}</h2>
 				<p>{t('home.aboutDescription')}</p>
-				<a href="/developer-manifesto">
+				<a href="/developer-manifesto" class="home-action">
 					{t('home.aboutLink')} <span aria-hidden="true">→</span>
 				</a>
 			</div>
@@ -265,7 +265,7 @@
 				<h2 id="home-contact-title">{t('home.ctaTitle')}</h2>
 				<p>{t('home.ctaDescription')}</p>
 			</div>
-			<a href="/contacts" class="home-contact__action">{t('home.ctaContact')}</a>
+			<a href="/contacts" class="home-action">{t('home.ctaContact')}</a>
 		</div>
 	</section>
 </div>
@@ -549,12 +549,17 @@
 		color: var(--color-secondary);
 	}
 
-	.home-about__copy > a {
+	/* Solid action button shared by every section CTA on the page. */
+	.home-action {
 		display: inline-flex;
+		gap: 0.5rem;
 		align-items: center;
-		min-height: 2.75rem;
-		margin-top: 1.25rem;
-		color: var(--color-primary);
+		justify-content: center;
+		min-height: 3rem;
+		margin-top: 1.5rem;
+		padding: 0.75rem 1.25rem;
+		background: var(--color-primary);
+		color: var(--color-background-dark);
 		font-family: var(--font-mono);
 		font-size: 0.875rem;
 		font-weight: 700;
@@ -562,35 +567,17 @@
 		text-decoration: none;
 	}
 
-	.home-service__link {
-		display: inline-flex;
-		align-items: center;
-		min-height: 2.75rem;
-		margin-top: 1.25rem;
-		color: var(--color-primary);
-		font-family: var(--font-mono);
-		font-size: 0.875rem;
-		font-weight: 700;
-		letter-spacing: 0.04em;
-		text-decoration: none;
+	.home-action:hover {
+		background: white;
 	}
 
-	.home-about__copy > a:hover,
-	.home-service__link:hover {
-		color: white;
-		text-decoration: underline;
-		text-underline-offset: 0.25rem;
-	}
-
-	.home-about__copy > a:focus-visible,
-	.home-contact__action:focus-visible {
+	.home-action:focus-visible {
 		outline: 2px solid var(--color-primary);
 		outline-offset: 3px;
 	}
 
-	.home-service__link:focus-visible {
-		outline: 2px solid var(--color-primary);
-		outline-offset: 3px;
+	.home-contact__content .home-action {
+		margin-top: 0;
 	}
 
 	.home-contact {
@@ -613,25 +600,6 @@
 		flex-direction: column;
 		gap: 2rem;
 		align-items: flex-start;
-	}
-
-	.home-contact__action {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		min-height: 3rem;
-		padding: 0.75rem 1.25rem;
-		background: var(--color-primary);
-		color: var(--color-background-dark);
-		font-family: var(--font-mono);
-		font-size: 0.875rem;
-		font-weight: 700;
-		letter-spacing: 0.04em;
-		text-decoration: none;
-	}
-
-	.home-contact__action:hover {
-		background: white;
 	}
 
 	@media (min-width: 40rem) {
