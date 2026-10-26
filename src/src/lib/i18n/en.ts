@@ -75,16 +75,16 @@ export const en = {
 				imageAlt: 'Pixel-art cube of dark panels laced with glowing green circuits, floating above the clouds at sunset'
 			},
 			inwd: {
-				title: 'inwd managed infrastructure',
-				subtitle: 'Managed infrastructure, defined in code',
-				lead: 'inwd treats servers, networks, and deployments as code. Changes go through familiar Git workflows, so every one is reviewed, tracked, and reversible.',
+				title: 'INWD infrastructure care',
+				subtitle: 'Infrastructure grows wild. INWD keeps it tended.',
+				lead: 'Managed monitoring, reporting, and patching for the servers and applications you already run. You host it. We keep it healthy.',
 				points: [
-					'Infrastructure changes through pull requests',
-					'Rollback to any earlier state from Git history',
-					'Open source tools and transparent processes',
-					'Monitoring with proactive alerts'
+					'No migration: your systems stay on-premises, on your own servers, or in the cloud',
+					'Monitoring: know what is alive, with a heartbeat for every managed asset',
+					'Maintenance: packages, certificates, and dependencies patched as an ongoing lifecycle',
+					'Reporting: a record of what is managed, what received attention, and what changed'
 				],
-				linkLabel: 'Managed infrastructure',
+				linkLabel: 'Infrastructure, tended',
 				imageAlt: 'Pixel-art forest at sunset with moss-covered server racks among the trees, a waterfall, and a stone path along a pond'
 			}
 		}

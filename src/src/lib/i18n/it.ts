@@ -75,16 +75,16 @@ export const it = {
 				imageAlt: 'Illustrazione in pixel art di un cubo di pannelli scuri percorsi da circuiti verdi luminosi, sospeso sopra le nuvole al tramonto'
 			},
 			inwd: {
-				title: 'Infrastruttura gestita inwd',
-				subtitle: 'Infrastruttura gestita, definita nel codice',
-				lead: 'inwd tratta server, reti e rilasci come codice. Le modifiche passano da workflow Git familiari, così ognuna è revisionata, tracciata e reversibile.',
+				title: 'Cura dell’infrastruttura INWD',
+				subtitle: 'L’infrastruttura cresce selvatica. INWD la tiene curata.',
+				lead: 'Monitoraggio, report e aggiornamenti gestiti per i server e le applicazioni che usi già. Tu li ospiti, noi li teniamo in salute.',
 				points: [
-					'Modifiche all’infrastruttura tramite pull request',
-					'Ritorno a qualsiasi stato precedente dalla cronologia Git',
-					'Strumenti open source e processi trasparenti',
-					'Monitoraggio con avvisi proattivi'
+					'Nessuna migrazione: i tuoi sistemi restano in sede, sui tuoi server o nel cloud',
+					'Monitoraggio: sai cosa è attivo, con un heartbeat per ogni risorsa gestita',
+					'Manutenzione: pacchetti, certificati e dipendenze aggiornati in un ciclo continuo',
+					'Report: una traccia di cosa è gestito, cosa ha richiesto attenzione e cosa è cambiato'
 				],
-				linkLabel: 'Infrastruttura gestita',
+				linkLabel: 'Infrastruttura curata',
 				imageAlt: 'Illustrazione in pixel art di una foresta al tramonto con server rack coperti di muschio tra gli alberi, una cascata e un sentiero di pietra lungo uno stagno'
 			}
 		}

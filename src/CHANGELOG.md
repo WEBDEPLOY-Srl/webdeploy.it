@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.31.6] - 2026-10-26
+
+### Changed
+- Rewrote the homepage INWD section from the inwd.org wording: managed
+  monitoring, maintenance, and reporting for the servers and applications
+  customers already run, with no migration.
+
 ## [1.31.5] - 2026-10-26
 
 ### Changed
