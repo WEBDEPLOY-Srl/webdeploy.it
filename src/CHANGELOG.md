@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.31.1] - 2026-10-26
+
+### Changed
+- The shattered pixel window on the homepage service art now fades out while
+  falling instead of piling up and being garbage collected, so each image is
+  clean in about 1.6 seconds.
+
 ## [1.31.0] - 2026-10-26
 
 ### Added

@@ -3,9 +3,8 @@ import { logAnimation } from '$lib/utils/logger';
 /**
  * Svelte action that draws a Windows-logo style window (border plus centre cross) in pixel
  * blocks, in the logo colours, over the image that precedes the canvas. When the parent figure
- * scrolls into view it gets the 'is-visible' class, the window shatters and every line,
- * sides included, falls and settles into heaps below. The heaps are then garbage collected:
- * marked (flash white) and swept away left to right, leaving the bare image.
+ * scrolls into view it gets the 'is-visible' class, the window shatters and every pixel falls,
+ * fading out before it reaches the ground, leaving the bare image.
  *
  * Usage: <canvas use:pixelWindowBreak class="..."></canvas> placed after the <img>,
  * both inside the same positioned frame, inside a <figure>.
@@ -17,16 +16,15 @@ type Block = {
 	vx: number;
 	vy: number;
 	delay: number;
-	settled: boolean;
+	startY: number;
+	alpha: number;
 	cross: boolean;
 };
 
 const PIXEL = 6;
 const GRAVITY = 0.0022; // px per ms²
 const BREAK_DELAY = 450; // lets the window swing forward before it shatters
-const COLLECT_DELAY = 900;
-const MARK_DURATION = 220;
-const SWEEP_DURATION = 700;
+const FADE_BEFORE_GROUND = 0.8; // share of the drop after which a pixel has vanished
 
 export function pixelWindowBreak(
 	canvas: HTMLCanvasElement,
@@ -42,13 +40,9 @@ export function pixelWindowBreak(
 
 	const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	let blocks: Block[] = [];
-	let stacks = new Map<number, number>();
 	let broken = false;
-	let marked = false;
-	let sweepX = -1;
 	let frame = 0;
 	let breakTimer = 0;
-	let collectTimer = 0;
 	let start = 0;
 	let last = 0;
 
@@ -68,7 +62,6 @@ export function pixelWindowBreak(
 		const reach = Math.hypot(width, height) / 2;
 
 		blocks = [];
-		stacks = new Map();
 		const add = (x: number, y: number, cross: boolean) => {
 			const distance = Math.hypot(x - cx, y - cy) / reach;
 			blocks.push({
@@ -77,7 +70,8 @@ export function pixelWindowBreak(
 				vx: ((x - cx) / reach) * 0.12 + (Math.random() - 0.5) * 0.18,
 				vy: -Math.random() * 0.22,
 				delay: distance * 260 + Math.random() * 220,
-				settled: false,
+				startY: y,
+				alpha: 1,
 				cross
 			});
 		};
@@ -97,33 +91,18 @@ export function pixelWindowBreak(
 
 	function step(dt: number, elapsed: number) {
 		const ground = canvas.clientHeight - PIXEL;
-		const maxX = canvas.clientWidth - PIXEL;
-		const lastColumn = Math.floor(maxX / PIXEL);
-		const height = (column: number) => stacks.get(column) ?? 0;
-		let moving = false;
+		let falling = false;
 		for (const block of blocks) {
-			if (block.settled) continue;
-			moving = true;
+			if (block.alpha <= 0) continue;
+			falling = true;
 			if (elapsed < block.delay) continue;
 			block.vy += GRAVITY * dt;
-			block.x = Math.min(Math.max(block.x + block.vx * dt, 0), maxX);
+			block.x += block.vx * dt;
 			block.y += block.vy * dt;
-			let column = Math.round(block.x / PIXEL);
-			if (block.y < ground - height(column) * PIXEL) continue;
-			// Slide off taller piles like sand, otherwise a falling vertical line restacks in place.
-			for (;;) {
-				const lower = [column - 1, column + 1].filter(
-					(next) => next >= 0 && next <= lastColumn && height(next) < height(column)
-				);
-				if (lower.length === 0) break;
-				column = lower[Math.floor(Math.random() * lower.length)];
-			}
-			block.x = column * PIXEL;
-			block.y = ground - height(column) * PIXEL;
-			block.settled = true;
-			stacks.set(column, height(column) + 1);
+			const drop = Math.max(ground - block.startY, PIXEL) * FADE_BEFORE_GROUND;
+			block.alpha = Math.min(1, 1 - (block.y - block.startY) / drop);
 		}
-		return moving;
+		return falling;
 	}
 
 	function draw() {
@@ -133,49 +112,32 @@ export function pixelWindowBreak(
 		const border = style.getPropertyValue('--color-primary').trim() || '#00f0ff';
 		const cross = style.getPropertyValue('--color-secondary').trim() || '#ff00ff';
 		for (const block of blocks) {
-			if (block.x < sweepX) continue;
-			ctx!.fillStyle = marked ? '#ffffff' : block.cross ? cross : border;
+			if (block.alpha <= 0) continue;
+			ctx!.globalAlpha = block.alpha;
+			ctx!.fillStyle = block.cross ? cross : border;
 			ctx!.fillRect(Math.round(block.x), Math.round(block.y), PIXEL, PIXEL);
 		}
-	}
-
-	function collected() {
-		blocks = [];
-		draw();
-		logAnimation.log('Window collected:', figure!.id || canvas.className);
-	}
-
-	function collect() {
-		marked = true;
-		draw();
-		collectTimer = window.setTimeout(() => {
-			const sweepStart = performance.now();
-			const sweep = (now: number) => {
-				sweepX = ((now - sweepStart) / SWEEP_DURATION) * canvas.clientWidth;
-				draw();
-				if (sweepX < canvas.clientWidth) frame = requestAnimationFrame(sweep);
-				else collected();
-			};
-			frame = requestAnimationFrame(sweep);
-		}, MARK_DURATION);
+		ctx!.globalAlpha = 1;
 	}
 
 	function tick(now: number) {
 		const dt = Math.min(now - last, 48);
 		last = now;
-		const moving = step(dt, now - start);
+		const falling = step(dt, now - start);
 		draw();
-		if (moving) {
+		if (falling) {
 			frame = requestAnimationFrame(tick);
 		} else {
-			collectTimer = window.setTimeout(collect, COLLECT_DELAY);
+			blocks = [];
+			logAnimation.log('Window shattered:', figure!.id || canvas.className);
 		}
 	}
 
 	function shatter() {
 		broken = true;
 		if (prefersReducedMotion) {
-			collected();
+			blocks = [];
+			draw();
 			return;
 		}
 		start = last = performance.now();
@@ -208,7 +170,6 @@ export function pixelWindowBreak(
 			intersectionObserver.disconnect();
 			resizeObserver.disconnect();
 			clearTimeout(breakTimer);
-			clearTimeout(collectTimer);
 			cancelAnimationFrame(frame);
 		}
 	};
