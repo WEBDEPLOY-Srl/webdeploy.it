@@ -85,7 +85,7 @@ export const en = {
 					'Monitoring with proactive alerts'
 				],
 				linkLabel: 'Managed infrastructure',
-				imageAlt: 'inwd infrastructure diagram: server racks linked to an orchestration hub driven from Git and the command line'
+				imageAlt: 'Pixel-art forest at sunset with moss-covered server racks among the trees, a waterfall, and a stone path along a pond'
 			}
 		}
 	},

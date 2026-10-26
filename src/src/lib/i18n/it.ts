@@ -85,7 +85,7 @@ export const it = {
 					'Monitoraggio con avvisi proattivi'
 				],
 				linkLabel: 'Infrastruttura gestita',
-				imageAlt: 'Diagramma dell’infrastruttura inwd: rack di server collegati a un hub di orchestrazione gestito da Git e riga di comando'
+				imageAlt: 'Illustrazione in pixel art di una foresta al tramonto con server rack coperti di muschio tra gli alberi, una cascata e un sentiero di pietra lungo uno stagno'
 			}
 		}
 	},

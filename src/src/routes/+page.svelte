@@ -6,7 +6,7 @@
 	const services = [
 		{ key: 'linux', href: '/services#linux', image: '/images/tux-neon-sunset-hideout.webp', width: 1200, height: 675 },
 		{ key: 'privacy', href: '/contacts', image: '/images/borg-cube-over-a-pixel-sunset.webp', width: 1200, height: 675 },
-		{ key: 'inwd', href: '/services#inwd', image: '/inwd-infra.svg', width: 800, height: 400 }
+		{ key: 'inwd', href: '/services#inwd', image: '/images/inwd-sunset.webp', width: 1200, height: 900 }
 	];
 </script>
 
