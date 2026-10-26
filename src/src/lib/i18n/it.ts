@@ -64,12 +64,12 @@ export const it = {
 			privacy: {
 				title: 'Archiviazione cifrata',
 				subtitle: 'Archiviazione che rispetta i tuoi dati',
-				lead: 'Archiviazione e infrastruttura private e cifrate, pensate per mantenere i dati della tua attività sotto il tuo controllo, con risposte chiare su dove si trovano e chi può leggerli.',
+				lead: 'Archiviazione e backup privati e cifrati, basati su BorgBackup, pensati per mantenere i dati della tua attività sotto il tuo controllo, con risposte chiare su dove si trovano e chi può leggerli.',
 				points: [
 					'Cifratura dei dati a riposo e in transito',
 					'Software open source, senza vincoli proprietari',
 					'Accessi decisi da te, verificati e documentati',
-					'Backup pianificati in base a come devi ripristinare'
+					'Backup con BorgBackup, deduplicati e cifrati prima di lasciare i tuoi computer'
 				],
 				linkLabel: "Parlaci dell'archiviazione",
 				imageAlt: 'Illustrazione in pixel art di un cubo di pannelli scuri percorsi da circuiti verdi luminosi, sospeso sopra le nuvole al tramonto'

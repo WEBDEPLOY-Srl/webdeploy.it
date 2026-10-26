@@ -64,12 +64,12 @@ export const en = {
 			privacy: {
 				title: 'Encrypted storage',
 				subtitle: 'Storage that respects your data',
-				lead: 'Private, encrypted storage and infrastructure designed to keep your business data in your hands, with clear answers about where it lives and who can read it.',
+				lead: 'Private, encrypted storage and backups built on BorgBackup, designed to keep your business data in your hands, with clear answers about where it lives and who can read it.',
 				points: [
 					'Encryption for data at rest and in transit',
 					'Open source software, with no proprietary lock-in',
 					'Access you decide, reviewed and documented',
-					'Backups planned around how you need to recover'
+					'BorgBackup backups, deduplicated and encrypted before they leave your machines'
 				],
 				linkLabel: 'Talk to us about storage',
 				imageAlt: 'Pixel-art cube of dark panels laced with glowing green circuits, floating above the clouds at sunset'
