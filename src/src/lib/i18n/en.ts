@@ -75,7 +75,7 @@ export const en = {
 				imageAlt: 'Pixel-art cube of dark panels laced with glowing green circuits, floating above the clouds at sunset'
 			},
 			inwd: {
-				title: 'INWD infrastructure care',
+				title: 'INWD managed infrastructure',
 				subtitle: 'Infrastructure grows wild. INWD keeps it tended.',
 				lead: 'Managed monitoring, reporting, and patching for the servers and applications you already run. You host it. We keep it healthy.',
 				points: [

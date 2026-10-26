@@ -75,7 +75,7 @@ export const it = {
 				imageAlt: 'Illustrazione in pixel art di un cubo di pannelli scuri percorsi da circuiti verdi luminosi, sospeso sopra le nuvole al tramonto'
 			},
 			inwd: {
-				title: 'Cura dell’infrastruttura INWD',
+				title: 'Infrastruttura gestita INWD',
 				subtitle: 'L’infrastruttura cresce selvatica. INWD la tiene curata.',
 				lead: 'Monitoraggio, report e aggiornamenti gestiti per i server e le applicazioni che usi già. Tu li ospiti, noi li teniamo in salute.',
 				points: [
