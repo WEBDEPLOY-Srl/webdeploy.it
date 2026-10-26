@@ -14,8 +14,13 @@
 		shatter?: boolean;
 		/** Load immediately, for art above the fold. */
 		eager?: boolean;
-		/** Decoration behind the art: sparse pixels, pixel clouds, INWD leaves or nothing. */
-		backdrop?: 'pixels' | 'clouds' | 'leaves' | 'none';
+		/** Decoration behind the art: sparse pixels, INWD leaves or nothing. */
+		backdrop?: 'pixels' | 'leaves' | 'none';
+		/**
+		 * Artwork continued past the image edges, drawn behind it and tilting with it. x and y are
+		 * the margins it adds on each side, as percentages of the image width and height.
+		 */
+		extension?: { src: string; x: number; y: number };
 	}
 
 	let {
@@ -28,12 +33,24 @@
 		side = 'right',
 		shatter = false,
 		eager = false,
-		backdrop = 'pixels'
+		backdrop = 'pixels',
+		extension
 	}: Props = $props();
 </script>
 
-<figure class="tilted-art tilted-art--{side} tilted-art--{backdrop}" class:is-visible={!shatter}>
+<figure
+	class="tilted-art tilted-art--{side} tilted-art--{backdrop}"
+	class:tilted-art--extended={extension}
+	class:is-visible={!shatter}
+>
 	<div class="tilted-art__frame">
+		{#if extension}
+			<span
+				class="tilted-art__extension"
+				style="inset: -{extension.y}% -{extension.x}%; background-image: url('{extension.src}');"
+				aria-hidden="true"
+			></span>
+		{/if}
 		<img
 			{src}
 			{srcset}
@@ -78,13 +95,6 @@
 		content: none;
 	}
 
-	/* Stepped pixel clouds lit by a sunset, scattered around the art. */
-	.tilted-art--clouds::before {
-		inset: -18% -16%;
-		background: url('/images/backdrops/pixel-clouds.svg') center / 100% 100% no-repeat;
-		mask-image: none;
-	}
-
 	/* The inwd.org leaf edge, pixelated, growing up behind the bottom of the art. */
 	.tilted-art--leaves::before {
 		inset: auto -14% -8%;
@@ -110,6 +120,24 @@
 		box-shadow:
 			0 2rem 3rem -1.5rem rgba(0, 0, 0, 0.6),
 			0 0 0 1px color-mix(in srgb, var(--color-primary) 35%, transparent);
+	}
+
+	/* Sits behind the image in the same 3D plane, so it stays aligned as the art swings. */
+	.tilted-art__extension {
+		position: absolute;
+		background-position: center;
+		background-repeat: no-repeat;
+		background-size: 100% 100%;
+		image-rendering: pixelated;
+	}
+
+	.tilted-art__frame img {
+		position: relative;
+	}
+
+	/* The edge line and drop shadow would cut the art off from its continuation. */
+	.tilted-art--extended .tilted-art__frame img {
+		box-shadow: none;
 	}
 
 	.tilted-art__window {

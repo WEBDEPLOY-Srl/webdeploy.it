@@ -54,7 +54,8 @@
 		height: number;
 		side: 'left' | 'right';
 		shatter: boolean;
-		backdrop: 'pixels' | 'clouds' | 'leaves' | 'none';
+		backdrop: 'pixels' | 'leaves' | 'none';
+		extension?: { src: string; x: number; y: number };
 	};
 	const services: Service[] = [
 		{
@@ -75,7 +76,9 @@
 			height: 941,
 			side: 'left',
 			shatter: false,
-			backdrop: 'clouds'
+			backdrop: 'none',
+			// Clouds grown from those touching the art's edges (scripts/cloud-edge.py).
+			extension: { src: '/images/backdrops/borg-cube-cloud-edge.svg', x: 10.9375, y: 16.6667 }
 		},
 		{
 			key: 'inwd',
@@ -225,6 +228,7 @@
 						side={service.side}
 						shatter={service.shatter}
 						backdrop={service.backdrop}
+						extension={service.extension}
 					/>
 				</div>
 			</div>
