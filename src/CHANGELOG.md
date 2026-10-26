@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.30.2] - 2026-10-26
+
+### Changed
+- Replaced the privacy icon in the homepage encrypted storage section with the
+  Borg Cube over a Pixel Sunset illustration (WebP), with descriptive alt text.
+  All three homepage service sections now share one full-width image layout.
+
 ## [1.30.1] - 2026-10-26
 
 ### Changed

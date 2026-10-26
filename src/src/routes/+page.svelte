@@ -4,9 +4,9 @@
 	import Seo from '$lib/components/Seo.svelte';
 
 	const services = [
-		{ key: 'linux', href: '/services#linux', image: '/images/tux-neon-sunset-hideout.webp', wide: true, width: 1200, height: 675 },
-		{ key: 'privacy', href: '/contacts', image: '/icon-privacy.svg', wide: false },
-		{ key: 'inwd', href: '/services#inwd', image: '/inwd-infra.svg', wide: true, width: 800, height: 400 }
+		{ key: 'linux', href: '/services#linux', image: '/images/tux-neon-sunset-hideout.webp', width: 1200, height: 675 },
+		{ key: 'privacy', href: '/contacts', image: '/images/borg-cube-over-a-pixel-sunset.webp', width: 1200, height: 675 },
+		{ key: 'inwd', href: '/services#inwd', image: '/inwd-infra.svg', width: 800, height: 400 }
 	];
 </script>
 
@@ -62,19 +62,15 @@
 						{t(`home.serviceSections.${service.key}.linkLabel`)} <span aria-hidden="true">→</span>
 					</a>
 				</div>
-				<figure class="home-service__visual" class:home-service__visual--wide={service.wide}>
-					{#if service.wide}
-						<img
-							src={service.image}
-							alt={t(`home.serviceSections.${service.key}.imageAlt`)}
-							width={service.width}
-							height={service.height}
-							loading="lazy"
-							decoding="async"
-						/>
-					{:else}
-						<img src={service.image} alt="" width="160" height="160" loading="lazy" decoding="async" />
-					{/if}
+				<figure class="home-service__visual">
+					<img
+						src={service.image}
+						alt={t(`home.serviceSections.${service.key}.imageAlt`)}
+						width={service.width}
+						height={service.height}
+						loading="lazy"
+						decoding="async"
+					/>
 				</figure>
 			</div>
 		</section>
@@ -216,12 +212,10 @@
 	}
 
 	.home-service__visual {
-		display: grid;
-		place-items: center;
 		width: 100%;
 		max-width: 31rem;
-		aspect-ratio: 4 / 3;
 		margin: 0;
+		padding: 0.75rem;
 		border: 1px solid rgba(0, 240, 255, 0.32);
 		background:
 			radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.12), transparent 65%),
@@ -229,18 +223,9 @@
 	}
 
 	.home-service__visual img {
-		width: clamp(6rem, 30%, 10rem);
-		height: auto;
-	}
-
-	.home-service__visual--wide {
-		aspect-ratio: auto;
-		padding: 0.75rem;
-	}
-
-	.home-service__visual--wide img {
 		display: block;
 		width: 100%;
+		height: auto;
 	}
 
 	.home-eyebrow {

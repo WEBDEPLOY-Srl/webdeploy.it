@@ -71,7 +71,8 @@ export const it = {
 					'Accessi decisi da te, verificati e documentati',
 					'Backup pianificati in base a come devi ripristinare'
 				],
-				linkLabel: "Parlaci dell'archiviazione"
+				linkLabel: "Parlaci dell'archiviazione",
+				imageAlt: 'Illustrazione in pixel art di un cubo di pannelli scuri percorsi da circuiti verdi luminosi, sospeso sopra le nuvole al tramonto'
 			},
 			inwd: {
 				title: 'Infrastruttura gestita inwd',

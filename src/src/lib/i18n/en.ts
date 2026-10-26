@@ -71,7 +71,8 @@ export const en = {
 					'Access you decide, reviewed and documented',
 					'Backups planned around how you need to recover'
 				],
-				linkLabel: 'Talk to us about storage'
+				linkLabel: 'Talk to us about storage',
+				imageAlt: 'Pixel-art cube of dark panels laced with glowing green circuits, floating above the clouds at sunset'
 			},
 			inwd: {
 				title: 'inwd managed infrastructure',
