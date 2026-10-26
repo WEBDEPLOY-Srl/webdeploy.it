@@ -58,7 +58,8 @@ export const it = {
 					'Formazione costruita su come lavora davvero ogni team',
 					'Gestione continua, aggiornamenti e aiuto quando qualcosa si rompe'
 				],
-				linkLabel: 'Migrazione a Linux'
+				linkLabel: 'Migrazione a Linux',
+				imageAlt: 'Illustrazione in pixel art di Tux, il pinguino, al portatile in un rifugio coperto di rampicanti e luci al neon, con server rack e skyline al tramonto'
 			},
 			privacy: {
 				title: 'Archiviazione cifrata',

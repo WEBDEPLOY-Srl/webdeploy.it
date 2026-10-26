@@ -4,9 +4,9 @@
 	import Seo from '$lib/components/Seo.svelte';
 
 	const services = [
-		{ key: 'linux', href: '/services#linux', image: '/icon-linux.svg', diagram: false },
-		{ key: 'privacy', href: '/contacts', image: '/icon-privacy.svg', diagram: false },
-		{ key: 'inwd', href: '/services#inwd', image: '/inwd-infra.svg', diagram: true }
+		{ key: 'linux', href: '/services#linux', image: '/images/tux-neon-sunset-hideout.webp', wide: true, width: 1200, height: 675 },
+		{ key: 'privacy', href: '/contacts', image: '/icon-privacy.svg', wide: false },
+		{ key: 'inwd', href: '/services#inwd', image: '/inwd-infra.svg', wide: true, width: 800, height: 400 }
 	];
 </script>
 
@@ -62,13 +62,13 @@
 						{t(`home.serviceSections.${service.key}.linkLabel`)} <span aria-hidden="true">→</span>
 					</a>
 				</div>
-				<figure class="home-service__visual" class:home-service__visual--diagram={service.diagram}>
-					{#if service.diagram}
+				<figure class="home-service__visual" class:home-service__visual--wide={service.wide}>
+					{#if service.wide}
 						<img
 							src={service.image}
 							alt={t(`home.serviceSections.${service.key}.imageAlt`)}
-							width="800"
-							height="400"
+							width={service.width}
+							height={service.height}
 							loading="lazy"
 							decoding="async"
 						/>
@@ -233,12 +233,12 @@
 		height: auto;
 	}
 
-	.home-service__visual--diagram {
+	.home-service__visual--wide {
 		aspect-ratio: auto;
 		padding: 0.75rem;
 	}
 
-	.home-service__visual--diagram img {
+	.home-service__visual--wide img {
 		display: block;
 		width: 100%;
 	}

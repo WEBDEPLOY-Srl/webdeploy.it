@@ -58,7 +58,8 @@ export const en = {
 					'Training shaped around how each team actually works',
 					'Ongoing management, updates, and help when something breaks'
 				],
-				linkLabel: 'Linux migration'
+				linkLabel: 'Linux migration',
+				imageAlt: 'Pixel-art Tux the penguin working on a laptop in a neon-lit, vine-covered hideout with server racks and a sunset skyline'
 			},
 			privacy: {
 				title: 'Encrypted storage',
