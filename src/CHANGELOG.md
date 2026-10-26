@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.31.0] - 2026-10-26
+
+### Added
+- Homepage service sections now hang each illustration at an angle inside a
+  pixel window drawn in the logo colours (cyan border, magenta centre cross).
+  When a section scrolls into view the image swings forward, the window
+  shatters, its pixels fall into heaps and are then garbage collected
+  (marked, then swept away). Visitors who prefer reduced motion see the end
+  state immediately.
+
+### Changed
+- Service section illustrations are served at full resolution with 800 px
+  variants for small screens, and each section takes its accent colour from
+  its artwork.
+
 ## [1.30.3] - 2026-10-26
 
 ### Changed

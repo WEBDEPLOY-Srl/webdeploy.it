@@ -2,11 +2,37 @@
 	import { t, tObj } from '$lib/i18n';
 	import Hero from '$lib/components/Hero.svelte';
 	import Seo from '$lib/components/Seo.svelte';
+	import { pixelWindowBreak } from '$lib/actions/pixelWindowBreak';
 
+	// Each illustration sets its own accent and the side it hangs on.
 	const services = [
-		{ key: 'linux', href: '/services#linux', image: '/images/tux-neon-sunset-hideout.webp', width: 1200, height: 675 },
-		{ key: 'privacy', href: '/contacts', image: '/images/borg-cube-over-a-pixel-sunset.webp', width: 1200, height: 675 },
-		{ key: 'inwd', href: '/services#inwd', image: '/images/inwd-sunset.webp', width: 1200, height: 900 }
+		{
+			key: 'linux',
+			href: '/services#linux',
+			image: 'tux-neon-sunset-hideout',
+			width: 1672,
+			height: 941,
+			side: 'right',
+			accent: '#ffb347'
+		},
+		{
+			key: 'privacy',
+			href: '/contacts',
+			image: 'borg-cube-over-a-pixel-sunset',
+			width: 1672,
+			height: 941,
+			side: 'left',
+			accent: '#5cf08a'
+		},
+		{
+			key: 'inwd',
+			href: '/services#inwd',
+			image: 'inwd-sunset',
+			width: 1448,
+			height: 1086,
+			side: 'right',
+			accent: '#ff7ab0'
+		}
 	];
 </script>
 
@@ -41,11 +67,11 @@
 		</div>
 	</section>
 
-	{#each services as service, index (service.key)}
+	{#each services as service (service.key)}
 		<section
 			id="home-service-{service.key}"
-			class="home-service"
-			class:home-service--alt={index % 2 === 1}
+			class="home-service home-service--art-{service.side}"
+			style="--service-accent: {service.accent};"
 			aria-labelledby="home-service-{service.key}-title"
 		>
 			<div class="home-container home-service__layout">
@@ -62,15 +88,20 @@
 						{t(`home.serviceSections.${service.key}.linkLabel`)} <span aria-hidden="true">→</span>
 					</a>
 				</div>
-				<figure class="home-service__visual">
-					<img
-						src={service.image}
-						alt={t(`home.serviceSections.${service.key}.imageAlt`)}
-						width={service.width}
-						height={service.height}
-						loading="lazy"
-						decoding="async"
-					/>
+				<figure class="home-service__gallery">
+					<div class="home-service__frame">
+						<img
+							src="/images/{service.image}.webp"
+							srcset="/images/{service.image}-800.webp 800w, /images/{service.image}.webp {service.width}w"
+							sizes="(min-width: 64rem) 45vw, 100vw"
+							alt={t(`home.serviceSections.${service.key}.imageAlt`)}
+							width={service.width}
+							height={service.height}
+							loading="lazy"
+							decoding="async"
+						/>
+						<canvas class="home-service__window" use:pixelWindowBreak aria-hidden="true"></canvas>
+					</div>
 				</figure>
 			</div>
 		</section>
@@ -129,7 +160,7 @@
 
 
 	.home-services {
-		padding-bottom: 0;
+		padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
 	}
 
 	.home-section__intro > p:last-child {
@@ -140,39 +171,32 @@
 	}
 
 	.home-service {
-		padding: clamp(3.5rem, 7vw, 6rem) 0;
-	}
-
-	.home-service + .home-service {
-		border-top: 1px solid rgba(0, 240, 255, 0.12);
-	}
-
-	.home-service--alt {
-		background: rgba(14, 22, 33, 0.68);
+		padding: clamp(4rem, 9vw, 8rem) 0;
+		overflow-x: clip;
 	}
 
 	.home-service__layout {
 		display: grid;
-		gap: clamp(2rem, 5vw, 4rem);
+		gap: clamp(3rem, 6vw, 5rem);
 		align-items: center;
-	}
-
-	.home-service__subtitle {
-		margin: 0.75rem 0 0;
-		color: var(--color-primary);
-		font-family: var(--font-display);
-		font-size: clamp(1.25rem, 2.2vw, 1.625rem);
-		line-height: 1.25;
-		text-transform: uppercase;
 	}
 
 	.home-service h3 {
 		margin: 0;
 		color: white;
 		font-family: var(--font-display);
-		font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+		font-size: clamp(2rem, 4.5vw, 3.5rem);
 		font-weight: 400;
-		line-height: 1.12;
+		line-height: 1.05;
+		text-transform: uppercase;
+	}
+
+	.home-service__subtitle {
+		margin: 0.75rem 0 0;
+		color: var(--service-accent);
+		font-family: var(--font-display);
+		font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+		line-height: 1.25;
 		text-transform: uppercase;
 	}
 
@@ -207,25 +231,64 @@
 		left: 0;
 		width: 0.5rem;
 		height: 0.5rem;
-		background: var(--color-primary);
+		background: var(--service-accent);
 		content: '';
 	}
 
-	.home-service__visual {
-		width: 100%;
-		max-width: 31rem;
+	/* The art hangs in 3D like a gallery canvas, its outer edge nearest the viewer. */
+	.home-service__gallery {
+		--tilt: -10deg;
+		position: relative;
+		order: -1;
 		margin: 0;
-		padding: 0.75rem;
-		border: 1px solid rgba(0, 240, 255, 0.32);
-		background:
-			radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.12), transparent 65%),
-			var(--color-background-dark);
+		padding: 1.5rem;
+		perspective: 1000px;
 	}
 
-	.home-service__visual img {
+	.home-service__gallery::before {
+		position: absolute;
+		inset: -12% -8%;
+		background: radial-gradient(ellipse at center, color-mix(in srgb, var(--service-accent) 38%, transparent), transparent 65%);
+		filter: blur(40px);
+		content: '';
+	}
+
+	/* Hung back at an angle inside a pixel window like the Windows logo; when revealed it swings
+	   to face the viewer and the window shatters, its pixels falling to the ground below. */
+	.home-service__frame {
+		position: relative;
+		transform: translateZ(-5rem) rotateY(var(--tilt)) rotateX(3deg);
+		transform-style: preserve-3d;
+		transition: transform 1100ms cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	.home-service__frame img {
 		display: block;
 		width: 100%;
 		height: auto;
+		box-shadow:
+			0 2rem 3rem -1.5rem rgba(0, 0, 0, 0.6),
+			0 0 0 1px color-mix(in srgb, var(--service-accent) 35%, transparent);
+	}
+
+	.home-service__window {
+		position: absolute;
+		top: -0.75rem;
+		left: -0.75rem;
+		width: calc(100% + 1.5rem);
+		height: calc(100% + 0.75rem + 3.5rem);
+		transform: translateZ(1px);
+		pointer-events: none;
+	}
+
+	.home-service__gallery:global(.is-visible) .home-service__frame {
+		transform: translateZ(0) rotateY(calc(var(--tilt) * 0.3)) rotateX(1deg);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.home-service__frame {
+			transition: none;
+		}
 	}
 
 	.home-eyebrow {
@@ -284,13 +347,25 @@
 		height: auto;
 	}
 
-	.home-about__copy > a,
-	.home-service__link {
+	.home-about__copy > a {
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.75rem;
 		margin-top: 1.25rem;
 		color: var(--color-primary);
+		font-family: var(--font-mono);
+		font-size: 0.875rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-decoration: none;
+	}
+
+	.home-service__link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		margin-top: 1.25rem;
+		color: var(--service-accent);
 		font-family: var(--font-mono);
 		font-size: 0.875rem;
 		font-weight: 700;
@@ -306,9 +381,13 @@
 	}
 
 	.home-about__copy > a:focus-visible,
-	.home-service__link:focus-visible,
 	.home-contact__action:focus-visible {
 		outline: 2px solid var(--color-primary);
+		outline-offset: 3px;
+	}
+
+	.home-service__link:focus-visible {
+		outline: 2px solid var(--service-accent);
 		outline-offset: 3px;
 	}
 
@@ -373,19 +452,20 @@
 		}
 
 		.home-service__layout {
+			grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		}
+
+		.home-service--art-left .home-service__layout {
 			grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
 		}
 
-		.home-service__visual {
-			justify-self: end;
+		.home-service--art-right .home-service__gallery {
+			--tilt: -22deg;
+			order: 0;
 		}
 
-		.home-service--alt .home-service__copy {
-			order: 2;
-		}
-
-		.home-service--alt .home-service__visual {
-			justify-self: start;
+		.home-service--art-left .home-service__gallery {
+			--tilt: 22deg;
 		}
 
 		.home-about__content {
