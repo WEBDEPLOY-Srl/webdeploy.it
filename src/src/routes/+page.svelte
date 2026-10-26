@@ -34,13 +34,16 @@
 		siPenpot,
 		siPostgresql,
 		siPrometheus,
+		siSentry,
 		siTemporal,
 		siThunderbird,
 		siTrivy,
 		siWayland,
 		siWireguard
 	} from 'simple-icons';
+	import { borgwarehouseLogo } from '$lib/assets/borgwarehouseLogo';
 	import { furilabsLogo } from '$lib/assets/furilabsLogo';
+	import { linkdingLogo } from '$lib/assets/linkdingLogo';
 
 	// Side each illustration hangs on; only the Linux art shatters its pixel window.
 	const services = [
@@ -98,6 +101,7 @@
 				{ name: 'n8n', url: 'https://n8n.io', icon: siN8n },
 				{ name: 'Matomo', url: 'https://matomo.org', icon: siMatomo },
 				{ name: 'Actual Budget', url: 'https://actualbudget.org', icon: siActualbudget },
+				{ name: 'linkding', url: 'https://linkding.link', icon: linkdingLogo },
 				{ name: 'Thunderbird', url: 'https://www.thunderbird.net', icon: siThunderbird },
 				{ name: 'Firefox', url: 'https://www.firefox.com', icon: siFirefox },
 				{ name: 'Arch Linux', url: 'https://archlinux.org', icon: siArchlinux },
@@ -132,9 +136,11 @@
 			tools: [
 				{ name: 'Grafana', url: 'https://grafana.com/oss/grafana/', icon: siGrafana },
 				{ name: 'Prometheus', url: 'https://prometheus.io', icon: siPrometheus },
+				{ name: 'Sentry', url: 'https://github.com/getsentry/sentry', icon: siSentry },
 				{ name: 'Loki', url: 'https://grafana.com/oss/loki/' },
 				{ name: 'ntfy', url: 'https://ntfy.sh', icon: siNtfy },
 				{ name: 'BorgBackup', url: 'https://www.borgbackup.org', icon: siBorgbackup },
+				{ name: 'BorgWarehouse', url: 'https://borgwarehouse.com', icon: borgwarehouseLogo },
 				{ name: 'Woodpecker CI', url: 'https://woodpecker-ci.org' },
 				{ name: 'Trivy', url: 'https://trivy.dev', icon: siTrivy },
 				{ name: 'Suricata', url: 'https://suricata.io' },
