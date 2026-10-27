@@ -14,13 +14,14 @@
 		shatter?: boolean;
 		/** Load immediately, for art above the fold. */
 		eager?: boolean;
-		/** Decoration behind the art: sparse pixels, INWD leaves or nothing. */
-		backdrop?: 'pixels' | 'leaves' | 'none';
+		/** Decoration behind the art: sparse pixels or nothing. */
+		backdrop?: 'pixels' | 'none';
 		/**
 		 * Artwork continued past the image edges, drawn behind it and tilting with it. x and y are
-		 * the margins it adds on each side, as percentages of the image width and height.
+		 * the margins it adds on each side, as percentages of the image width and height. With
+		 * `front` it is drawn over the image instead, for things growing over its edges.
 		 */
-		extension?: { src: string; x: number; y: number };
+		extension?: { src: string; x: number; y: number; front?: boolean };
 	}
 
 	let {
@@ -47,6 +48,7 @@
 		{#if extension}
 			<span
 				class="tilted-art__extension"
+				class:tilted-art__extension--front={extension.front}
 				style="inset: -{extension.y}% -{extension.x}%; background-image: url('{extension.src}');"
 				aria-hidden="true"
 			></span>
@@ -95,14 +97,6 @@
 		content: none;
 	}
 
-	/* The inwd.org leaf edge, pixelated, growing up behind the bottom of the art. */
-	.tilted-art--leaves::before {
-		inset: auto -14% -8%;
-		height: 42%;
-		background: url('/images/backdrops/inwd-leaves.svg') center bottom / auto 100% repeat-x;
-		mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-	}
-
 	/* Hung back at an angle; when revealed it swings to face the viewer. With `shatter` the art
 	   starts inside a pixel window like the Windows logo, which breaks as it swings; otherwise
 	   it is rendered already revealed. */
@@ -133,6 +127,12 @@
 
 	.tilted-art__frame img {
 		position: relative;
+	}
+
+	.tilted-art__extension--front {
+		z-index: 1;
+		transform: translateZ(1px);
+		pointer-events: none;
 	}
 
 	/* The edge line and drop shadow would cut the art off from its continuation. */

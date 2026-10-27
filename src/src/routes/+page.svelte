@@ -54,8 +54,8 @@
 		height: number;
 		side: 'left' | 'right';
 		shatter: boolean;
-		backdrop: 'pixels' | 'leaves' | 'none';
-		extension?: { src: string; x: number; y: number };
+		backdrop: 'pixels' | 'none';
+		extension?: { src: string; x: number; y: number; front?: boolean };
 	};
 	const services: Service[] = [
 		{
@@ -88,7 +88,9 @@
 			height: 1086,
 			side: 'right',
 			shatter: false,
-			backdrop: 'leaves'
+			backdrop: 'none',
+			// Herbs and leaves growing over the art's edges (scripts/herb-edge.py).
+			extension: { src: '/images/backdrops/inwd-herbs.svg', x: 8.9286, y: 11.9048, front: true }
 		}
 	];
 
