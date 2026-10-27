@@ -100,12 +100,10 @@ for cx in (MX - 1, MX + GW):
             elif ix >= GW:
                 ix = 2 * GW - ix - 1
             iy = y - MY
-            if iy >= GH and cx > MX:
-                # Right corner: the rows 18 up are lit cloud tops there, so reflect the image's
-                # bottom rows (cloud bodies) instead.
+            if iy >= GH:
+                # Below the image, reflect its bottom rows (cloud bodies) so no band of lit
+                # cloud tops repeats under the corner.
                 iy = GH - 1 - (iy - GH) % 8
-            while iy >= GH:
-                iy -= 18
             c = img[iy][min(GW - 1, ix)]
             if not is_cloud(c):
                 c = base if (x, y + 2) not in pts else body
