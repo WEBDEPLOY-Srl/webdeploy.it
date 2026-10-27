@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.34.4] - 2026-10-27
+
+### Changed
+- The two big corner clouds around the encrypted storage art are now filled
+  with the artwork's own cloud pixels instead of flat shading.
+
 ## [1.34.3] - 2026-10-26
 
 ### Changed

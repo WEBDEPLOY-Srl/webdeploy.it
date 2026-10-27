@@ -84,20 +84,28 @@ for cx in (MX - 1, MX + GW):
     region = sorted((img[GH - 1 - k][min(GW - 1, max(0, j))]
                      for k in range(14) for j in range(cx - MX - 16, cx - MX + 16)
                      if is_cloud(img[GH - 1 - k][min(GW - 1, max(0, j))])), key=lum)
-    lit, glow = region[-1], region[int(len(region) * 0.93)]
+    lit = region[-1]
     body, base = region[int(len(region) * 0.72)], region[int(len(region) * 0.45)]
     for x, y in pts:
         if inside(x, y) or not (0 <= x < GW + 2 * MX and 0 <= y < GH + 2 * MY):
             continue
         if (x, y - 1) not in pts:
             c = lit
-        elif (x, y - 2) not in pts:
-            c = glow
-        elif (x, y + 2) not in pts:
-            c = base
         else:
-            c = body
-        put(x, y, c, 0.92)
+            # Fill with the art's own cloud pixels: mirrored across the side edge, and lifted
+            # back into the image for cells below it, so the light still comes from above.
+            ix = x - MX
+            if ix < 0:
+                ix = -ix - 1
+            elif ix >= GW:
+                ix = 2 * GW - ix - 1
+            iy = y - MY
+            while iy >= GH:
+                iy -= 18
+            c = img[iy][min(GW - 1, ix)]
+            if not is_cloud(c):
+                c = base if (x, y + 2) not in pts else body
+        put(x, y, c, 1)
 
 # Underlay the border row behind the image itself, so no seam shows where its anti-aliased
 # edge meets the continuation.
