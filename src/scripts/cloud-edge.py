@@ -100,6 +100,10 @@ for cx in (MX - 1, MX + GW):
             elif ix >= GW:
                 ix = 2 * GW - ix - 1
             iy = y - MY
+            if iy >= GH and cx > MX:
+                # Right corner: the rows 18 up are lit cloud tops there, so reflect the image's
+                # bottom rows (cloud bodies) instead.
+                iy = GH - 1 - (iy - GH) % 8
             while iy >= GH:
                 iy -= 18
             c = img[iy][min(GW - 1, ix)]
