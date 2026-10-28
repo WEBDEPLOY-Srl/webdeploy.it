@@ -63,7 +63,7 @@ export const en = {
 					'Ongoing management, updates, and help when something breaks'
 				],
 				linkLabel: 'Linux migration',
-				imageAlt: 'Pixel-art Tux the penguin working on a laptop in a neon-lit, vine-covered hideout with server racks and a sunset skyline'
+				imageAlt: 'Black desk with four monitors, one on a raised arm, a keyboard and mouse, and a tower PC glowing red underneath'
 			},
 			privacy: {
 				title: 'Encrypted storage',

@@ -45,7 +45,7 @@
 	import { furilabsLogo } from '$lib/assets/furilabsLogo';
 	import { linkdingLogo } from '$lib/assets/linkdingLogo';
 
-	// Side each illustration hangs on; only the Linux art shatters its pixel window.
+	// Side each illustration hangs on; `flat` art (a transparent cut-out) is shown upright.
 	type Service = {
 		key: string;
 		href: string;
@@ -53,7 +53,7 @@
 		width: number;
 		height: number;
 		side: 'left' | 'right';
-		shatter: boolean;
+		flat?: boolean;
 		backdrop: 'pixels' | 'none';
 		extension?: { src: string; x: number; y: number; front?: boolean };
 	};
@@ -61,11 +61,11 @@
 		{
 			key: 'linux',
 			href: '/services#linux',
-			image: 'tux-neon-sunset-hideout',
-			width: 1672,
-			height: 941,
+			image: 'linux-workstation',
+			width: 1102,
+			height: 1399,
 			side: 'right',
-			shatter: true,
+			flat: true,
 			backdrop: 'none'
 		},
 		{
@@ -75,7 +75,6 @@
 			width: 1672,
 			height: 941,
 			side: 'left',
-			shatter: false,
 			backdrop: 'none',
 			// Clouds grown from those touching the art's edges (scripts/cloud-edge.py).
 			extension: { src: '/images/backdrops/borg-cube-cloud-edge.svg', x: 17.1875, y: 22.2222 }
@@ -87,7 +86,6 @@
 			width: 1448,
 			height: 1086,
 			side: 'right',
-			shatter: false,
 			backdrop: 'none',
 			// Herbs and leaves growing over the art's edges (scripts/herb-edge.py).
 			extension: { src: '/images/backdrops/inwd-herbs.svg', x: 8.9286, y: 11.9048, front: true }
@@ -220,18 +218,31 @@
 					</a>
 				</div>
 				<div class="home-service__art">
-					<TiltedArt
-						src="/images/{service.image}.webp"
-						srcset="/images/{service.image}-800.webp 800w, /images/{service.image}.webp {service.width}w"
-						sizes="(min-width: 64rem) 45vw, 100vw"
-						alt={t(`home.serviceSections.${service.key}.imageAlt`)}
-						width={service.width}
-						height={service.height}
-						side={service.side}
-						shatter={service.shatter}
-						backdrop={service.backdrop}
-						extension={service.extension}
-					/>
+					{#if service.flat}
+						<img
+							class="home-service__cutout"
+							src="/images/{service.image}.webp"
+							srcset="/images/{service.image}-800.webp 800w, /images/{service.image}.webp {service.width}w"
+							sizes="(min-width: 64rem) 40vw, 100vw"
+							alt={t(`home.serviceSections.${service.key}.imageAlt`)}
+							width={service.width}
+							height={service.height}
+							loading="lazy"
+							decoding="async"
+						/>
+					{:else}
+						<TiltedArt
+							src="/images/{service.image}.webp"
+							srcset="/images/{service.image}-800.webp 800w, /images/{service.image}.webp {service.width}w"
+							sizes="(min-width: 64rem) 45vw, 100vw"
+							alt={t(`home.serviceSections.${service.key}.imageAlt`)}
+							width={service.width}
+							height={service.height}
+							side={service.side}
+							backdrop={service.backdrop}
+							extension={service.extension}
+						/>
+					{/if}
 				</div>
 			</div>
 		</section>
@@ -313,6 +324,15 @@
 	/* Art leads on small screens; on wide ones it hangs on the side the data names. */
 	.home-service__art {
 		order: -1;
+	}
+
+	/* A black cut-out on a dark page: a faint cyan edge light keeps its outline readable. */
+	.home-service__cutout {
+		display: block;
+		width: min(100%, 30rem);
+		height: auto;
+		margin-inline: auto;
+		filter: drop-shadow(0 0 1px rgba(0, 240, 255, 0.55)) drop-shadow(0 1.5rem 2rem rgba(0, 0, 0, 0.6));
 	}
 
 	.home-service h3 {

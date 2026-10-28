@@ -63,7 +63,7 @@ export const it = {
 					'Gestione continua, aggiornamenti e aiuto quando qualcosa si rompe'
 				],
 				linkLabel: 'Migrazione a Linux',
-				imageAlt: 'Illustrazione in pixel art di Tux, il pinguino, al portatile in un rifugio coperto di rampicanti e luci al neon, con server rack e skyline al tramonto'
+				imageAlt: 'Scrivania nera con quattro monitor, uno su un braccio rialzato, tastiera e mouse, e un PC tower con luci rosse sotto'
 			},
 			privacy: {
 				title: 'Archiviazione cifrata',

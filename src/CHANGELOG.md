@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.34.8] - 2026-10-28
+
+### Changed
+- The homepage Linux workstations section now shows a cut-out of a
+  multi-monitor Linux workstation, upright and without animation, replacing
+  the Tux pixel art and its shattering pixel window.
+
+### Removed
+- The Tux Neon Sunset Hideout images.
+
 ## [1.34.7] - 2026-10-27
 
 ### Changed
