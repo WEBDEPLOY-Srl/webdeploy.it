@@ -135,6 +135,7 @@ export const it = {
 			},
 			observability: {
 				title: 'Osservabilità e monitoraggio',
+				imageAlt: 'Emblema Living Ring di inWD: anelli di crescita concentrici con un punto di segnale, come un radar',
 				items: [
 					'Metriche in tempo reale e dashboard',
 					'Regole di alerting personalizzate',

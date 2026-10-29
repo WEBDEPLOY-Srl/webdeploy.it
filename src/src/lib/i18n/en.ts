@@ -135,6 +135,7 @@ export const en = {
 			},
 			observability: {
 				title: 'Observability & Monitoring',
+				imageAlt: 'inWD Living Ring emblem: concentric growth rings with a signal point, like a radar sweep',
 				items: [
 					'Real-time metrics and dashboards',
 					'Custom alerting rules',

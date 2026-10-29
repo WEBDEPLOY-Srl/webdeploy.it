@@ -74,16 +74,28 @@
 						</ul>
 					</div>
 
-					<!-- Observability -->
-					<div class="border-2 border-secondary/30 p-6">
-						<h4 class="text-lg font-display uppercase text-secondary mb-4">
-							{t('services.inwd.observability.title')}
-						</h4>
-						<ul class="space-y-2">
-							{#each tObj<string[]>('services.inwd.observability.items') || [] as item}
-								<li class="text-slate-400 text-sm">• {item}</li>
-							{/each}
-						</ul>
+					<!-- Observability, with inWD's Living Ring (monitoring) emblem from the inwd.org design
+					     board, recoloured like the homepage Trunk / Rack. -->
+					<div class="border-2 border-secondary/30 p-6 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+						<div>
+							<h4 class="text-lg font-display uppercase text-secondary mb-4">
+								{t('services.inwd.observability.title')}
+							</h4>
+							<ul class="space-y-2">
+								{#each tObj<string[]>('services.inwd.observability.items') || [] as item}
+									<li class="text-slate-400 text-sm">• {item}</li>
+								{/each}
+							</ul>
+						</div>
+						<img
+							src="/images/inwd-living-ring.webp"
+							alt={t('services.inwd.observability.imageAlt')}
+							width="480"
+							height="475"
+							loading="lazy"
+							decoding="async"
+							class="w-20 sm:w-32 h-auto shrink-0"
+						/>
 					</div>
 
 					<!-- Multi-Cloud -->
