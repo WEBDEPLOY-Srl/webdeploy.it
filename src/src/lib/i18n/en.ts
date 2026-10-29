@@ -41,6 +41,7 @@ export const en = {
 		hqTitle: 'Interactive WebDeploy HQ',
 		hqFrameTitle: 'Interactive WebDeploy HQ: neon bar and developer desks, switchable between 2D and 3D',
 		hqHint: "Press T or the 2D/3D button to step inside · M for sound · C for free camera in 3D",
+		licenceLink: 'Licence',
 		toolGroups: {
 			company: 'Running the company',
 			infrastructure: 'Infrastructure',
@@ -65,8 +66,8 @@ export const en = {
 				imageAlt: 'Black desk with four monitors, one on a raised arm, a keyboard and mouse, and a tower PC glowing red underneath'
 			},
 			privacy: {
-				title: 'Encrypted storage',
-				subtitle: 'Storage that respects your data',
+				title: 'Encrypted backup storage',
+				subtitle: 'Backups that respect your data',
 				lead: 'Private, encrypted storage and backups built on BorgBackup, designed to keep your business data in your hands, with clear answers about where it lives and who can read it.',
 				points: [
 					'Encryption for data at rest and in transit',
@@ -74,8 +75,10 @@ export const en = {
 					'Access you decide, reviewed and documented',
 					'BorgBackup backups, deduplicated and encrypted before they leave your machines'
 				],
-				linkLabel: 'Talk to us about storage',
-				imageAlt: 'Pixel-art cube of dark panels laced with glowing green circuits, floating above the clouds at sunset'
+				linkLabel: 'Talk to us about backups',
+				imageAlt: 'BorgBackup logo',
+				imageCredit:
+					'BorgBackup logo © The Borg Collective, BSD 3-Clause licence, recoloured by WebDeploy. WebDeploy is not affiliated with or endorsed by the BorgBackup project.'
 			},
 			inwd: {
 				title: 'INWD managed infrastructure',

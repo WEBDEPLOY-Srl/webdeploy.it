@@ -2,7 +2,6 @@
 	import { t, tObj } from '$lib/i18n';
 	import Hero from '$lib/components/Hero.svelte';
 	import Seo from '$lib/components/Seo.svelte';
-	import TiltedArt from '$lib/components/TiltedArt.svelte';
 	import {
 		siActualbudget,
 		siAffine,
@@ -45,53 +44,52 @@
 	import { furilabsLogo } from '$lib/assets/furilabsLogo';
 	import { linkdingLogo } from '$lib/assets/linkdingLogo';
 
-	// Side each illustration hangs on. `flat` art is shown upright; a `cutout` is a transparent
-	// image that needs an edge light instead of a frame.
+	// `side` is where the art sits on wide screens. `frame` art gets a thin cyan edge line; a
+	// `cutout` is a transparent image that needs an edge light instead; a `logo` is shown smaller.
 	type Service = {
 		key: string;
 		href: string;
-		image: string;
+		src: string;
+		srcset?: string;
 		width: number;
 		height: number;
 		side: 'left' | 'right';
-		flat?: boolean;
-		cutout?: boolean;
-		backdrop: 'pixels' | 'none';
-		extension?: { src: string; x: number; y: number; front?: boolean };
+		style: 'frame' | 'cutout' | 'logo';
+		/** Shows home.serviceSections.<key>.imageCredit under the art, linked to `licence`. */
+		licence?: string;
 	};
 	const services: Service[] = [
 		{
 			key: 'linux',
 			href: '/services#linux',
-			image: 'linux-workstation',
+			src: '/images/linux-workstation.webp',
+			srcset: '/images/linux-workstation-800.webp 800w, /images/linux-workstation.webp 1102w',
 			width: 1102,
 			height: 1399,
 			side: 'right',
-			flat: true,
-			cutout: true,
-			backdrop: 'none'
+			style: 'cutout'
 		},
 		{
 			key: 'privacy',
 			href: '/contacts',
-			image: 'borg-cube-over-a-pixel-sunset',
-			width: 1672,
-			height: 941,
+			// Official BorgBackup logo, recoloured; notices in the SVG and the licence file.
+			src: '/images/borgbackup-logo.svg',
+			width: 320,
+			height: 133,
 			side: 'left',
-			backdrop: 'none',
-			// Clouds grown from those touching the art's edges (scripts/cloud-edge.py).
-			extension: { src: '/images/backdrops/borg-cube-cloud-edge.svg', x: 17.1875, y: 22.2222 }
+			style: 'logo',
+			licence: '/images/borgbackup-logo-LICENSE.txt'
 		},
 		{
 			key: 'inwd',
 			href: '/services#inwd',
 			// The inwd.org homepage hero painting (site/assets/board-1).
-			image: 'inwd-board',
+			src: '/images/inwd-board.webp',
+			srcset: '/images/inwd-board-800.webp 800w, /images/inwd-board.webp 1448w',
 			width: 1448,
 			height: 1086,
 			side: 'right',
-			flat: true,
-			backdrop: 'none'
+			style: 'frame'
 		}
 	];
 
@@ -220,34 +218,25 @@
 						{t(`home.serviceSections.${service.key}.linkLabel`)} <span aria-hidden="true">→</span>
 					</a>
 				</div>
-				<div class="home-service__art">
-					{#if service.flat}
-						<img
-							class="home-service__flat"
-							class:home-service__flat--cutout={service.cutout}
-							src="/images/{service.image}.webp"
-							srcset="/images/{service.image}-800.webp 800w, /images/{service.image}.webp {service.width}w"
-							sizes="(min-width: 64rem) 40vw, 100vw"
-							alt={t(`home.serviceSections.${service.key}.imageAlt`)}
-							width={service.width}
-							height={service.height}
-							loading="lazy"
-							decoding="async"
-						/>
-					{:else}
-						<TiltedArt
-							src="/images/{service.image}.webp"
-							srcset="/images/{service.image}-800.webp 800w, /images/{service.image}.webp {service.width}w"
-							sizes="(min-width: 64rem) 45vw, 100vw"
-							alt={t(`home.serviceSections.${service.key}.imageAlt`)}
-							width={service.width}
-							height={service.height}
-							side={service.side}
-							backdrop={service.backdrop}
-							extension={service.extension}
-						/>
+				<figure class="home-service__art">
+					<img
+						class="home-service__image home-service__image--{service.style}"
+						src={service.src}
+						srcset={service.srcset}
+						sizes={service.srcset ? '(min-width: 64rem) 40vw, 100vw' : undefined}
+						alt={t(`home.serviceSections.${service.key}.imageAlt`)}
+						width={service.width}
+						height={service.height}
+						loading="lazy"
+						decoding="async"
+					/>
+					{#if service.licence}
+						<figcaption class="home-service__credit">
+							{t(`home.serviceSections.${service.key}.imageCredit`)}
+							<a href={service.licence}>{t('home.licenceLink')}</a>
+						</figcaption>
 					{/if}
-				</div>
+				</figure>
 			</div>
 		</section>
 	{/each}
@@ -337,23 +326,45 @@
 	/* Art leads on small screens; on wide ones it hangs on the side the data names. */
 	.home-service__art {
 		order: -1;
+		margin: 0;
 	}
 
-	.home-service__flat {
+	.home-service__image {
 		display: block;
 		width: 100%;
 		height: auto;
+		margin-inline: auto;
+	}
+
+	.home-service__image--frame,
+	.home-service__image--logo {
 		box-shadow:
 			0 2rem 3rem -1.5rem rgba(0, 0, 0, 0.6),
 			0 0 0 1px color-mix(in srgb, var(--color-primary) 35%, transparent);
 	}
 
+	.home-service__image--logo {
+		width: min(100%, 28rem);
+	}
+
 	/* A black cut-out on a dark page: a faint cyan edge light keeps its outline readable. */
-	.home-service__flat--cutout {
+	.home-service__image--cutout {
 		width: min(100%, 30rem);
-		margin-inline: auto;
-		box-shadow: none;
 		filter: drop-shadow(0 0 1px rgba(0, 240, 255, 0.55)) drop-shadow(0 1.5rem 2rem rgba(0, 0, 0, 0.6));
+	}
+
+	.home-service__credit {
+		max-width: 28rem;
+		margin: 1rem auto 0;
+		color: var(--color-text-body);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		line-height: 1.6;
+	}
+
+	.home-service__credit a {
+		color: var(--color-primary);
+		text-underline-offset: 0.2rem;
 	}
 
 	.home-service h3 {

@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.35.0] - 2026-10-29
+
+### Changed
+- The homepage encrypted storage section is now "Encrypted backup storage"
+  and shows the official BorgBackup logo, recoloured to the WebDeploy cyan and
+  magenta. A caption credits The Borg Collective, states the BSD 3-Clause
+  licence and the recolouring, notes there is no affiliation, and links to the
+  full licence text; the same notices are in the SVG source.
+- Homepage service images are plain figures again; the tilted-art wrapper is
+  no longer used there.
+
+### Removed
+- The Borg cube artwork, its cloud extension and generator script.
+
 ## [1.34.10] - 2026-10-29
 
 ### Changed

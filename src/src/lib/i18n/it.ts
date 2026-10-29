@@ -41,6 +41,7 @@ export const it = {
 		hqTitle: 'La sede virtuale interattiva di WebDeploy',
 		hqFrameTitle: 'Sede virtuale interattiva di WebDeploy: bar al neon e scrivanie degli sviluppatori, in 2D o 3D',
 		hqHint: "Premi T o il pulsante 2D/3D per entrare · M per l'audio · C per muoverti liberamente nella scena 3D",
+		licenceLink: 'Licenza',
 		toolGroups: {
 			company: 'Per gestire l’azienda',
 			infrastructure: 'Infrastruttura',
@@ -65,8 +66,8 @@ export const it = {
 				imageAlt: 'Scrivania nera con quattro monitor, uno su un braccio rialzato, tastiera e mouse, e un PC tower con luci rosse sotto'
 			},
 			privacy: {
-				title: 'Archiviazione cifrata',
-				subtitle: 'Archiviazione che rispetta i tuoi dati',
+				title: 'Archiviazione cifrata dei backup',
+				subtitle: 'Backup che rispettano i tuoi dati',
 				lead: 'Archiviazione e backup privati e cifrati, basati su BorgBackup, pensati per mantenere i dati della tua attività sotto il tuo controllo, con risposte chiare su dove si trovano e chi può leggerli.',
 				points: [
 					'Cifratura dei dati a riposo e in transito',
@@ -74,8 +75,10 @@ export const it = {
 					'Accessi decisi da te, verificati e documentati',
 					'Backup con BorgBackup, deduplicati e cifrati prima di lasciare i tuoi computer'
 				],
-				linkLabel: "Parlaci dell'archiviazione",
-				imageAlt: 'Illustrazione in pixel art di un cubo di pannelli scuri percorsi da circuiti verdi luminosi, sospeso sopra le nuvole al tramonto'
+				linkLabel: 'Parlaci dei backup',
+				imageAlt: 'Logo di BorgBackup',
+				imageCredit:
+					'Logo di BorgBackup © The Borg Collective, licenza BSD 3-Clause, ricolorato da WebDeploy. WebDeploy non è affiliata né approvata dal progetto BorgBackup.'
 			},
 			inwd: {
 				title: 'Infrastruttura gestita INWD',
