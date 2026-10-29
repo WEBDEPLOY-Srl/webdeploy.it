@@ -47,7 +47,6 @@ export const en = {
 			operations: 'Managed services'
 		},
 		aboutLink: 'Read the developer manifesto',
-		ctaEyebrow: 'Start here',
 		ctaTitle: 'Start with a conversation',
 		ctaDescription: 'Tell us what you are working on and where you need a dependable partner.',
 		ctaContact: 'Contact WebDeploy',

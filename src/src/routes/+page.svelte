@@ -288,14 +288,23 @@
 		</div>
 	</section>
 
-	<section class="home-section home-contact" aria-labelledby="home-contact-title">
-		<div class="page-container home-contact__content">
-			<div>
-				<p class="section-eyebrow">{t('home.ctaEyebrow')}</p>
-				<h2 id="home-contact-title" class="section-title">{t('home.ctaTitle')}</h2>
-				<p class="section-lead">{t('home.ctaDescription')}</p>
-			</div>
-			<a href="/contacts" class="btn-action">{t('home.ctaContact')}</a>
+	<!-- Same call-to-action band as the inWD Kiosk page. -->
+	<section class="py-20 bg-secondary relative overflow-hidden" aria-labelledby="home-contact-title">
+		<div class="absolute top-0 left-0 w-full h-2 bg-primary/50"></div>
+		<div class="absolute bottom-0 left-0 w-full h-2 bg-primary/50"></div>
+		<div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+			<h2 id="home-contact-title" class="text-4xl sm:text-5xl font-display uppercase text-black mb-6">
+				{t('home.ctaTitle')}
+			</h2>
+			<p class="text-black/80 font-bold font-mono text-lg mb-10">
+				{t('home.ctaDescription')}
+			</p>
+			<a
+				href="/contacts"
+				class="btn-cta-primary inline-block text-lg font-bold py-4 px-10 uppercase tracking-widest"
+			>
+				{t('home.ctaContact')}
+			</a>
 		</div>
 	</section>
 </div>
@@ -456,40 +465,6 @@
 	.home-tools__tile:hover svg,
 	.home-tools__tile:hover .home-tools__initial {
 		color: var(--color-secondary);
-	}
-
-	.home-contact__content .btn-action {
-		margin-top: 0;
-	}
-
-	.home-contact {
-		position: relative;
-		overflow: hidden;
-	}
-
-	.home-contact::after {
-		position: absolute;
-		top: 1.5rem;
-		right: max(1rem, calc((100% - 80rem) / 2));
-		width: clamp(3rem, 11vw, 9rem);
-		height: 3px;
-		background: var(--color-secondary);
-		content: '';
-	}
-
-	.home-contact__content {
-		display: flex;
-		flex-direction: column;
-		gap: 2rem;
-		align-items: flex-start;
-	}
-
-	@media (min-width: 48rem) {
-		.home-contact__content {
-			flex-direction: row;
-			align-items: end;
-			justify-content: space-between;
-		}
 	}
 
 	@media (min-width: 64rem) {

@@ -47,7 +47,6 @@ export const it = {
 			operations: 'Servizi gestiti'
 		},
 		aboutLink: 'Leggi il manifesto per chi sviluppa',
-		ctaEyebrow: 'Inizia da qui',
 		ctaTitle: 'Iniziamo con una conversazione',
 		ctaDescription: 'Raccontaci a cosa stai lavorando e dove ti serve un partner affidabile.',
 		ctaContact: 'Contatta WebDeploy',

@@ -422,10 +422,6 @@ body {
   text-align: right;
 }
 
-.home-preview .home-contact {
-  background-color: rgba(5, 10, 16, 0.76);
-}
-
 @media (max-width: 639px) {
   .home-preview .home-hero {
     background-position: 78% center;
