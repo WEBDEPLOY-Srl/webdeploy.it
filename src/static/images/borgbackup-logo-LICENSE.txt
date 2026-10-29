@@ -1,8 +1,8 @@
 BorgBackup logo (borgbackup-logo.svg)
 
 Source: https://github.com/borgbackup/borg/blob/master/docs/_static/logo.svg
-Modified by WebDeploy S.r.l. in 2026: recoloured to the WebDeploy palette; the
-shapes are unchanged. WebDeploy is not affiliated with, and this use is not
+Modified by WEBDEPLOY S.r.l. in 2026: recoloured to the WEBDEPLOY palette; the
+shapes are unchanged. WEBDEPLOY is not affiliated with, and this use is not
 endorsed by, the BorgBackup project or its authors.
 
 The logo is distributed under the BorgBackup licence, reproduced below.

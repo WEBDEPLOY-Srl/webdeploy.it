@@ -45,7 +45,8 @@
 	import { linkdingLogo } from '$lib/assets/linkdingLogo';
 
 	// `side` is where the art sits on wide screens. `frame` art gets a thin cyan edge line; a
-	// `cutout` is a transparent image that needs an edge light instead; a `logo` is shown smaller.
+	// `cutout` is a transparent image that needs an edge light instead; a `logo` is shown smaller
+	// and unframed.
 	type Service = {
 		key: string;
 		href: string;
@@ -336,8 +337,7 @@
 		margin-inline: auto;
 	}
 
-	.home-service__image--frame,
-	.home-service__image--logo {
+	.home-service__image--frame {
 		box-shadow:
 			0 2rem 3rem -1.5rem rgba(0, 0, 0, 0.6),
 			0 0 0 1px color-mix(in srgb, var(--color-primary) 35%, transparent);

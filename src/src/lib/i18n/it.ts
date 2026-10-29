@@ -78,7 +78,7 @@ export const it = {
 				linkLabel: 'Parlaci dei backup',
 				imageAlt: 'Logo di BorgBackup',
 				imageCredit:
-					'Logo di BorgBackup © The Borg Collective, licenza BSD 3-Clause, ricolorato da WebDeploy. WebDeploy non è affiliata né approvata dal progetto BorgBackup.'
+					'Logo di BorgBackup © The Borg Collective, licenza BSD 3-Clause, ricolorato da WEBDEPLOY. WEBDEPLOY non è affiliata né approvata dal progetto BorgBackup.'
 			},
 			inwd: {
 				title: 'Infrastruttura gestita INWD',
