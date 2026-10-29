@@ -102,8 +102,8 @@
 	{
 		"@context": "https://schema.org",
 		"@type": "Organization",
-		"name": "WebDeploy S.R.L.",
-		"alternateName": "WebDeploy",
+		"name": "WEBDEPLOY S.R.L.",
+		"alternateName": "WEBDEPLOY",
 		"url": "https://webdeploy.it",
 		"logo": "https://webdeploy.it/webdeploy-logo.svg",
 		"description": "Open source infrastructure and DevOps solutions. Linux migration, managed infrastructure, and interactive kiosk solutions.",

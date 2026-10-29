@@ -17,7 +17,7 @@
 </script>
 
 <svelte:head>
-	<title>{t('error.pageTitle')} {$page.status} - WebDeploy</title>
+	<title>{t('error.pageTitle')} {$page.status} - WEBDEPLOY</title>
 </svelte:head>
 
 <div class="min-h-[70vh] flex items-center justify-center py-16 px-4">

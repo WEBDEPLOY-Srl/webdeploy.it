@@ -21,7 +21,7 @@
 	}: Props = $props();
 
 	const siteUrl = 'https://webdeploy.it';
-	const siteName = 'WebDeploy';
+	const siteName = 'WEBDEPLOY';
 
 	let canonicalUrl = $derived(`${siteUrl}${$page.url.pathname}`);
 	let fullImageUrl = $derived(image.startsWith('http') ? image : `${siteUrl}${image}`);

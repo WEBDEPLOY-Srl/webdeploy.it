@@ -47,7 +47,12 @@
 					<p class="readable-hero__eyebrow">{eyebrow}</p>
 				{/if}
 				<h1 class="readable-hero__title">
-					<span>{name}</span>
+					<!-- Trademark signs drop to a small superscript at display size. -->
+					<span
+						>{#each name.split('™') as part, index (index)}{#if index > 0}<sup
+									class="readable-hero__mark">™</sup
+								>{/if}{part}{/each}</span
+					>
 					{#if text}
 						<span class="readable-hero__title-accent">{text}</span>
 					{/if}
@@ -213,6 +218,14 @@
 	.readable-hero__title span {
 		display: block;
 		color: var(--color-primary);
+	}
+
+	.readable-hero__mark {
+		display: inline;
+		margin-left: 0.04em;
+		font-size: 0.32em;
+		line-height: 0;
+		vertical-align: 1.1em;
 	}
 
 	.readable-hero__title-accent {

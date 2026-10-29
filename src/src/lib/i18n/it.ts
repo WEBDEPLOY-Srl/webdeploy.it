@@ -3,7 +3,7 @@ export const it = {
 	nav: {
 		home: 'Home',
 		products: 'Prodotti',
-		kiosk: 'Totem interattivo inWD',
+		kiosk: 'Totem interattivo inWD™',
 		news: 'Notizie',
 		services: 'Servizi',
 		encryptedStorage: 'Archiviazione cifrata dei dati',
@@ -25,9 +25,9 @@ export const it = {
 		heroName: 'webdeploy',
 		heroText: 'developing greatness',
 		heroSubtitle: 'A look into the Future<void>',
-		heroEyebrow: 'WebDeploy / open source',
+		heroEyebrow: 'WEBDEPLOY™ / open source',
 		heroTagline: 'Software e infrastruttura open source per team che vogliono sistemi chiari e affidabili.',
-		heroImageAlt: 'Logo di WebDeploy',
+		heroImageAlt: 'Logo di WEBDEPLOY',
 		manifestoBtn: 'Manifesto per chi sviluppa',
 		systemOnline: 'Sistema attivo',
 		servicesBtn: 'Scopri i servizi',
@@ -38,8 +38,8 @@ export const it = {
 		aboutEyebrow: 'Il nostro approccio',
 		aboutTitle: 'Strumenti aperti. Scelte chiare.',
 		aboutDescription: 'Usiamo strumenti open source e processi trasparenti, per aiutarti a capire e controllare la tecnologia su cui fai affidamento.',
-		hqTitle: 'La sede virtuale interattiva di WebDeploy',
-		hqFrameTitle: 'Sede virtuale interattiva di WebDeploy: bar al neon e scrivanie degli sviluppatori, in 2D o 3D',
+		hqTitle: 'La sede virtuale interattiva di WEBDEPLOY',
+		hqFrameTitle: 'Sede virtuale interattiva di WEBDEPLOY: bar al neon e scrivanie degli sviluppatori, in 2D o 3D',
 		hqHint: "Premi T o il pulsante 2D/3D per entrare · M per l'audio · C per muoverti liberamente nella scena 3D",
 		licenceLink: 'Licenza',
 		toolGroups: {
@@ -50,7 +50,7 @@ export const it = {
 		aboutLink: 'Leggi il manifesto per chi sviluppa',
 		ctaTitle: 'Iniziamo con una conversazione',
 		ctaDescription: 'Raccontaci a cosa stai lavorando e dove ti serve un partner affidabile.',
-		ctaContact: 'Contatta WebDeploy',
+		ctaContact: 'Contatta WEBDEPLOY™',
 		serviceSections: {
 			linux: {
 				title: 'Workstation Linux',
@@ -78,11 +78,11 @@ export const it = {
 				linkLabel: 'Parlaci dei backup',
 				imageAlt: 'Logo di BorgBackup',
 				imageCredit:
-					'Logo di BorgBackup © The Borg Collective, licenza BSD 3-Clause, ricolorato da WEBDEPLOY. WEBDEPLOY non è affiliata né approvata dal progetto BorgBackup.'
+					'Logo di BorgBackup © The Borg Collective, licenza BSD 3-Clause, ricolorato da WEBDEPLOY™. WEBDEPLOY™ non è affiliata né approvata dal progetto BorgBackup.'
 			},
 			inwd: {
-				title: 'Infrastruttura gestita INWD',
-				subtitle: 'L’infrastruttura cresce selvatica. INWD la tiene curata.',
+				title: 'Infrastruttura gestita inWD™',
+				subtitle: 'L’infrastruttura cresce selvatica. inWD™ la tiene curata.',
 				lead: 'Monitoraggio, report e aggiornamenti gestiti per i server e le applicazioni che usi già. Tu li ospiti, noi li teniamo in salute.',
 				points: [
 					'Nessuna migrazione: i tuoi sistemi restano in sede, sui tuoi server o nel cloud',
@@ -100,14 +100,14 @@ export const it = {
 	services: {
 		title: 'Servizi',
 		metaDescription:
-			'I servizi open source di WebDeploy: infrastruttura gestita, migrazione delle workstation a Linux, totem interattivi e consulenza tecnica.',
+			'I servizi open source di WEBDEPLOY: infrastruttura gestita, migrazione delle workstation a Linux, totem interattivi e consulenza tecnica.',
 		inwd: {
-			title: 'inwd - Infrastruttura gestita',
+			title: 'inWD™ - Infrastruttura gestita',
 			subtitle: 'Infrastructure as Code (IaC) con workflow Git',
-			diagramAlt: "Schema dell'infrastruttura inwd",
+			diagramAlt: "Schema dell'infrastruttura inWD",
 			description:
-				'Trasforma la gestione della tua infrastruttura con la nostra piattaforma inwd - una soluzione completa di infrastruttura gestita che tratta i tuoi server, le tue reti e i tuoi deployment come codice. Costruita per sviluppatori che capiscono che l\'infrastruttura deve essere prevedibile, versionata e facilmente scalabile.',
-			whatMakesDifferent: 'Cosa distingue inwd',
+				'Trasforma la gestione della tua infrastruttura con la nostra piattaforma inWD™ - una soluzione completa di infrastruttura gestita che tratta i tuoi server, le tue reti e i tuoi deployment come codice. Costruita per sviluppatori che capiscono che l\'infrastruttura deve essere prevedibile, versionata e facilmente scalabile.',
+			whatMakesDifferent: 'Cosa distingue inWD™',
 			features: [
 				'Infrastruttura versionata — ogni modifica tracciata, ogni deployment riproducibile',
 				'Esperienza pensata per gli sviluppatori — workflow Git familiari per la gestione dell\'infrastruttura',
@@ -213,7 +213,7 @@ export const it = {
 
 	// Totem/Kiosk page
 	totem: {
-		heroName: 'Totem interattivo inWD',
+		heroName: 'Totem interattivo inWD™',
 		diagramAlt: 'Totem nero verticale con codice verde sullo schermo',
 		heroTagline: "L'alternativa open source basata su Linux ai sistemi kiosk Windows",
 		requestDemo: 'Richiedi una demo',
@@ -222,8 +222,8 @@ export const it = {
 			label: 'Demo interattiva del totem',
 			switchLabel: 'Sistema del totem',
 			windows: 'Totem Windows',
-			inwd: 'inWD Kiosk',
-			brand: 'inWD Kiosk',
+			inwd: 'inWD™ Kiosk',
+			brand: 'inWD™ Kiosk',
 			welcome: 'Benvenuto',
 			prompt: 'Tocca un riquadro per esplorare',
 			back: 'Indietro',
@@ -305,7 +305,7 @@ export const it = {
 		iac: {
 			title: 'Gestione tramite Infrastructure as Code (IaC)',
 			description:
-				'A differenza delle tradizionali soluzioni kiosk basate su Windows, inWD Kiosk è gestito interamente tramite IaC:',
+				'A differenza delle tradizionali soluzioni kiosk basate su Windows, inWD™ Kiosk è gestito interamente tramite IaC:',
 			features: [
 				'Configurazioni versionate: traccia ogni modifica',
 				'Deployment riproducibili: configurazioni identiche in ogni sede',
@@ -459,7 +459,7 @@ export const it = {
 			errorSubmit:
 				'Invio non riuscito. Riprova tra poco; se il problema persiste scrivici a info@webdeploy.it.',
 			consent:
-				'Acconsento al trattamento dei miei dati per ricevere comunicazioni sull\'early access WebDeploy. Posso revocare il consenso in qualsiasi momento. Vedi <a href="/privacy" class="text-primary hover:underline">Privacy</a> e <a href="/privacy#dpa" class="text-primary hover:underline">DPA</a>.',
+				'Acconsento al trattamento dei miei dati per ricevere comunicazioni sull\'early access WEBDEPLOY™. Posso revocare il consenso in qualsiasi momento. Vedi <a href="/privacy" class="text-primary hover:underline">Privacy</a> e <a href="/privacy#dpa" class="text-primary hover:underline">DPA</a>.',
 			gdprNote:
 				'Doppio opt-in: riceverai un\'email di conferma. Niente spam, nessuna cessione a terzi.'
 		},
@@ -480,7 +480,7 @@ export const it = {
 	// News
 	news: {
 		title: 'Notizie',
-		pageDescription: 'Ultime notizie e aggiornamenti da WebDeploy',
+		pageDescription: 'Ultime notizie e aggiornamenti da WEBDEPLOY',
 		readMore: 'Leggi di più',
 		backToNews: 'Notizie',
 		interestedSimilar: 'Ti interessa una soluzione simile per la tua istituzione?',
@@ -528,13 +528,13 @@ export const it = {
 			visitRepo: 'Vai alla pagina iniziale'
 		},
 		websiteLaunch: {
-			title: 'Ti diamo il benvenuto nel nuovo sito WebDeploy',
-			imageAlt: 'Logo di WebDeploy',
+			title: 'Ti diamo il benvenuto nel nuovo sito WEBDEPLOY™',
+			imageAlt: 'Logo di WEBDEPLOY',
 			date: '31/12/2025',
 			description:
 				'Siamo entusiasti di annunciare il lancio del nostro primo sito web ufficiale, con la nostra caratteristica estetica retro-cyberpunk.',
 			intro:
-				'Dopo anni in cui abbiamo lasciato parlare i nostri progetti, WebDeploy ha finalmente una casa. Questo non è un redesign - è il nostro primo sito web, costruito da zero per riflettere esattamente chi siamo: sostenitori dell\'open source, attenti all\'esperienza degli sviluppatori e convinti che la tecnologia debba rispettare chi la usa.',
+				'Dopo anni in cui abbiamo lasciato parlare i nostri progetti, WEBDEPLOY™ ha finalmente una casa. Questo non è un redesign - è il nostro primo sito web, costruito da zero per riflettere esattamente chi siamo: sostenitori dell\'open source, attenti all\'esperienza degli sviluppatori e convinti che la tecnologia debba rispettare chi la usa.',
 			whatsNew: 'Cosa c\'è di nuovo',
 			features: [
 				'Design retro-cyberpunk: un\'estetica unica che riflette la nostra etica hacker',
@@ -572,7 +572,7 @@ export const it = {
 				'Capacità di zoom ad alta risoluzione per esaminare le opere d\'arte in dettaglio',
 				'Visualizzazione dei dipinti attualmente in restauro',
 				'Interfaccia multi-touch che supporta più utenti simultanei',
-				'Costruito sulla nostra piattaforma Linux inWD Kiosk'
+				'Costruito sulla nostra piattaforma Linux inWD™ Kiosk'
 			],
 			collaboration: 'Progetto completato in collaborazione con il Complesso della Pilotta, Parma.'
 		},
@@ -600,7 +600,7 @@ export const it = {
 			description:
 				'Un approfondimento sugli standard web, le funzionalità CSS e le best practice di sviluppo che abbiamo applicato per migliorare il nostro sito - dall\'accessibilità all\'ottimizzazione delle performance.',
 			intro:
-				'Quando abbiamo lanciato il sito WebDeploy, funzionava ma mancava di rifinitura. Usando Impeccable.style come guida, abbiamo affrontato sistematicamente accessibilità, performance, design responsive e animazioni. Ecco cosa abbiamo applicato.',
+				'Quando abbiamo lanciato il sito WEBDEPLOY™, funzionava ma mancava di rifinitura. Usando Impeccable.style come guida, abbiamo affrontato sistematicamente accessibilità, performance, design responsive e animazioni. Ecco cosa abbiamo applicato.',
 			whatIsImpeccable: 'Un approccio sistematico',
 			whatIsImpeccableDescription:
 				'Impeccable.style organizza le best practice dello sviluppo web in aree specifiche: audit di accessibilità, hardening dell\'interfaccia, design del movimento, adattamento cross-device, ottimizzazione delle performance, normalizzazione del design system e rifinitura finale. Ogni area ci ha insegnato standard e tecniche che ora applichiamo a ogni progetto.',
@@ -770,7 +770,8 @@ export const it = {
 		resources: 'Risorse',
 		company: 'Azienda',
 		careers: 'Lavora con noi',
-		copyright: 'Copyright © 2026 WebDeploy S.R.L.',
+		copyright: 'Copyright © 2026 WEBDEPLOY S.R.L.',
+		trademarks: 'WEBDEPLOY™ e inWD™ sono marchi di WEBDEPLOY S.R.L.',
 		registeredOffice: 'Sede legale',
 		privacy: 'Informativa sulla privacy'
 	},
@@ -778,7 +779,7 @@ export const it = {
 	// Privacy Policy
 	privacy: {
 		title: 'Informativa sulla privacy',
-		intro: 'WebDeploy S.R.L. si impegna a proteggere la tua privacy. Questa pagina spiega come gestiamo i tuoi dati quando visiti il nostro sito web.',
+		intro: 'WEBDEPLOY S.R.L. si impegna a proteggere la tua privacy. Questa pagina spiega come gestiamo i tuoi dati quando visiti il nostro sito web.',
 		analyticsTitle: 'Analisi delle visite',
 		analyticsText: 'Utilizziamo Matomo, una piattaforma di analytics self-hosted e orientata alla privacy. La nostra configurazione è progettata per rispettare la tua privacy:',
 		analyticsFeatures: [
@@ -804,7 +805,7 @@ export const it = {
 			'Con il tuo consenso esplicito usiamo il pixel di Meta (Facebook/Instagram) per misurare l\'efficacia delle campagne pubblicitarie e per il retargeting. Il pixel imposta cookie e viene caricato solo dopo il consenso, che puoi negare o revocare in qualsiasi momento cancellando i cookie del sito. Senza consenso, nessuno script pubblicitario viene caricato.',
 		dpaTitle: 'Accordo sul trattamento dei dati (DPA)',
 		dpaText:
-			'Quando WebDeploy S.R.L. tratta dati personali per tuo conto in qualità di responsabile del trattamento, lo fa sulla base di un accordo sul trattamento dei dati (DPA) conforme all\'art. 28 GDPR: finalità e durata del trattamento definite, misure di sicurezza tecniche e organizzative, elenco dei sub-responsabili, assistenza per le richieste degli interessati, e cancellazione o restituzione dei dati al termine del servizio. Richiedi il testo del DPA scrivendo a info@webdeploy.it.',
+			'Quando WEBDEPLOY S.R.L. tratta dati personali per tuo conto in qualità di responsabile del trattamento, lo fa sulla base di un accordo sul trattamento dei dati (DPA) conforme all\'art. 28 GDPR: finalità e durata del trattamento definite, misure di sicurezza tecniche e organizzative, elenco dei sub-responsabili, assistenza per le richieste degli interessati, e cancellazione o restituzione dei dati al termine del servizio. Richiedi il testo del DPA scrivendo a info@webdeploy.it.',
 		optOut: {
 			OptOutComplete: 'Opt-out completato. Le tue visite a questo sito non verranno registrate dallo strumento di Web Analytics.',
 			OptOutCompleteBis: 'Se elimini i cookie, incluso quello di opt-out, o cambi computer o browser, dovrai ripetere la procedura.',

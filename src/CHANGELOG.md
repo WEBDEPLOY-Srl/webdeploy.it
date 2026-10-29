@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.36.0] - 2026-10-29
+
+### Changed
+- The company name is written WEBDEPLOY everywhere, and the product name is
+  unified as inWD (previously also INWD and inwd).
+- Visible uses of the WEBDEPLOY and inWD marks carry ™; alt text, page
+  metadata and the legal name WEBDEPLOY S.R.L. stay unmarked. In the hero
+  title the sign renders as a small superscript.
+
+### Added
+- A footer notice: "WEBDEPLOY™ and inWD™ are trademarks of WEBDEPLOY S.R.L."
+
 ## [1.35.1] - 2026-10-29
 
 ### Changed

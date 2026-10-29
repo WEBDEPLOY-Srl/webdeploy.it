@@ -13,7 +13,7 @@
     function popupContent(): string {
         return `
 				<div class="font-mono text-sm">
-					<strong>WebDeploy S.R.L.</strong><br>
+					<strong>WEBDEPLOY S.R.L.</strong><br>
 					Via Puccini, 15<br>
 					${t("contacts.map.popupCity")}
 				</div>

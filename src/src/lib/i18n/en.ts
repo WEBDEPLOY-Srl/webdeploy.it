@@ -3,7 +3,7 @@ export const en = {
 	nav: {
 		home: 'Home',
 		products: 'Products',
-		kiosk: 'inWD Kiosk',
+		kiosk: 'inWD™ Kiosk',
 		news: 'News',
 		services: 'Services',
 		encryptedStorage: 'Encrypted Data Storage',
@@ -25,9 +25,9 @@ export const en = {
 		heroName: 'webdeploy',
 		heroText: 'developing greatness',
 		heroSubtitle: 'A look into the Future<void>',
-		heroEyebrow: 'WebDeploy / open source',
+		heroEyebrow: 'WEBDEPLOY™ / open source',
 		heroTagline: 'Work and operate with open source software and infrastructure for teams that want clear, dependable systems.',
-		heroImageAlt: 'WebDeploy logo',
+		heroImageAlt: 'WEBDEPLOY logo',
 		manifestoBtn: 'Developer Manifesto',
 		systemOnline: 'System Online',
 		servicesBtn: 'Explore services',
@@ -38,8 +38,8 @@ export const en = {
 		aboutEyebrow: 'Our approach',
 		aboutTitle: 'Open tools. Clear choices.',
 		aboutDescription: 'We use open-source tools and transparent processes, so you can understand and control the technology you rely on.',
-		hqTitle: 'Interactive WebDeploy HQ',
-		hqFrameTitle: 'Interactive WebDeploy HQ: neon bar and developer desks, switchable between 2D and 3D',
+		hqTitle: 'Interactive WEBDEPLOY HQ',
+		hqFrameTitle: 'Interactive WEBDEPLOY HQ: neon bar and developer desks, switchable between 2D and 3D',
 		hqHint: "Press T or the 2D/3D button to step inside · M for sound · C for free camera in 3D",
 		licenceLink: 'Licence',
 		toolGroups: {
@@ -50,7 +50,7 @@ export const en = {
 		aboutLink: 'Read the developer manifesto',
 		ctaTitle: 'Start with a conversation',
 		ctaDescription: 'Tell us what you are working on and where you need a dependable partner.',
-		ctaContact: 'Contact WebDeploy',
+		ctaContact: 'Contact WEBDEPLOY™',
 		serviceSections: {
 			linux: {
 				title: 'Linux workstations',
@@ -78,11 +78,11 @@ export const en = {
 				linkLabel: 'Talk to us about backups',
 				imageAlt: 'BorgBackup logo',
 				imageCredit:
-					'BorgBackup logo © The Borg Collective, BSD 3-Clause licence, recoloured by WEBDEPLOY. WEBDEPLOY is not affiliated with or endorsed by the BorgBackup project.'
+					'BorgBackup logo © The Borg Collective, BSD 3-Clause licence, recoloured by WEBDEPLOY™. WEBDEPLOY™ is not affiliated with or endorsed by the BorgBackup project.'
 			},
 			inwd: {
-				title: 'INWD managed infrastructure',
-				subtitle: 'Infrastructure grows wild. INWD keeps it tended.',
+				title: 'inWD™ managed infrastructure',
+				subtitle: 'Infrastructure grows wild. inWD™ keeps it tended.',
 				lead: 'Managed monitoring, reporting, and patching for the servers and applications you already run. You host it. We keep it healthy.',
 				points: [
 					'No migration: your systems stay on-premises, on your own servers, or in the cloud',
@@ -100,14 +100,14 @@ export const en = {
 	services: {
 		title: 'Services',
 		metaDescription:
-			'Open source services from WebDeploy: managed infrastructure, Linux workstation migration, interactive kiosks, and technical consulting.',
+			'Open source services from WEBDEPLOY: managed infrastructure, Linux workstation migration, interactive kiosks, and technical consulting.',
 		inwd: {
-			title: 'inwd - Managed Infrastructure',
+			title: 'inWD™ - Managed Infrastructure',
 			subtitle: 'Infrastructure as Code (IaC) with Git workflows',
-			diagramAlt: 'inwd infrastructure diagram',
+			diagramAlt: 'inWD infrastructure diagram',
 			description:
-				'Transform your infrastructure management with our inwd platform - a comprehensive managed infrastructure solution that treats your servers, networks, and deployments as code. Built for developers who understand that infrastructure should be predictable, version-controlled, and effortlessly scalable.',
-			whatMakesDifferent: 'What Makes inwd Different',
+				'Transform your infrastructure management with our inWD™ platform - a comprehensive managed infrastructure solution that treats your servers, networks, and deployments as code. Built for developers who understand that infrastructure should be predictable, version-controlled, and effortlessly scalable.',
+			whatMakesDifferent: 'What Makes inWD™ Different',
 			features: [
 				'Version-Controlled Infrastructure - Every change tracked, every deployment reproducible',
 				'Developer-First Experience - Familiar Git workflows for infrastructure management',
@@ -213,7 +213,7 @@ export const en = {
 
 	// Totem/Kiosk page
 	totem: {
-		heroName: 'inWD Kiosk',
+		heroName: 'inWD™ Kiosk',
 		diagramAlt: 'Vertical black kiosk displaying green code on its screen',
 		heroTagline: 'Open Source Linux Alternative to Windows Kiosk Systems',
 		requestDemo: 'Request a Demo',
@@ -222,8 +222,8 @@ export const en = {
 			label: 'Interactive kiosk demo',
 			switchLabel: 'Kiosk system',
 			windows: 'Windows kiosk',
-			inwd: 'inWD Kiosk',
-			brand: 'inWD Kiosk',
+			inwd: 'inWD™ Kiosk',
+			brand: 'inWD™ Kiosk',
 			welcome: 'Welcome',
 			prompt: 'Tap a tile to explore',
 			back: 'Back',
@@ -305,7 +305,7 @@ export const en = {
 		iac: {
 			title: 'Infrastructure as Code (IaC) Management',
 			description:
-				'Unlike traditional Windows kiosk solutions, inWD Kiosk is managed entirely through IaC:',
+				'Unlike traditional Windows kiosk solutions, inWD™ Kiosk is managed entirely through IaC:',
 			features: [
 				'Version-controlled configurations - track every change',
 				'Reproducible deployments - identical setups across locations',
@@ -458,7 +458,7 @@ export const en = {
 			errorSubmit:
 				'Submission failed. Please try again shortly; if it keeps happening, email us at info@webdeploy.it.',
 			consent:
-				'I consent to the processing of my data to receive communications about WebDeploy early access. I can withdraw consent at any time. See <a href="/privacy" class="text-primary hover:underline">Privacy</a> and <a href="/privacy#dpa" class="text-primary hover:underline">DPA</a>.',
+				'I consent to the processing of my data to receive communications about WEBDEPLOY™ early access. I can withdraw consent at any time. See <a href="/privacy" class="text-primary hover:underline">Privacy</a> and <a href="/privacy#dpa" class="text-primary hover:underline">DPA</a>.',
 			gdprNote: 'Double opt-in: you\'ll get a confirmation email. No spam, no sharing with third parties.'
 		},
 		confirmed: {
@@ -478,7 +478,7 @@ export const en = {
 	// News
 	news: {
 		title: 'News',
-		pageDescription: 'Latest news and updates from WebDeploy',
+		pageDescription: 'Latest news and updates from WEBDEPLOY',
 		readMore: 'Read more',
 		backToNews: 'News',
 		interestedSimilar: 'Interested in a similar solution for your institution?',
@@ -526,13 +526,13 @@ export const en = {
 			visitRepo: 'Go to the homepage'
 		},
 		websiteLaunch: {
-			title: 'Welcome to the New WebDeploy Website',
-			imageAlt: 'WebDeploy logo',
+			title: 'Welcome to the New WEBDEPLOY™ Website',
+			imageAlt: 'WEBDEPLOY logo',
 			date: '31/12/2025',
 			description:
 				'We are excited to announce the launch of our first official website, featuring our signature retro-cyberpunk aesthetic.',
 			intro:
-				'After years of letting our projects do the talking, WebDeploy finally has a home. This is not a redesign - it is our first website, built from scratch to reflect exactly who we are: open source advocates, developer-first thinkers, and believers in technology that respects its users.',
+				'After years of letting our projects do the talking, WEBDEPLOY™ finally has a home. This is not a redesign - it is our first website, built from scratch to reflect exactly who we are: open source advocates, developer-first thinkers, and believers in technology that respects its users.',
 			whatsNew: "What's New",
 			features: [
 				'Retro-cyberpunk design: A unique aesthetic that reflects our hacker ethics',
@@ -570,7 +570,7 @@ export const en = {
 				'High-resolution zoom capability for examining art pieces in detail',
 				'Display of paintings currently undergoing restoration',
 				'Multi-touch interface supporting multiple simultaneous users',
-				'Built on our inWD Kiosk Linux-based platform'
+				'Built on our inWD™ Kiosk Linux-based platform'
 			],
 			collaboration: 'Project completed in collaboration with Complesso della Pilotta, Parma.'
 		},
@@ -598,7 +598,7 @@ export const en = {
 			description:
 				'A deep dive into the web standards, CSS features, and development best practices we applied to improve our website - from accessibility to performance optimization.',
 			intro:
-				'When we launched the WebDeploy website, it worked but lacked refinement. Using Impeccable.style as a guide, we systematically addressed accessibility, performance, responsive design, and animation. Here is what we applied.',
+				'When we launched the WEBDEPLOY™ website, it worked but lacked refinement. Using Impeccable.style as a guide, we systematically addressed accessibility, performance, responsive design, and animation. Here is what we applied.',
 			whatIsImpeccable: 'A Systematic Approach',
 			whatIsImpeccableDescription:
 				'Impeccable.style organizes web development best practices into focused areas: accessibility audits, interface hardening, motion design, cross-device adaptation, performance optimization, design system normalization, and final polish. Each area taught us standards and techniques we now apply to every project.',
@@ -768,7 +768,8 @@ export const en = {
 		resources: 'Resources',
 		company: 'Company',
 		careers: 'Careers',
-		copyright: 'Copyright © 2026 WebDeploy S.R.L.',
+		copyright: 'Copyright © 2026 WEBDEPLOY S.R.L.',
+		trademarks: 'WEBDEPLOY™ and inWD™ are trademarks of WEBDEPLOY S.R.L.',
 		registeredOffice: 'Registered office',
 		privacy: 'Privacy Policy'
 	},
@@ -776,7 +777,7 @@ export const en = {
 	// Privacy Policy
 	privacy: {
 		title: 'Privacy Policy',
-		intro: 'WebDeploy S.R.L. is committed to protecting your privacy. This page explains how we handle your data when you visit our website.',
+		intro: 'WEBDEPLOY S.R.L. is committed to protecting your privacy. This page explains how we handle your data when you visit our website.',
 		analyticsTitle: 'Analytics',
 		analyticsText: 'We use Matomo, a privacy-focused, self-hosted analytics platform. Our configuration is designed to respect your privacy:',
 		analyticsFeatures: [
@@ -802,7 +803,7 @@ export const en = {
 			'With your explicit consent we use the Meta (Facebook/Instagram) pixel to measure ad-campaign effectiveness and for retargeting. The pixel sets cookies and loads only after you consent; you can decline or withdraw at any time by clearing the site cookies. Without consent, no advertising script is loaded.',
 		dpaTitle: 'Data Processing Agreement (DPA)',
 		dpaText:
-			'When WebDeploy S.R.L. processes personal data on your behalf as a processor, it does so under a Data Processing Agreement (DPA) compliant with Art. 28 GDPR: defined purpose and duration, technical and organizational security measures, a list of sub-processors, assistance with data-subject requests, and deletion or return of the data at the end of the service. Request the DPA text by writing to info@webdeploy.it.',
+			'When WEBDEPLOY S.R.L. processes personal data on your behalf as a processor, it does so under a Data Processing Agreement (DPA) compliant with Art. 28 GDPR: defined purpose and duration, technical and organizational security measures, a list of sub-processors, assistance with data-subject requests, and deletion or return of the data at the end of the service. Request the DPA text by writing to info@webdeploy.it.',
 		optOut: {
 			OptOutComplete: 'Opt-out complete; your visits to this website will not be recorded by the Web Analytics tool.',
 			OptOutCompleteBis: 'If you clear your cookies, delete the opt-out cookie, or change computers or browsers, you will need to opt out again.',

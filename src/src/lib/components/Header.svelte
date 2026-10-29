@@ -170,7 +170,7 @@
                 >
                     <img
                         src="/webdeploy-icon.png"
-                        alt="WebDeploy"
+                        alt="WEBDEPLOY"
                         width="48"
                         height="48"
                         class="block h-12 w-12"

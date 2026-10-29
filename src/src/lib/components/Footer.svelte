@@ -8,7 +8,7 @@
 			<!-- Brand -->
 			<div class="col-span-1 sm:col-span-2 lg:col-span-2">
 				<p class="text-2xl font-display font-bold text-white uppercase tracking-widest mb-6">
-					WebDeploy
+					WEBDEPLOY™
 				</p>
 				<p class="site-footer__description text-slate-500 text-sm font-mono mb-6 max-w-xs">
 					<span aria-hidden="true">//</span> {t('footer.tagline')}<br />
@@ -112,6 +112,7 @@
 			<p>{t('footer.registeredOffice')}: Parma, Via Puccini 15, 43123</p>
 			<p>PEC: legal@pec.webdeploy.it | P.IVA: IT02993340344 | SDI: 3RQHC04</p>
 			<p>{t('footer.copyright')}</p>
+			<p>{t('footer.trademarks')}</p>
 		</div>
 	</div>
 </footer>
