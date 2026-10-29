@@ -44,8 +44,8 @@
 	import { furilabsLogo } from '$lib/assets/furilabsLogo';
 	import { linkdingLogo } from '$lib/assets/linkdingLogo';
 
-	// `side` is where the art sits on wide screens. A `cutout` is a transparent image that needs
-	// an edge light; a `logo` or `icon` is shown smaller and unframed.
+	// `side` is where the art sits on wide screens. All art is unframed on the page; `logo` and
+	// `icon` are shown smaller than `art`.
 	type Service = {
 		key: string;
 		href: string;
@@ -54,7 +54,7 @@
 		width: number;
 		height: number;
 		side: 'left' | 'right';
-		style: 'cutout' | 'logo' | 'icon';
+		style: 'art' | 'logo' | 'icon';
 		/** Shows home.serviceSections.<key>.imageCredit under the art, linked to `licence`. */
 		licence?: string;
 	};
@@ -62,12 +62,14 @@
 		{
 			key: 'linux',
 			href: '/services#linux',
+			// Desk photo cut-out recoloured like the inWD emblems: dark ink in cyan over a magenta
+			// offset shadow.
 			src: '/images/linux-workstation.webp',
-			srcset: '/images/linux-workstation-800.webp 800w, /images/linux-workstation.webp 1102w',
-			width: 1102,
-			height: 1399,
+			srcset: '/images/linux-workstation-800.webp 800w, /images/linux-workstation.webp 1144w',
+			width: 1144,
+			height: 1441,
 			side: 'right',
-			style: 'cutout'
+			style: 'art'
 		},
 		{
 			key: 'privacy',
@@ -346,10 +348,8 @@
 		width: min(75%, 24rem);
 	}
 
-	/* A black cut-out on a dark page: a faint cyan edge light keeps its outline readable. */
-	.home-service__image--cutout {
+	.home-service__image--art {
 		width: min(100%, 30rem);
-		filter: drop-shadow(0 0 1px rgba(0, 240, 255, 0.55)) drop-shadow(0 1.5rem 2rem rgba(0, 0, 0, 0.6));
 	}
 
 	.home-service__credit {

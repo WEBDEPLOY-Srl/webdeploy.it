@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.36.3] - 2026-10-29
+
+### Changed
+- The homepage Linux workstation desk is recoloured like the inWD emblems:
+  dark ink in cyan over a magenta offset shadow, without the edge light.
+
 ## [1.36.2] - 2026-10-29
 
 ### Added
