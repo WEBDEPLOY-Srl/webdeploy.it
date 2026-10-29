@@ -45,7 +45,8 @@
 	import { furilabsLogo } from '$lib/assets/furilabsLogo';
 	import { linkdingLogo } from '$lib/assets/linkdingLogo';
 
-	// Side each illustration hangs on; `flat` art (a transparent cut-out) is shown upright.
+	// Side each illustration hangs on. `flat` art is shown upright; a `cutout` is a transparent
+	// image that needs an edge light instead of a frame.
 	type Service = {
 		key: string;
 		href: string;
@@ -54,6 +55,7 @@
 		height: number;
 		side: 'left' | 'right';
 		flat?: boolean;
+		cutout?: boolean;
 		backdrop: 'pixels' | 'none';
 		extension?: { src: string; x: number; y: number; front?: boolean };
 	};
@@ -66,6 +68,7 @@
 			height: 1399,
 			side: 'right',
 			flat: true,
+			cutout: true,
 			backdrop: 'none'
 		},
 		{
@@ -82,13 +85,13 @@
 		{
 			key: 'inwd',
 			href: '/services#inwd',
-			image: 'inwd-sunset',
+			// The inwd.org homepage hero painting (site/assets/board-1).
+			image: 'inwd-board',
 			width: 1448,
 			height: 1086,
 			side: 'right',
-			backdrop: 'none',
-			// Herbs and leaves growing over the art's edges (scripts/herb-edge.py).
-			extension: { src: '/images/backdrops/inwd-herbs.svg', x: 8.9286, y: 11.9048, front: true }
+			flat: true,
+			backdrop: 'none'
 		}
 	];
 
@@ -220,7 +223,8 @@
 				<div class="home-service__art">
 					{#if service.flat}
 						<img
-							class="home-service__cutout"
+							class="home-service__flat"
+							class:home-service__flat--cutout={service.cutout}
 							src="/images/{service.image}.webp"
 							srcset="/images/{service.image}-800.webp 800w, /images/{service.image}.webp {service.width}w"
 							sizes="(min-width: 64rem) 40vw, 100vw"
@@ -326,12 +330,20 @@
 		order: -1;
 	}
 
-	/* A black cut-out on a dark page: a faint cyan edge light keeps its outline readable. */
-	.home-service__cutout {
+	.home-service__flat {
 		display: block;
-		width: min(100%, 30rem);
+		width: 100%;
 		height: auto;
+		box-shadow:
+			0 2rem 3rem -1.5rem rgba(0, 0, 0, 0.6),
+			0 0 0 1px color-mix(in srgb, var(--color-primary) 35%, transparent);
+	}
+
+	/* A black cut-out on a dark page: a faint cyan edge light keeps its outline readable. */
+	.home-service__flat--cutout {
+		width: min(100%, 30rem);
 		margin-inline: auto;
+		box-shadow: none;
 		filter: drop-shadow(0 0 1px rgba(0, 240, 255, 0.55)) drop-shadow(0 1.5rem 2rem rgba(0, 0, 0, 0.6));
 	}
 

@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.34.9] - 2026-10-29
+
+### Changed
+- The homepage INWD section now shows the original inwd.org hero painting,
+  upright and without the herbs around its edges, replacing the pixel-art
+  forest.
+
+### Removed
+- The INWD pixel-art forest images, the herbs overlay and its generator.
+
 ## [1.34.8] - 2026-10-28
 
 ### Changed

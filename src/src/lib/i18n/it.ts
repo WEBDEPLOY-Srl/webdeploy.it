@@ -89,7 +89,7 @@ export const it = {
 					'Report: una traccia di cosa è gestito, cosa ha richiesto attenzione e cosa è cambiato'
 				],
 				linkLabel: 'Infrastruttura curata',
-				imageAlt: 'Illustrazione in pixel art di una foresta al tramonto con server rack coperti di muschio tra gli alberi, una cascata e un sentiero di pietra lungo uno stagno'
+				imageAlt: 'Foresta ad acquerello all’alba con server rack coperti di muschio tra gli alberi, una cascata, torri coperte di vegetazione e un sentiero di pietra lungo uno stagno'
 			}
 		}
 	},
