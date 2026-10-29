@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.36.4] - 2026-10-29
+
+### Reverted
+- The 1.36.3 recolouring of the homepage Linux workstation desk; the original
+  cut-out with its faint cyan edge light is back.
+
 ## [1.36.3] - 2026-10-29
 
 ### Changed
