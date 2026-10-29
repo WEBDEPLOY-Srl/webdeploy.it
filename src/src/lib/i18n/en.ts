@@ -91,7 +91,7 @@ export const en = {
 					'Reporting: a record of what is managed, what received attention, and what changed'
 				],
 				linkLabel: 'Infrastructure, tended',
-				imageAlt: 'Watercolour forest at sunrise with moss-covered server racks among the trees, a waterfall, overgrown towers, and a stone path along a pond'
+				imageAlt: 'inWD Trunk / Rack emblem: a broken tree trunk with three server rack units, leafy sprigs at its roots'
 			}
 		}
 	},

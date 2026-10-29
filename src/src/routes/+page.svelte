@@ -44,9 +44,8 @@
 	import { furilabsLogo } from '$lib/assets/furilabsLogo';
 	import { linkdingLogo } from '$lib/assets/linkdingLogo';
 
-	// `side` is where the art sits on wide screens. `frame` art gets a thin cyan edge line; a
-	// `cutout` is a transparent image that needs an edge light instead; a `logo` is shown smaller
-	// and unframed.
+	// `side` is where the art sits on wide screens. A `cutout` is a transparent image that needs
+	// an edge light; a `logo` or `icon` is shown smaller and unframed.
 	type Service = {
 		key: string;
 		href: string;
@@ -55,7 +54,7 @@
 		width: number;
 		height: number;
 		side: 'left' | 'right';
-		style: 'frame' | 'cutout' | 'logo';
+		style: 'cutout' | 'logo' | 'icon';
 		/** Shows home.serviceSections.<key>.imageCredit under the art, linked to `licence`. */
 		licence?: string;
 	};
@@ -84,13 +83,15 @@
 		{
 			key: 'inwd',
 			href: '/services#inwd',
-			// The inwd.org homepage hero painting (site/assets/board-1).
-			src: '/images/inwd-board.webp',
-			srcset: '/images/inwd-board-800.webp 800w, /images/inwd-board.webp 1448w',
-			width: 1448,
-			height: 1086,
+			// inWD's Trunk / Rack emblem from the inwd.org design board (the high-resolution mono
+			// restoration, site/assets/logos/mono/hires/trunk-rack.png), recoloured like the Borg
+			// logo: ink in cyan over a magenta offset shadow.
+			src: '/images/inwd-trunk-rack.webp',
+			srcset: '/images/inwd-trunk-rack-500.webp 500w, /images/inwd-trunk-rack.webp 907w',
+			width: 907,
+			height: 1026,
 			side: 'right',
-			style: 'frame'
+			style: 'icon'
 		}
 	];
 
@@ -337,14 +338,12 @@
 		margin-inline: auto;
 	}
 
-	.home-service__image--frame {
-		box-shadow:
-			0 2rem 3rem -1.5rem rgba(0, 0, 0, 0.6),
-			0 0 0 1px color-mix(in srgb, var(--color-primary) 35%, transparent);
-	}
-
 	.home-service__image--logo {
 		width: min(100%, 28rem);
+	}
+
+	.home-service__image--icon {
+		width: min(75%, 24rem);
 	}
 
 	/* A black cut-out on a dark page: a faint cyan edge light keeps its outline readable. */
