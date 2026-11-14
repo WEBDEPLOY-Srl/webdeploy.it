@@ -1,158 +1,134 @@
 <script lang="ts">
 	import { t, tObj } from '$lib/i18n';
 	import Seo from '$lib/components/Seo.svelte';
+	import ContactBand from '$lib/components/ContactBand.svelte';
+
+	const groups = [
+		{ key: 'coreBeliefs', items: ['devExp', 'openSource', 'workLife'], band: false },
+		{ key: 'techPhilosophy', items: ['quality', 'docs', 'tools', 'community'], band: true },
+		{ key: 'howWeWork', items: ['purpose', 'iterative', 'learning', 'growth'], band: false }
+	];
 </script>
 
-<Seo
-	title={t('manifesto.title')}
-	description={t('manifesto.devExp.description')}
-/>
+<Seo title={t('manifesto.title')} description={t('manifesto.devExp.description')} />
 
-<div class="py-16 lg:py-24">
-	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-		<!-- Page Title -->
-		<div class="text-center mb-16">
-			<h1 class="text-5xl sm:text-6xl font-display uppercase text-white mb-4">
-				<span class="text-primary">&gt;</span>
-				{t('manifesto.title')}
-			</h1>
+<div class="manifesto-page">
+	<section class="home-section manifesto-intro" aria-labelledby="manifesto-title">
+		<div class="page-container">
+			<p class="section-eyebrow">{t('manifesto.eyebrow')}</p>
+			<h1 id="manifesto-title" class="section-title manifesto-intro__title">{t('manifesto.title')}</h1>
 		</div>
+	</section>
 
-		<!-- Core Beliefs Section -->
-		<section class="mb-16">
-			<h2 class="text-3xl font-display uppercase text-secondary mb-8 border-b-2 border-secondary pb-4">
-				{t('manifesto.coreBeliefs')}
-			</h2>
-
-			<div class="space-y-12">
-				<!-- Developer Experience First -->
-				<div class="card-retro bg-surface-dark p-8">
-					<h3 class="text-xl font-display uppercase text-primary mb-4">
-						{t('manifesto.devExp.title')}
-					</h3>
-					<p class="text-slate-400 leading-relaxed">{t('manifesto.devExp.description')}</p>
-				</div>
-
-				<!-- Open Source Foundation -->
-				<div class="card-retro bg-surface-dark p-8">
-					<h3 class="text-xl font-display uppercase text-primary mb-4">
-						{t('manifesto.openSource.title')}
-					</h3>
-					<p class="text-slate-400 leading-relaxed">{t('manifesto.openSource.description')}</p>
-				</div>
-
-				<!-- Work-Life Balance -->
-				<div class="card-retro bg-surface-dark p-8">
-					<h3 class="text-xl font-display uppercase text-primary mb-4">
-						{t('manifesto.workLife.title')}
-					</h3>
-					<p class="text-slate-400 leading-relaxed mb-6">{t('manifesto.workLife.description')}</p>
-					<ul class="space-y-3 mb-6">
-						{#each tObj<string[]>('manifesto.workLife.items') || [] as item}
-							<li class="text-slate-400 flex items-start gap-2">
-								<span class="text-secondary">•</span>
-								{item}
-							</li>
-						{/each}
-					</ul>
-					<p class="text-slate-500 italic text-sm border-l-2 border-primary/30 pl-4">
-						{t('manifesto.workLife.note')}
-					</p>
+	{#each groups as group (group.key)}
+		<section
+			class="home-section manifesto-group"
+			class:manifesto-group--band={group.band}
+			aria-labelledby="manifesto-{group.key}"
+		>
+			<div class="page-container manifesto-group__layout">
+				<h2 id="manifesto-{group.key}" class="section-title manifesto-group__title">
+					{t(`manifesto.${group.key}`)}
+				</h2>
+				<div class="manifesto-items">
+					{#each group.items as key (key)}
+						<article class="manifesto-item">
+							<h3>{t(`manifesto.${key}.title`)}</h3>
+							<p class="section-lead">{t(`manifesto.${key}.description`)}</p>
+							{#if key === 'workLife'}
+								<ul class="section-points">
+									{#each tObj<string[]>('manifesto.workLife.items') ?? [] as item}
+										<li>{item}</li>
+									{/each}
+								</ul>
+								<p class="manifesto-item__note">{t('manifesto.workLife.note')}</p>
+							{/if}
+						</article>
+					{/each}
 				</div>
 			</div>
 		</section>
+	{/each}
 
-		<!-- Technical Philosophy Section -->
-		<section class="mb-16">
-			<h2 class="text-3xl font-display uppercase text-secondary mb-8 border-b-2 border-secondary pb-4">
-				{t('manifesto.techPhilosophy')}
-			</h2>
-
-			<div class="grid md:grid-cols-2 gap-8">
-				<!-- Quality -->
-				<div class="card-retro bg-surface-dark p-6">
-					<h3 class="text-lg font-display uppercase text-primary mb-3">
-						{t('manifesto.quality.title')}
-					</h3>
-					<p class="text-slate-400 text-sm leading-relaxed">{t('manifesto.quality.description')}</p>
-				</div>
-
-				<!-- Documentation -->
-				<div class="card-retro bg-surface-dark p-6">
-					<h3 class="text-lg font-display uppercase text-primary mb-3">
-						{t('manifesto.docs.title')}
-					</h3>
-					<p class="text-slate-400 text-sm leading-relaxed">{t('manifesto.docs.description')}</p>
-				</div>
-
-				<!-- Tools -->
-				<div class="card-retro bg-surface-dark p-6">
-					<h3 class="text-lg font-display uppercase text-secondary mb-3">
-						{t('manifesto.tools.title')}
-					</h3>
-					<p class="text-slate-400 text-sm leading-relaxed">{t('manifesto.tools.description')}</p>
-				</div>
-
-				<!-- Community -->
-				<div class="card-retro bg-surface-dark p-6">
-					<h3 class="text-lg font-display uppercase text-secondary mb-3">
-						{t('manifesto.community.title')}
-					</h3>
-					<p class="text-slate-400 text-sm leading-relaxed">{t('manifesto.community.description')}</p>
-				</div>
-			</div>
-		</section>
-
-		<!-- How We Work Section -->
-		<section class="mb-16">
-			<h2 class="text-3xl font-display uppercase text-secondary mb-8 border-b-2 border-secondary pb-4">
-				{t('manifesto.howWeWork')}
-			</h2>
-
-			<div class="grid md:grid-cols-2 gap-8">
-				<!-- Purpose -->
-				<div class="card-retro bg-surface-dark p-6">
-					<h3 class="text-lg font-display uppercase text-primary mb-3">
-						{t('manifesto.purpose.title')}
-					</h3>
-					<p class="text-slate-400 text-sm leading-relaxed">{t('manifesto.purpose.description')}</p>
-				</div>
-
-				<!-- Iterative -->
-				<div class="card-retro bg-surface-dark p-6">
-					<h3 class="text-lg font-display uppercase text-primary mb-3">
-						{t('manifesto.iterative.title')}
-					</h3>
-					<p class="text-slate-400 text-sm leading-relaxed">{t('manifesto.iterative.description')}</p>
-				</div>
-
-				<!-- Learning -->
-				<div class="card-retro bg-surface-dark p-6">
-					<h3 class="text-lg font-display uppercase text-secondary mb-3">
-						{t('manifesto.learning.title')}
-					</h3>
-					<p class="text-slate-400 text-sm leading-relaxed">{t('manifesto.learning.description')}</p>
-				</div>
-
-				<!-- Growth -->
-				<div class="card-retro bg-surface-dark p-6">
-					<h3 class="text-lg font-display uppercase text-secondary mb-3">
-						{t('manifesto.growth.title')}
-					</h3>
-					<p class="text-slate-400 text-sm leading-relaxed">{t('manifesto.growth.description')}</p>
-				</div>
-			</div>
-		</section>
-
-		<!-- CTA -->
-		<section class="text-center bg-surface-dark border-2 border-primary p-8">
-			<p class="text-xl text-white font-mono mb-6">{t('manifesto.cta')}</p>
-			<a
-				href="/contacts"
-				class="btn-retro-primary inline-block text-lg font-bold py-3 px-8 uppercase tracking-widest"
-			>
-				{t('manifesto.getInTouch')} <span aria-hidden="true">→</span>
-			</a>
-		</section>
-	</div>
+	<ContactBand />
 </div>
+
+<style>
+	.manifesto-page {
+		font-family: var(--font-reading, system-ui, sans-serif);
+	}
+
+	.manifesto-intro {
+		padding-bottom: 0;
+	}
+
+	.manifesto-intro__title {
+		font-size: clamp(2.75rem, 7vw, 5rem);
+	}
+
+	.manifesto-group--band {
+		border-block: 1px solid rgba(0, 240, 255, 0.18);
+		background: rgba(14, 22, 33, 0.68);
+	}
+
+	.manifesto-group__layout {
+		display: grid;
+		gap: 2rem;
+	}
+
+	.manifesto-group__title {
+		color: var(--color-secondary);
+		font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+	}
+
+	.manifesto-items {
+		display: grid;
+	}
+
+	.manifesto-item {
+		padding: 2rem 0;
+		border-top: 1px solid var(--home-rule, rgba(148, 163, 184, 0.34));
+	}
+
+	.manifesto-item:first-child {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	.manifesto-item h3 {
+		margin: 0;
+		color: white;
+		font-family: var(--font-display);
+		font-size: clamp(1.375rem, 2.6vw, 1.875rem);
+		font-weight: 400;
+		line-height: 1.15;
+		text-transform: uppercase;
+	}
+
+	.manifesto-item .section-lead {
+		margin-top: 0.875rem;
+		max-width: 40rem;
+	}
+
+	.manifesto-item__note {
+		max-width: 40rem;
+		margin: 1.25rem 0 0;
+		color: var(--color-text-body);
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+		line-height: 1.6;
+	}
+
+	@media (min-width: 64rem) {
+		.manifesto-group__layout {
+			grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr);
+			gap: clamp(2rem, 6vw, 6rem);
+			align-items: start;
+		}
+
+		.manifesto-group__title {
+			position: sticky;
+			top: 6rem;
+		}
+	}
+</style>

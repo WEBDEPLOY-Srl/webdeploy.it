@@ -392,6 +392,7 @@ export const en = {
 	// Developer Manifesto
 	manifesto: {
 		title: 'Developer manifesto',
+		eyebrow: 'How we think',
 		coreBeliefs: 'What we stand for',
 		devExp: {
 			title: 'Stop fighting your tools',
@@ -463,6 +464,8 @@ export const en = {
 	// Contacts
 	contacts: {
 		title: 'Contacts',
+		eyebrow: 'Get in touch',
+		lead: 'Write to us, call, or visit our office in Parma.',
 		business: {
 			title: 'Business Inquiries',
 			description:

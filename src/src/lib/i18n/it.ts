@@ -392,6 +392,7 @@ export const it = {
 	// Developer Manifesto
 	manifesto: {
 		title: 'Manifesto per chi sviluppa',
+		eyebrow: 'Come pensiamo',
 		coreBeliefs: 'Da qui partiamo',
 		devExp: {
 			title: 'Basta lottare con gli strumenti',
@@ -463,6 +464,8 @@ export const it = {
 	// Contacts
 	contacts: {
 		title: 'Contatti',
+		eyebrow: 'Contattaci',
+		lead: 'Scrivici, chiamaci o passa nel nostro ufficio a Parma.',
 		business: {
 			title: 'Richieste commerciali',
 			description:

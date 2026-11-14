@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.38.1] - 2026-11-14
+
+### Changed
+- The Developer Manifesto reads as an essay in the homepage style: three groups with a sticky heading
+  and open items, the work-life list with square bullets, and the magenta contact band at the end.
+- The Contacts page uses the homepage style: business and careers as open columns with their email as
+  the main button, address and phone as a labelled list, and the map full width with a thin border.
+
 ## [1.38.0] - 2026-11-14
 
 ### Added
