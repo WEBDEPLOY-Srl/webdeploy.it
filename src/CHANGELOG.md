@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.38.0] - 2026-11-14
+
+### Added
+- `/services/backup` explains inWD's encrypted backups: BorgBackup encryption before data leaves the
+  customer's machines, open source with no lock-in, access decided with the customer, and a restore
+  tested every month, with a call to action to inwd.org.
+- A Backups row on `/services` and an "Encrypted Backups" entry in the header Services menu.
+
+### Changed
+- The homepage backup section links to `/services/backup` instead of the contacts page.
+
 ## [1.37.0] - 2026-11-14
 
 ### Added

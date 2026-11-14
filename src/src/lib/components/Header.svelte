@@ -278,6 +278,15 @@
                         >
                             {t("nav.linuxMigration")}
                         </a>
+                        <a
+                            href="/services/backup"
+                            role="menuitem"
+                            class="block px-4 py-3 hover:bg-primary/10 border-b border-slate-700 min-h-[44px] flex items-center"
+                            onclick={closeAllDropdowns}
+                            onkeydown={handleMenuItemKeydown}
+                        >
+                            {t("nav.backup")}
+                        </a>
                     </div>
                 </div>
 

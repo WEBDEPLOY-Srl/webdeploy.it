@@ -8,6 +8,7 @@ export const it = {
 		services: 'Servizi',
 		encryptedStorage: 'Archiviazione cifrata dei dati',
 		linuxMigration: 'Migrazione delle workstation a Linux',
+		backup: 'Backup cifrati',
 		managedInfra: 'Infrastruttura gestita',
 		manifesto: 'Manifesto per chi sviluppa',
 		contacts: 'Contatti',
@@ -75,7 +76,7 @@ export const it = {
 					'Accessi decisi da te, verificati e documentati',
 					'Backup con BorgBackup, deduplicati e cifrati prima di lasciare i tuoi computer'
 				],
-				linkLabel: 'Parlaci dei backup',
+				linkLabel: 'Backup cifrati',
 				imageAlt: 'Logo di BorgBackup',
 				imageCredit:
 					'Logo di BorgBackup © The Borg Collective, licenza BSD 3-Clause, ricolorato da WEBDEPLOY™. WEBDEPLOY™ non è affiliata né approvata dal progetto BorgBackup.'
@@ -100,9 +101,9 @@ export const it = {
 	services: {
 		title: 'Servizi',
 		metaDescription:
-			'Servizi open source di WEBDEPLOY: infrastruttura gestita, migrazione di postazioni a Linux, chioschi interattivi e consulenza tecnica.',
+			'Servizi open source di WEBDEPLOY: infrastruttura gestita, backup cifrati, migrazione di postazioni a Linux, chioschi interattivi e consulenza tecnica.',
 		eyebrow: 'Servizi',
-		heading: 'Quattro modi di lavorare con te',
+		heading: 'Cinque modi di lavorare con te',
 		intro: 'Ogni servizio usa software open source che puoi ispezionare. Scegline uno per vedere come funziona.',
 		allServices: 'Tutti i servizi',
 		cards: {
@@ -120,6 +121,14 @@ export const it = {
 					'Server gestiti come codice, con una cronologia Git per ogni modifica. inWD ha un sito dedicato con tutti i dettagli.',
 				cta: 'Visita inwd.org',
 				imageAlt: 'Emblema inWD Tronco / Rack: un tronco spezzato con tre unità rack, rametti con foglie alle radici'
+			},
+			backup: {
+				title: 'Backup cifrati',
+				subtitle: 'Parte di inWD',
+				summary:
+					'Backup con BorgBackup, cifrati sulle tue macchine prima di uscire, con un ripristino verificato ogni mese.',
+				cta: 'Come funzionano i backup',
+				imageAlt: 'Logo di BorgBackup'
 			},
 			kiosk: {
 				title: 'inWD™ Kiosk',
@@ -199,6 +208,45 @@ export const it = {
 				body: 'Dopo il passaggio ogni postazione viene registrata in inWD, il nostro servizio gestito, come avviene per un server. Una volta registrata, la aggiorniamo e risolviamo i problemi da remoto dal pannello inWD su console.inwd.org, senza che nessuno debba portarci le macchine.',
 				link: 'Scopri inWD',
 				imageAlt: 'Emblema inWD Tronco / Rack: un tronco spezzato con tre unità rack, rametti con foglie alle radici'
+			}
+		},
+		backup: {
+			title: 'Backup cifrati',
+			metaDescription:
+				'Backup cifrati con BorgBackup inclusi in inWD: cifrati prima di lasciare le tue macchine, open source, accessi decisi da te e un ripristino verificato ogni mese.',
+			subtitle: 'Parte di inWD',
+			description:
+				'Backup che lasciano i dati della tua azienda nelle tue mani: cifrati sulle tue macchine, conservati dove solo tu puoi leggerli e ripristinati regolarmente, così sai che funzionano.',
+			imageAlt: 'Logo di BorgBackup',
+			imageCredit:
+				'Logo BorgBackup © The Borg Collective, licenza BSD 3-Clause, ricolorato da WEBDEPLOY™. WEBDEPLOY™ non è affiliata né approvata dal progetto BorgBackup.',
+			licenceLink: 'Licenza',
+			sections: {
+				encrypted: {
+					title: 'Cifrati prima di lasciare le tue macchine',
+					subtitle: 'Lo storage vede solo dati cifrati',
+					body: 'BorgBackup cifra e deduplica i dati sul tuo server, quindi ciò che viaggia e ciò che viene conservato è già cifrato. La deduplicazione mantiene piccolo ogni backup giornaliero.'
+				},
+				open: {
+					title: 'Open source, nessun vincolo',
+					subtitle: 'Leggibili anche senza di noi',
+					body: 'Borg è software open source. I tuoi backup restano leggibili con strumenti standard e liberamente disponibili, che tu continui o meno a lavorare con noi.'
+				},
+				access: {
+					title: 'Accessi decisi da te',
+					subtitle: 'Verificati e documentati',
+					body: 'Chi può leggere i tuoi backup e chi può avviare un ripristino lo decidiamo con te, lo mettiamo per iscritto e lo verifichiamo.'
+				},
+				restore: {
+					title: 'Un ripristino verificato ogni mese',
+					subtitle: 'Un backup conta quando si ripristina',
+					body: 'Ogni mese ripristiniamo dai tuoi backup e controlliamo il risultato, così sai che funzionano prima del giorno in cui ti servono.'
+				}
+			},
+			inwd: {
+				title: 'Parte di inWD',
+				body: 'I backup cifrati sono inclusi in inWD, il nostro servizio di infrastruttura gestita. Tutti i dettagli sono sul sito di inWD.',
+				cta: 'Visita inwd.org'
 			}
 		},
 		consulting: {

@@ -7,7 +7,7 @@
 
 	type Art = { src: string; srcset?: string; width: number; height: number; style: string };
 	type Service = {
-		key: 'linux' | 'inwd' | 'kiosk' | 'consulting';
+		key: 'linux' | 'inwd' | 'backup' | 'kiosk' | 'consulting';
 		href: string;
 		external?: boolean;
 		side: 'left' | 'right';
@@ -33,12 +33,19 @@
 			}
 		},
 		{
+			key: 'backup',
+			href: '/services/backup',
+			side: 'right',
+			// Official BorgBackup logo, recoloured; notices in the SVG and the licence file.
+			art: { src: '/images/borgbackup-logo.svg', width: 320, height: 133, style: 'logo' }
+		},
+		{
 			key: 'kiosk',
 			href: '/totem',
-			side: 'right',
+			side: 'left',
 			art: { src: '/images/inwd-kiosk-photo.webp', width: 898, height: 1752, style: 'photo' }
 		},
-		{ key: 'consulting', href: '/services/consulting', side: 'left' }
+		{ key: 'consulting', href: '/services/consulting', side: 'right' }
 	];
 </script>
 

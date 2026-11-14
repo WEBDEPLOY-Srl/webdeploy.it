@@ -8,6 +8,7 @@ export const en = {
 		services: 'Services',
 		encryptedStorage: 'Encrypted Data Storage',
 		linuxMigration: 'Linux Workstation Migration',
+		backup: 'Encrypted Backups',
 		managedInfra: 'Managed Infrastructure',
 		manifesto: 'Developer Manifesto',
 		contacts: 'Contacts',
@@ -75,7 +76,7 @@ export const en = {
 					'Access you decide, reviewed and documented',
 					'BorgBackup backups, deduplicated and encrypted before they leave your machines'
 				],
-				linkLabel: 'Talk to us about backups',
+				linkLabel: 'Encrypted backups',
 				imageAlt: 'BorgBackup logo',
 				imageCredit:
 					'BorgBackup logo © The Borg Collective, BSD 3-Clause licence, recoloured by WEBDEPLOY™. WEBDEPLOY™ is not affiliated with or endorsed by the BorgBackup project.'
@@ -100,9 +101,9 @@ export const en = {
 	services: {
 		title: 'Services',
 		metaDescription:
-			'Open source services from WEBDEPLOY: managed infrastructure, Linux workstation migration, interactive kiosks, and technical consulting.',
+			'Open source services from WEBDEPLOY: managed infrastructure, encrypted backups, Linux workstation migration, interactive kiosks, and technical consulting.',
 		eyebrow: 'Services',
-		heading: 'Four ways we work with you',
+		heading: 'Five ways we work with you',
 		intro: 'Each service runs on open source software you can inspect. Pick one to see how it works.',
 		allServices: 'All services',
 		cards: {
@@ -120,6 +121,14 @@ export const en = {
 					'Servers managed as code, with a Git history for every change. inWD has its own site with all the details.',
 				cta: 'Visit inwd.org',
 				imageAlt: 'inWD Trunk / Rack emblem: a broken tree trunk with three server rack units, leafy sprigs at its roots'
+			},
+			backup: {
+				title: 'Encrypted Backups',
+				subtitle: 'Part of inWD',
+				summary:
+					'BorgBackup backups, encrypted on your machines before they leave, with a restore tested every month.',
+				cta: 'How backups work',
+				imageAlt: 'BorgBackup logo'
 			},
 			kiosk: {
 				title: 'inWD™ Kiosk',
@@ -199,6 +208,45 @@ export const en = {
 				body: 'After the switch each workstation is enrolled in inWD, our managed service, the same way a server is. Once enrolled, we keep it updated and fix problems remotely from the inWD panel at console.inwd.org, so nobody has to bring machines to us.',
 				link: 'About inWD',
 				imageAlt: 'inWD Trunk / Rack emblem: a broken tree trunk with three server rack units, leafy sprigs at its roots'
+			}
+		},
+		backup: {
+			title: 'Encrypted Backups',
+			metaDescription:
+				'Encrypted BorgBackup backups as part of inWD: encrypted before they leave your machines, open source, access you decide, and a restore tested every month.',
+			subtitle: 'Part of inWD',
+			description:
+				'Backups that keep your business data in your hands: encrypted on your own machines, stored where only you can read them, and restored on schedule so you know they work.',
+			imageAlt: 'BorgBackup logo',
+			imageCredit:
+				'BorgBackup logo © The Borg Collective, BSD 3-Clause licence, recoloured by WEBDEPLOY™. WEBDEPLOY™ is not affiliated with or endorsed by the BorgBackup project.',
+			licenceLink: 'Licence',
+			sections: {
+				encrypted: {
+					title: 'Encrypted before it leaves your machines',
+					subtitle: 'The storage only sees ciphertext',
+					body: 'BorgBackup encrypts and deduplicates your data on your own server, so what travels and what is stored is already encrypted. Deduplication keeps every daily backup small.'
+				},
+				open: {
+					title: 'Open source, no lock-in',
+					subtitle: 'Readable without us',
+					body: 'Borg is open source software. Your backups stay readable with standard, freely available tools, whether or not you keep working with us.'
+				},
+				access: {
+					title: 'Access you decide',
+					subtitle: 'Reviewed and documented',
+					body: 'Who can read your backups and who can start a restore is decided with you, written down, and reviewed.'
+				},
+				restore: {
+					title: 'A restore tested every month',
+					subtitle: 'A backup counts once it restores',
+					body: 'Every month we restore from your backups and check the result, so you know they work before the day you need them.'
+				}
+			},
+			inwd: {
+				title: 'Part of inWD',
+				body: 'Encrypted backups come with inWD, our managed infrastructure service. All the details are on the inWD site.',
+				cta: 'Visit inwd.org'
 			}
 		},
 		consulting: {

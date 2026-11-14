@@ -74,7 +74,7 @@
 		},
 		{
 			key: 'privacy',
-			href: '/contacts',
+			href: '/services/backup',
 			// Official BorgBackup logo, recoloured; notices in the SVG and the licence file.
 			src: '/images/borgbackup-logo.svg',
 			width: 320,
