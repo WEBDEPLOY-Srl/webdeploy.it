@@ -260,16 +260,17 @@
                             : 'opacity-0 invisible -translate-y-2'}"
                     >
                         <a
-                            href="/services#inwd"
+                            href="https://inwd.org"
                             role="menuitem"
                             class="block px-4 py-3 hover:bg-primary/10 border-b border-slate-700 min-h-[44px] flex items-center"
                             onclick={closeAllDropdowns}
                             onkeydown={handleMenuItemKeydown}
                         >
                             {t("nav.managedInfra")}
+                            <span aria-hidden="true">&nbsp;↗</span>
                         </a>
                         <a
-                            href="/services#linux"
+                            href="/services/linux-workstations"
                             role="menuitem"
                             class="block px-4 py-3 hover:bg-primary/10 border-b border-slate-700 min-h-[44px] flex items-center"
                             onclick={closeAllDropdowns}

@@ -112,12 +112,23 @@
 			</button>
 		</div>
 	</div>
+	<p class="kiosk-demo__caption">{t('totem.demo.caption')}</p>
 </div>
 
 <style>
 	.kiosk-demo {
 		display: grid;
 		justify-items: center;
+	}
+
+	.kiosk-demo__caption {
+		max-width: 22rem;
+		margin: 1rem 0 0;
+		color: var(--color-text-body);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		line-height: 1.6;
+		text-align: center;
 	}
 
 	.kiosk-demo__device {

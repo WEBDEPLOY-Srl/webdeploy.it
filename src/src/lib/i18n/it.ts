@@ -55,12 +55,12 @@ export const it = {
 			linux: {
 				title: 'Workstation Linux',
 				subtitle: 'Passa a Linux con un piano',
-				lead: 'Portiamo il tuo team da Windows a workstation Linux senza fermare il lavoro: prima un inventario, poi un passaggio graduale e un supporto che resta anche dopo.',
+				lead: 'Portiamo il tuo team da Windows a postazioni Linux dopo aver verificato con te che ogni programma e ogni dispositivo funzioni ancora. Poi ogni postazione viene registrata in inWD e gestita da remoto.',
 				points: [
-					'Inventario del software e verifica di compatibilità prima di ogni modifica',
-					'Passaggio graduale che conserva dati, profili e impostazioni',
-					'Formazione costruita su come lavora davvero ogni team',
-					'Gestione continua, aggiornamenti e aiuto quando qualcosa si rompe'
+					'Elenchi di software e periferiche scritti con te',
+					'Un test concordato con te per ogni voce di quegli elenchi',
+					'Una postazione di prova prima che qualcuno cambi',
+					'Registrata in inWD e gestita da remoto dopo il passaggio'
 				],
 				linkLabel: 'Migrazione a Linux',
 				imageAlt: 'Scrivania nera con quattro monitor, uno su un braccio rialzato, tastiera e mouse, e un PC tower con luci rosse sotto'
@@ -100,101 +100,111 @@ export const it = {
 	services: {
 		title: 'Servizi',
 		metaDescription:
-			'I servizi open source di WEBDEPLOY: infrastruttura gestita, migrazione delle workstation a Linux, totem interattivi e consulenza tecnica.',
-		inwd: {
-			title: 'inWD™ - Infrastruttura gestita',
-			subtitle: 'Infrastructure as Code (IaC) con workflow Git',
-			diagramAlt: "Schema dell'infrastruttura inWD",
-			description:
-				'Trasforma la gestione della tua infrastruttura con la nostra piattaforma inWD™ - una soluzione completa di infrastruttura gestita che tratta i tuoi server, le tue reti e i tuoi deployment come codice. Costruita per sviluppatori che capiscono che l\'infrastruttura deve essere prevedibile, versionata e facilmente scalabile.',
-			whatMakesDifferent: 'Cosa distingue inWD™',
-			features: [
-				'Infrastruttura versionata — ogni modifica tracciata, ogni deployment riproducibile',
-				'Esperienza pensata per gli sviluppatori — workflow Git familiari per la gestione dell\'infrastruttura',
-				'Zero vendor lock-in — strumenti open source, processi trasparenti',
-				'Trasparenza dei costi — nessun costo nascosto, nessuna sorpresa',
-				'Monitoraggio 24/7 — avvisi proattivi e interventi correttivi automatici'
-			],
-			gitops: {
-				title: 'Workflow GitOps',
-				items: [
-					"Gestisci l'infrastruttura attraverso pull request",
-					'Pipeline di testing e validazione automatizzate',
-					'Capacità di rollback con la cronologia Git',
-					'Collaborazione del team attraverso code review'
-				]
+			'Servizi open source di WEBDEPLOY: infrastruttura gestita, migrazione di postazioni a Linux, chioschi interattivi e consulenza tecnica.',
+		eyebrow: 'Servizi',
+		heading: 'Quattro modi di lavorare con te',
+		intro: 'Ogni servizio usa software open source che puoi ispezionare. Scegline uno per vedere come funziona.',
+		allServices: 'Tutti i servizi',
+		cards: {
+			linux: {
+				title: 'Migrazione di postazioni a Linux',
+				subtitle: 'Verificato prima che qualcuno cambi',
+				summary:
+					'Portiamo le tue postazioni da Windows a Linux dopo aver verificato con te che ogni programma e ogni dispositivo usato dal tuo team continui a funzionare.',
+				cta: 'Come funziona una migrazione'
 			},
-			security: {
-				title: 'Sicurezza fin dalla progettazione',
-				items: [
-					'Gestione dei segreti crittografata',
-					'Patch di sicurezza automatizzate',
-					'Monitoraggio della conformità e reporting',
-					'Architettura di rete zero-trust'
-				]
+			inwd: {
+				title: 'inWD™ Infrastruttura gestita',
+				subtitle: 'L\'infrastruttura cresce selvaggia. inWD la cura.',
+				summary:
+					'Server gestiti come codice, con una cronologia Git per ogni modifica. inWD ha un sito dedicato con tutti i dettagli.',
+				cta: 'Visita inwd.org',
+				imageAlt: 'Emblema inWD Tronco / Rack: un tronco spezzato con tre unità rack, rametti con foglie alle radici'
 			},
-			observability: {
-				title: 'Osservabilità e monitoraggio',
-				imageAlt: 'Emblema Living Ring di inWD: anelli di crescita concentrici con un punto di segnale, come un radar',
-				items: [
-					'Metriche in tempo reale e dashboard',
-					'Regole di alerting personalizzate',
-					'Indicazioni per ottimizzare le prestazioni',
-					'Automazione della pianificazione della capacità'
-				]
+			kiosk: {
+				title: 'inWD™ Kiosk',
+				subtitle: 'Linux al posto dei chioschi Windows',
+				summary:
+					'Chioschi per negozi, ambulatori, scuole e spazi pubblici, con Linux e l\'interfaccia che ti serve.',
+				cta: 'Scopri il chiosco',
+				imageAlt: 'inWD Kiosk: un chiosco nero alto con testo verde che scorre sullo schermo, davanti a una parete in legno'
 			},
-			multiCloud: {
-				title: 'Supporto multi-cloud e ibrido',
-				items: [
-					'AWS, Azure, Google Cloud e on-premises',
-					'Orchestrazione Kubernetes',
-					'Gestione del container registry',
-					'Opzioni Database as a Service'
-				]
+			consulting: {
+				title: 'Consulenza open source',
+				subtitle: 'Open source, adottato bene',
+				summary:
+					'Consulenza su alternative open source, sviluppo su misura, contributi ai progetti e conformità delle licenze.',
+				cta: 'Approfondisci',
+				toolsLabel: 'Strumenti open source che usiamo ogni giorno'
 			}
 		},
 		linux: {
-			title: 'Migrazione e gestione delle workstation Linux',
-			subtitle: 'Liberati dalla dipendenza da Windows con servizi di migrazione professionali',
+			title: 'Migrazione di postazioni a Linux',
+			metaDescription:
+				'Come WEBDEPLOY porta le postazioni da Windows a Linux: inventari di software e periferiche concordati con te, test concordati, una postazione di prova e gestione inWD.',
+			imageAlt: 'Emblema inWD Host gestito: un rack di tre server con spie di stato, ricoperto di foglie e vegetazione',
+			subtitle: 'Da Windows a Linux, verificato prima che qualcuno cambi',
 			description:
-				'Aiuta la tua organizzazione nella transizione da workstation Windows a Linux con i nostri servizi completi di migrazione e gestione continua. Gestiamo tutto, dalla valutazione iniziale al supporto a lungo termine, assicurando che il tuo team rimanga produttivo durante tutta la transizione.',
-			assessment: {
-				title: 'Valutazione e pianificazione',
-				items: [
-					'Inventario software attuale e analisi di compatibilità',
-					'Documentazione e ottimizzazione del workflow utente',
-					'Piano di migrazione personalizzato con interruzioni minime',
-					'Sviluppo del piano di formazione per il tuo team'
+				'Una migrazione funziona solo se tutto ciò che il tuo team usa funziona ancora il giorno del passaggio. Per questo, prima di cambiare qualsiasi macchina, concordiamo con te cosa deve funzionare e come lo verificheremo.',
+			inventory: {
+				title: 'Ogni programma e ogni dispositivo, in elenco',
+				subtitle: 'Niente da scoprire dopo',
+				body: 'Insieme a te scriviamo due elenchi: una distinta del software (SBoM) con ogni programma usato dal tuo team, e una distinta delle periferiche come stampanti, scanner, etichettatrici, lettori di tessere e tavolette di firma. Per ogni voce troviamo la versione Linux, un sostituto o un modo per continuare a usarla.',
+				examplesLabel: 'Voci di esempio',
+				examples: [
+					{ item: 'Documenti d\'ufficio', result: 'LibreOffice, provato sui tuoi file' },
+					{ item: 'Posta e calendario', result: 'Thunderbird, con i tuoi account' },
+					{ item: 'Applicazioni web', result: 'Firefox, ogni accesso verificato' },
+					{ item: 'Etichettatrice', result: 'Driver Linux, etichette di prova stampate' },
+					{ item: 'Lettore di tessere', result: 'Provato con i servizi che lo usano' }
+				],
+				examplesNote: 'I tuoi elenchi li scriviamo con te, voce per voce.'
+			},
+			testing: {
+				title: 'Test concordati con te',
+				subtitle: 'Pronto vuol dire test superato',
+				body: 'Per ogni voce dei due elenchi definiamo con te il test da superare. Una voce è pronta quando il suo test è superato, non quando lo diciamo noi.',
+				points: [
+					'Stampare una fattura vera sulla tua stampante',
+					'Scansionare nella cartella condivisa',
+					'Aprire i file e i modelli dell\'anno scorso',
+					'Accedere ai servizi web che usi ogni giorno'
 				]
 			},
-			transition: {
-				title: 'Processo di transizione fluido',
-				items: [
-					'Migrazione dei dati con garanzia di assenza di perdite',
-					'Sostituzione e configurazione delle applicazioni',
-					'Preservazione del profilo utente e delle impostazioni',
-					'Rollout graduale per minimizzare l\'impatto sul business'
-				]
+			testMachine: {
+				title: 'Una postazione da provare prima',
+				subtitle: 'I problemi li trova una persona, non tutti',
+				body: 'Prima del passaggio ricevi una postazione Linux su cui lavorare. Chi la usa, per quanto tempo e per quali attività lo concordiamo con te, così chi userà Linux ogni giorno trova i problemi prima che tutti cambino.',
+				demo: {
+					label: 'Demo interattiva di una postazione KDE Plasma',
+					controls: 'Prova la postazione',
+					files: 'Apri i file',
+					browser: 'Apri il browser',
+					office: 'Scrivi un documento',
+					print: 'Stampa un\'etichetta di prova',
+					printQueue: 'Coda di stampa',
+					printer: 'Etichettatrice',
+					ready: 'Pronta',
+					completed: 'Completato',
+					noticeTitle: 'Etichetta di prova stampata',
+					noticeBody: 'Etichettatrice · test-label.pdf'
+				},
+				imageCaption:
+					"Nella foto: la nostra postazione, una configurazione molto ampia. La postazione di prova che ricevi è configurata come le macchine che il tuo team userà davvero.",
+				imageAlt: 'Scrivania nera con quattro monitor, uno su un braccio rialzato, tastiera e mouse, e un PC tower con luci rosse sotto'
 			},
-			training: {
-				title: 'Formazione e supporto',
-				items: [
-					'Programmi di formazione personalizzati per diversi tipi di utenti',
-					'Documentazione e guide di riferimento rapido',
-					'Periodo di supporto intensivo di 30 giorni post-migrazione',
-					'Assistenza tecnica continua e troubleshooting'
-				]
+			support: {
+				title: 'Manutenzione dopo il passaggio',
+				subtitle: 'Registrata in inWD',
+				body: 'Dopo il passaggio ogni postazione viene registrata in inWD, il nostro servizio gestito, come avviene per un server. Una volta registrata, la aggiorniamo e risolviamo i problemi da remoto dal pannello inWD su console.inwd.org, senza che nessuno debba portarci le macchine.',
+				link: 'Scopri inWD',
+				imageAlt: 'Emblema inWD Tronco / Rack: un tronco spezzato con tre unità rack, rametti con foglie alle radici'
 			}
-		},
-		kiosk: {
-			title: 'Soluzioni kiosk personalizzate',
-			subtitle: 'Alternative Linux ai sistemi kiosk Windows',
-			description:
-				'Progetta e implementa soluzioni kiosk interattive usando tecnologia open source. Ideali per negozi, strutture sanitarie e scolastiche e spazi pubblici dove affidabilità e personalizzazione contano più del vendor lock-in.',
-			learnMore: 'Scopri di più sulle nostre soluzioni kiosk'
 		},
 		consulting: {
 			title: 'Consulenza open source',
+			metaDescription:
+				'Consulenza open source di WEBDEPLOY: valutazione tecnologica, sviluppo su misura, coinvolgimento nelle comunità e conformità delle licenze.',
 			subtitle: 'Consulenza per adottare tecnologie open source e contribuire ai relativi progetti',
 			items: [
 				'Valutazione tecnologica — valuta alternative open source a soluzioni proprietarie',
@@ -202,13 +212,6 @@ export const it = {
 				'Coinvolgimento della comunità — aiuta la tua organizzazione a contribuire ai progetti open source',
 				'Conformità delle licenze — assicura una corretta gestione delle licenze open source'
 			]
-		},
-		cta: {
-			title: 'Vuoi iniziare?',
-			description:
-				'Ogni progetto inizia con la comprensione delle tue esigenze uniche. Discutiamo di come il nostro approccio orientato agli sviluppatori può risolvere le tue sfide infrastrutturali e tecnologiche.',
-			contactUs: 'Contattaci:',
-			careers: 'Lavora con noi:'
 		}
 	},
 
@@ -221,6 +224,8 @@ export const it = {
 		learnMore: 'Scopri di più',
 		demo: {
 			label: 'Demo interattiva del totem',
+			caption:
+				"L'interfaccia su questo chiosco è una demo. Possiamo usare quella che hai già, oppure progettare e sviluppare quella che ti serve.",
 			switchLabel: 'Sistema del totem',
 			windows: 'Totem Windows',
 			inwd: 'inWD™ Kiosk',

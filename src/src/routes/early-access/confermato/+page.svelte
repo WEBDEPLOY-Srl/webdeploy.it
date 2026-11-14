@@ -52,7 +52,7 @@
 		</div>
 
 		<div class="text-center">
-			<a href="/services#inwd" class="btn-retro-primary inline-block px-8 py-3 font-display uppercase">
+			<a href="https://inwd.org" class="btn-retro-primary inline-block px-8 py-3 font-display uppercase">
 				{t('earlyAccess.confirmed.cta')}
 			</a>
 			<p class="text-xs text-slate-500 mt-6">

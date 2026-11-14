@@ -5,6 +5,34 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.37.0] - 2026-11-14
+
+### Added
+- One page per service: `/services/linux-workstations` and `/services/consulting`.
+- The Linux workstation page explains how a migration runs: software and peripheral bills of
+  materials written with the customer, tests agreed for every item, a test workstation before the
+  switch, and enrollment in inWD afterwards, managed from console.inwd.org.
+- An interactive KDE Plasma workstation demo on the four-monitor workstation cutout, on the
+  homepage, `/services` and the Linux workstation page: open Dolphin, Firefox or LibreOffice Writer
+  from the launcher, and print a test label that shows up in the print queue.
+- The inWD Managed Host emblem, recoloured like the Trunk / Rack, illustrates the top of the Linux
+  workstation page.
+- A caption under the kiosk demo saying its interface is a demo and that we run the customer's own
+  interface or build the one they need.
+
+### Changed
+- `/services` is an overview with one row per service, in the homepage layout; inWD links to
+  inwd.org and the kiosk to `/totem`.
+- The header services menu, homepage service sections and early-access confirmation link to the new
+  pages and to inwd.org instead of `/services#` anchors.
+- The homepage Linux section describes the same migration steps as the new page.
+- The magenta contact band is a shared component used by the homepage and the services pages.
+
+### Removed
+- The long inWD section on the services page, now covered by inwd.org.
+- Unconfirmed claims from the Linux migration copy: a zero data loss guarantee, a 30-day intensive
+  support period, phased rollout and training.
+
 ## [1.36.5] - 2026-11-14
 
 ### Changed

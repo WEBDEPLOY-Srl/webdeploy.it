@@ -2,6 +2,8 @@
 	import { t, tObj } from '$lib/i18n';
 	import Hero from '$lib/components/Hero.svelte';
 	import Seo from '$lib/components/Seo.svelte';
+	import ContactBand from '$lib/components/ContactBand.svelte';
+	import WorkstationDemo from '$lib/components/WorkstationDemo.svelte';
 	import {
 		siActualbudget,
 		siAffine,
@@ -61,11 +63,12 @@
 	const services: Service[] = [
 		{
 			key: 'linux',
-			href: '/services#linux',
-			src: '/images/linux-workstation.webp',
-			srcset: '/images/linux-workstation-800.webp 800w, /images/linux-workstation.webp 1102w',
-			width: 1102,
-			height: 1399,
+			href: '/services/linux-workstations',
+			// Rendered as the interactive WorkstationDemo; these fields describe its frame image.
+			src: '/images/linux-workstation-frame.webp',
+			srcset: '/images/linux-workstation-frame-800.webp 800w, /images/linux-workstation-frame.webp 1113w',
+			width: 1113,
+			height: 1414,
 			side: 'right',
 			style: 'cutout'
 		},
@@ -82,7 +85,7 @@
 		},
 		{
 			key: 'inwd',
-			href: '/services#inwd',
+			href: 'https://inwd.org',
 			// inWD's Trunk / Rack emblem from the inwd.org design board (the high-resolution mono
 			// restoration, site/assets/logos/mono/hires/trunk-rack.png), recoloured like the Borg
 			// logo: ink in cyan over a magenta offset shadow.
@@ -221,6 +224,9 @@
 					</a>
 				</div>
 				<figure class="home-service__art">
+					{#if service.key === 'linux'}
+						<WorkstationDemo />
+					{:else}
 					<img
 						class="home-service__image home-service__image--{service.style}"
 						src={service.src}
@@ -232,6 +238,7 @@
 						loading="lazy"
 						decoding="async"
 					/>
+					{/if}
 					{#if service.licence}
 						<figcaption class="home-service__credit">
 							{t(`home.serviceSections.${service.key}.imageCredit`)}
@@ -279,110 +286,12 @@
 		</div>
 	</section>
 
-	<!-- Same call-to-action band as the inWD Kiosk page. -->
-	<section class="py-20 bg-secondary relative overflow-hidden" aria-labelledby="home-contact-title">
-		<div class="absolute top-0 left-0 w-full h-2 bg-primary/50"></div>
-		<div class="absolute bottom-0 left-0 w-full h-2 bg-primary/50"></div>
-		<div class="max-w-4xl mx-auto px-4 text-center relative z-10">
-			<h2 id="home-contact-title" class="text-4xl sm:text-5xl font-display uppercase text-black mb-6">
-				{t('home.ctaTitle')}
-			</h2>
-			<p class="text-black/80 font-bold font-mono text-lg mb-10">
-				{t('home.ctaDescription')}
-			</p>
-			<a
-				href="/contacts"
-				class="btn-cta-primary inline-block text-lg font-bold py-4 px-10 uppercase tracking-widest"
-			>
-				{t('home.ctaContact')}
-			</a>
-		</div>
-	</section>
+	<ContactBand />
 </div>
 
 <style>
 	.home-page {
 		font-family: var(--font-reading, system-ui, sans-serif);
-	}
-
-	.home-section {
-		padding: clamp(4rem, 8vw, 7rem) 0;
-	}
-
-
-	.home-services {
-		padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
-	}
-
-	.home-service {
-		padding: clamp(4rem, 9vw, 8rem) 0;
-		overflow-x: clip;
-	}
-
-	.home-service__layout {
-		display: grid;
-		gap: clamp(3rem, 6vw, 5rem);
-		align-items: center;
-	}
-
-	/* Art leads on small screens; on wide ones it hangs on the side the data names. */
-	.home-service__art {
-		order: -1;
-		margin: 0;
-	}
-
-	.home-service__image {
-		display: block;
-		width: 100%;
-		height: auto;
-		margin-inline: auto;
-	}
-
-	.home-service__image--logo {
-		width: min(100%, 28rem);
-	}
-
-	.home-service__image--icon {
-		width: min(75%, 24rem);
-	}
-
-	/* A black cut-out on a dark page: a faint cyan edge light keeps its outline readable. */
-	.home-service__image--cutout {
-		width: min(100%, 30rem);
-		filter: drop-shadow(0 0 1px rgba(0, 240, 255, 0.55)) drop-shadow(0 1.5rem 2rem rgba(0, 0, 0, 0.6));
-	}
-
-	.home-service__credit {
-		max-width: 28rem;
-		margin: 1rem auto 0;
-		color: var(--color-text-body);
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		line-height: 1.6;
-	}
-
-	.home-service__credit a {
-		color: var(--color-primary);
-		text-underline-offset: 0.2rem;
-	}
-
-	.home-service h3 {
-		margin: 0;
-		color: white;
-		font-family: var(--font-display);
-		font-size: clamp(2rem, 4.5vw, 3.5rem);
-		font-weight: 400;
-		line-height: 1.05;
-		text-transform: uppercase;
-	}
-
-	.home-service__subtitle {
-		margin: 0.75rem 0 0;
-		color: var(--color-secondary);
-		font-family: var(--font-display);
-		font-size: clamp(1.25rem, 2.2vw, 1.625rem);
-		line-height: 1.25;
-		text-transform: uppercase;
 	}
 
 	.home-about {
@@ -396,100 +305,7 @@
 		align-items: center;
 	}
 
-	.home-tools {
-		display: grid;
-		gap: 2rem;
-	}
-
-	.home-tools h3 {
-		margin: 0 0 0.75rem;
-		color: var(--color-secondary);
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		font-weight: 700;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-	}
-
-	.home-tools__grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
-		gap: 0.5rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.home-tools__tile {
-		display: flex;
-		flex-direction: column;
-		gap: 0.625rem;
-		align-items: center;
-		justify-content: center;
-		height: 100%;
-		min-height: 6rem;
-		padding: 1rem 0.5rem;
-		border: 1px solid rgba(0, 240, 255, 0.16);
-		background: var(--color-background-dark);
-		color: var(--color-text-body);
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		line-height: 1.3;
-		text-align: center;
-		text-decoration: none;
-		transition: border-color 150ms, color 150ms;
-	}
-
-	.home-tools__tile:focus-visible {
-		outline: 2px solid var(--color-primary);
-		outline-offset: 2px;
-	}
-
-	.home-tools__tile svg,
-	.home-tools__initial {
-		width: 1.75rem;
-		height: 1.75rem;
-		color: var(--color-primary);
-		transition: color 150ms;
-	}
-
-	/* Height-led so wide wordmarks such as FuriLabs keep their proportions. */
-	.home-tools__tile svg {
-		width: auto;
-		max-width: 100%;
-		fill: currentColor;
-	}
-
-	.home-tools__initial {
-		font-family: var(--font-display);
-		font-size: 2rem;
-		line-height: 1.75rem;
-		text-align: center;
-	}
-
-	.home-tools__tile:hover {
-		border-color: var(--color-secondary);
-		color: white;
-	}
-
-	.home-tools__tile:hover svg,
-	.home-tools__tile:hover .home-tools__initial {
-		color: var(--color-secondary);
-	}
-
 	@media (min-width: 64rem) {
-		.home-service__layout {
-			grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-		}
-
-		.home-service--art-left .home-service__layout {
-			grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-		}
-
-		.home-service--art-right .home-service__art {
-			order: 0;
-		}
-
 		.home-about__content {
 			grid-template-columns: minmax(16rem, 0.7fr) minmax(0, 1.3fr);
 			align-items: start;

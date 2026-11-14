@@ -55,12 +55,12 @@ export const en = {
 			linux: {
 				title: 'Linux workstations',
 				subtitle: 'Move to Linux with a plan',
-				lead: 'We move your team from Windows to Linux workstations without stopping the work: an inventory first, a phased rollout, and support that stays after the switch.',
+				lead: 'We move your team from Windows to Linux workstations after checking, with you, that every program and every device still works. Then each workstation is enrolled in inWD and maintained remotely.',
 				points: [
-					'Software inventory and compatibility check before anything changes',
-					'Phased rollout that carries over data, profiles, and settings',
-					'Training shaped around how each team actually works',
-					'Ongoing management, updates, and help when something breaks'
+					'Software and peripheral lists written with you',
+					'A test agreed with you for every item on those lists',
+					'A test workstation before anyone switches',
+					'Enrolled in inWD and maintained remotely after the switch'
 				],
 				linkLabel: 'Linux migration',
 				imageAlt: 'Black desk with four monitors, one on a raised arm, a keyboard and mouse, and a tower PC glowing red underneath'
@@ -101,100 +101,110 @@ export const en = {
 		title: 'Services',
 		metaDescription:
 			'Open source services from WEBDEPLOY: managed infrastructure, Linux workstation migration, interactive kiosks, and technical consulting.',
-		inwd: {
-			title: 'inWD™ - Managed Infrastructure',
-			subtitle: 'Infrastructure as Code (IaC) with Git workflows',
-			diagramAlt: 'inWD infrastructure diagram',
-			description:
-				'Transform your infrastructure management with our inWD™ platform - a comprehensive managed infrastructure solution that treats your servers, networks, and deployments as code. Built for developers who understand that infrastructure should be predictable, version-controlled, and effortlessly scalable.',
-			whatMakesDifferent: 'What Makes inWD™ Different',
-			features: [
-				'Version-Controlled Infrastructure - Every change tracked, every deployment reproducible',
-				'Developer-First Experience - Familiar Git workflows for infrastructure management',
-				'Zero Vendor Lock-in - Open source tools, transparent processes',
-				'Cost Transparency - No hidden fees, no surprise charges',
-				'24/7 Monitoring - Proactive alerts and automated remediation'
-			],
-			gitops: {
-				title: 'GitOps Workflows',
-				items: [
-					'Manage infrastructure through pull requests',
-					'Automated testing and validation pipelines',
-					'Rollback capabilities with Git history',
-					'Team collaboration through code reviews'
-				]
+		eyebrow: 'Services',
+		heading: 'Four ways we work with you',
+		intro: 'Each service runs on open source software you can inspect. Pick one to see how it works.',
+		allServices: 'All services',
+		cards: {
+			linux: {
+				title: 'Linux Workstation Migration',
+				subtitle: 'Checked before anyone switches',
+				summary:
+					'We move your workstations from Windows to Linux after checking, with you, that every program and every device your team uses still works.',
+				cta: 'How a migration works'
 			},
-			security: {
-				title: 'Security by Design',
-				items: [
-					'Encrypted secrets management',
-					'Automated security patches',
-					'Compliance monitoring and reporting',
-					'Zero-trust network architecture'
-				]
+			inwd: {
+				title: 'inWD™ Managed Infrastructure',
+				subtitle: 'Infrastructure grows wild. inWD keeps it tended.',
+				summary:
+					'Servers managed as code, with a Git history for every change. inWD has its own site with all the details.',
+				cta: 'Visit inwd.org',
+				imageAlt: 'inWD Trunk / Rack emblem: a broken tree trunk with three server rack units, leafy sprigs at its roots'
 			},
-			observability: {
-				title: 'Observability & Monitoring',
-				imageAlt: 'inWD Living Ring emblem: concentric growth rings with a signal point, like a radar sweep',
-				items: [
-					'Real-time metrics and dashboards',
-					'Custom alerting rules',
-					'Performance optimization insights',
-					'Capacity planning automation'
-				]
+			kiosk: {
+				title: 'inWD™ Kiosk',
+				subtitle: 'Linux instead of Windows kiosk systems',
+				summary:
+					'Kiosks for shops, clinics, schools and public spaces, running Linux and the interface you need.',
+				cta: 'See the kiosk',
+				imageAlt: 'inWD Kiosk: a tall black kiosk with green text scrolling on its screen, against a wooden wall'
 			},
-			multiCloud: {
-				title: 'Multi-Cloud & Hybrid Support',
-				items: [
-					'AWS, Azure, Google Cloud, and on-premises',
-					'Kubernetes orchestration',
-					'Container registry management',
-					'Database as a Service options'
-				]
+			consulting: {
+				title: 'Open Source Consulting',
+				subtitle: 'Open source, adopted properly',
+				summary:
+					'Advice on open source alternatives, custom development, contributing back, and licence compliance.',
+				cta: 'Read more',
+				toolsLabel: 'Open source tools we run every day'
 			}
 		},
 		linux: {
-			title: 'Migration and Management of Linux Workstations',
-			subtitle: 'Escape Windows dependency with professional Linux migration services',
+			title: 'Linux Workstation Migration',
+			metaDescription:
+				'How WEBDEPLOY moves workstations from Windows to Linux: software and peripheral inventories agreed with you, agreed tests, a test workstation, and inWD management afterwards.',
+			imageAlt: 'inWD Managed Host emblem: a three-unit server rack with status lights, overgrown with leaves and foliage',
+			subtitle: 'From Windows to Linux, checked before anyone switches',
 			description:
-				'Help your organization transition from Windows to Linux workstations with our comprehensive migration and ongoing management services. We handle everything from initial assessment to long-term support, ensuring your team stays productive throughout the transition.',
-			assessment: {
-				title: 'Assessment & Planning',
-				items: [
-					'Current software inventory and compatibility analysis',
-					'User workflow documentation and optimization',
-					'Custom migration timeline with minimal disruption',
-					'Training plan development for your team'
+				'A migration works only if everything your team uses still works on the day they switch. So before any machine changes, we agree with you what has to work and how we will prove it.',
+			inventory: {
+				title: 'Every program and every device, listed',
+				subtitle: 'Nothing left to find out later',
+				body: 'Together with you we write two lists: a software bill of materials (SBoM) with every program your team uses, and a bill of materials for peripherals such as printers, scanners, label printers, card readers and signature pads. For each item we find the Linux version, a replacement, or a way to keep it running.',
+				examplesLabel: 'Example entries',
+				examples: [
+					{ item: 'Office documents', result: 'LibreOffice, tested on your own files' },
+					{ item: 'Email and calendar', result: 'Thunderbird, with your existing accounts' },
+					{ item: 'Web applications', result: 'Firefox, every login checked' },
+					{ item: 'Label printer', result: 'Linux driver, test labels printed' },
+					{ item: 'Card reader', result: 'Tested with the services that use it' }
+				],
+				examplesNote: 'Your own lists are written with you, item by item.'
+			},
+			testing: {
+				title: 'Tests agreed with you',
+				subtitle: 'Ready means the test passed',
+				body: 'For every item on both lists we define with you the test it has to pass. An item is ready when its test passes, not when we say so.',
+				points: [
+					'Printing a real invoice on your printer',
+					'Scanning to the shared folder',
+					'Opening last year\'s files and templates',
+					'Signing in to the web services you use every day'
 				]
 			},
-			transition: {
-				title: 'Seamless Transition Process',
-				items: [
-					'Data migration with zero data loss guarantee',
-					'Application replacement and configuration',
-					'User profile and settings preservation',
-					'Phased rollout to minimize business impact'
-				]
+			testMachine: {
+				title: 'A workstation to try first',
+				subtitle: 'Problems found by one person, not by everyone',
+				body: 'Before the switch you get a Linux workstation to work on. Who uses it, for how long and for which tasks is agreed with you, so the people who will use Linux every day find problems before everyone moves.',
+				demo: {
+					label: 'Interactive KDE Plasma workstation demo',
+					controls: 'Try the workstation',
+					files: 'Open files',
+					browser: 'Open browser',
+					office: 'Write a document',
+					print: 'Print a test label',
+					printQueue: 'Print queue',
+					printer: 'Label printer',
+					ready: 'Ready',
+					completed: 'Completed',
+					noticeTitle: 'Test label printed',
+					noticeBody: 'Label printer · test-label.pdf'
+				},
+				imageCaption:
+					"Pictured: our own workstation, a large setup. The test workstation you get is set up like the machines your team will actually use.",
+				imageAlt: 'Black desk with four monitors, one on a raised arm, a keyboard and mouse, and a tower PC glowing red underneath'
 			},
-			training: {
-				title: 'Training & Support',
-				items: [
-					'Customized training programs for different user types',
-					'Documentation and quick reference guides',
-					'30-day intensive support period post-migration',
-					'Ongoing technical assistance and troubleshooting'
-				]
+			support: {
+				title: 'Maintained after the switch',
+				subtitle: 'Enrolled in inWD',
+				body: 'After the switch each workstation is enrolled in inWD, our managed service, the same way a server is. Once enrolled, we keep it updated and fix problems remotely from the inWD panel at console.inwd.org, so nobody has to bring machines to us.',
+				link: 'About inWD',
+				imageAlt: 'inWD Trunk / Rack emblem: a broken tree trunk with three server rack units, leafy sprigs at its roots'
 			}
-		},
-		kiosk: {
-			title: 'Custom Kiosk Solutions',
-			subtitle: 'Linux-powered alternatives to Windows kiosk systems',
-			description:
-				'Design and deploy interactive kiosk solutions using open source technology. Perfect for retail, healthcare, education, and public spaces where reliability and customization matter more than vendor lock-in.',
-			learnMore: 'Learn more about our kiosk solutions'
 		},
 		consulting: {
 			title: 'Open Source Consulting',
+			metaDescription:
+				'Open source consulting from WEBDEPLOY: technology assessment, custom development, community engagement and licence compliance.',
 			subtitle: 'Expert guidance for adopting and contributing to open source technologies',
 			items: [
 				'Technology Assessment - Evaluate open source alternatives to proprietary solutions',
@@ -202,13 +212,6 @@ export const en = {
 				'Community Engagement - Help your organization contribute back to open source projects',
 				'License Compliance - Ensure proper open source license management'
 			]
-		},
-		cta: {
-			title: 'Ready to Get Started?',
-			description:
-				'Every project begins with understanding your unique needs. Let\'s discuss how our developer-focused approach can solve your infrastructure and technology challenges.',
-			contactUs: 'Contact us:',
-			careers: 'Careers:'
 		}
 	},
 
@@ -221,6 +224,8 @@ export const en = {
 		learnMore: 'Learn More',
 		demo: {
 			label: 'Interactive kiosk demo',
+			caption:
+				"The interface on this kiosk is a demo. We can run the one you already use, or design and build the one you need.",
 			switchLabel: 'Kiosk system',
 			windows: 'Windows kiosk',
 			inwd: 'inWD™ Kiosk',

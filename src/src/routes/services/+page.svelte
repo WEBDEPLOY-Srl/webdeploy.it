@@ -1,217 +1,102 @@
 <script lang="ts">
-	import { t, tObj } from '$lib/i18n';
+	import { t } from '$lib/i18n';
 	import Seo from '$lib/components/Seo.svelte';
+	import ContactBand from '$lib/components/ContactBand.svelte';
+	import WorkstationDemo from '$lib/components/WorkstationDemo.svelte';
+	import ToolTiles from '$lib/components/ToolTiles.svelte';
+
+	type Art = { src: string; srcset?: string; width: number; height: number; style: string };
+	type Service = {
+		key: 'linux' | 'inwd' | 'kiosk' | 'consulting';
+		href: string;
+		external?: boolean;
+		side: 'left' | 'right';
+		art?: Art;
+	};
+	const services: Service[] = [
+		{
+			key: 'linux',
+			href: '/services/linux-workstations',
+			side: 'right'
+		},
+		{
+			key: 'inwd',
+			href: 'https://inwd.org',
+			external: true,
+			side: 'left',
+			art: {
+				src: '/images/inwd-trunk-rack.webp',
+				srcset: '/images/inwd-trunk-rack-500.webp 500w, /images/inwd-trunk-rack.webp 907w',
+				width: 907,
+				height: 1026,
+				style: 'icon'
+			}
+		},
+		{
+			key: 'kiosk',
+			href: '/totem',
+			side: 'right',
+			art: { src: '/images/inwd-kiosk-photo.webp', width: 898, height: 1752, style: 'photo' }
+		},
+		{ key: 'consulting', href: '/services/consulting', side: 'left' }
+	];
 </script>
 
-<Seo
-	title={t('services.title')}
-	description={t('services.metaDescription')}
-	image="/inwd-infra.svg"
-/>
+<Seo title={t('services.title')} description={t('services.metaDescription')} />
 
-<div class="py-16 lg:py-24">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-		<!-- Page Title -->
-		<div class="text-center mb-16">
-			<h1 class="text-5xl sm:text-6xl font-display uppercase text-white mb-4">
-				<span class="text-primary">&gt;</span>
-				{t('services.title')}
-			</h1>
+<div class="services-page">
+	<section class="home-section home-services" aria-labelledby="services-title">
+		<div class="page-container">
+			<p class="section-eyebrow">{t('services.eyebrow')}</p>
+			<h1 id="services-title" class="section-title">{t('services.heading')}</h1>
+			<p class="section-lead">{t('services.intro')}</p>
 		</div>
+	</section>
 
-		<!-- inwd Section -->
-		<section id="inwd" class="mb-20 scroll-mt-24">
-			<div class="card-retro bg-surface-dark p-8 lg:p-12">
-				<h2 class="text-3xl font-display uppercase text-white mb-6">{t('services.inwd.title')}</h2>
-
-				<img
-					src="/inwd-infra.svg"
-					alt={t('services.inwd.diagramAlt')}
-					width="800"
-					height="400"
-					loading="lazy"
-					decoding="async"
-					class="w-full h-auto border-2 border-primary/30 mb-8"
-				/>
-
-				<p class="text-xl font-mono text-primary mb-4">{t('services.inwd.subtitle')}</p>
-				<p class="text-slate-400 mb-8 leading-relaxed">{t('services.inwd.description')}</p>
-
-				<h3 class="text-xl font-display uppercase text-secondary mb-4">
-					{t('services.inwd.whatMakesDifferent')}
-				</h3>
-				<ul class="space-y-2 mb-8">
-					{#each tObj<string[]>('services.inwd.features') || [] as feature}
-						<li class="text-slate-400 font-mono text-sm flex items-start gap-2">
-							<span class="text-primary" aria-hidden="true">•</span>
-							{feature}
-						</li>
-					{/each}
-				</ul>
-
-				<div class="grid md:grid-cols-2 gap-8">
-					<!-- GitOps -->
-					<div class="border-2 border-primary/30 p-6">
-						<h4 class="text-lg font-display uppercase text-primary mb-4">
-							{t('services.inwd.gitops.title')}
-						</h4>
-						<ul class="space-y-2">
-							{#each tObj<string[]>('services.inwd.gitops.items') || [] as item}
-								<li class="text-slate-400 text-sm">• {item}</li>
-							{/each}
-						</ul>
-					</div>
-
-					<!-- Security -->
-					<div class="border-2 border-primary/30 p-6">
-						<h4 class="text-lg font-display uppercase text-primary mb-4">
-							{t('services.inwd.security.title')}
-						</h4>
-						<ul class="space-y-2">
-							{#each tObj<string[]>('services.inwd.security.items') || [] as item}
-								<li class="text-slate-400 text-sm">• {item}</li>
-							{/each}
-						</ul>
-					</div>
-
-					<!-- Observability, with inWD's Living Ring (monitoring) emblem from the inwd.org design
-					     board, recoloured like the homepage Trunk / Rack. -->
-					<div class="border-2 border-secondary/30 p-6 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-						<div>
-							<h4 class="text-lg font-display uppercase text-secondary mb-4">
-								{t('services.inwd.observability.title')}
-							</h4>
-							<ul class="space-y-2">
-								{#each tObj<string[]>('services.inwd.observability.items') || [] as item}
-									<li class="text-slate-400 text-sm">• {item}</li>
-								{/each}
-							</ul>
-						</div>
+	{#each services as service (service.key)}
+		<section
+			id={service.key}
+			class="home-service home-service--art-{service.side}"
+			aria-labelledby="service-{service.key}-title"
+		>
+			<div class="page-container home-service__layout">
+				<div class="home-service__copy">
+					<h2 id="service-{service.key}-title">{t(`services.cards.${service.key}.title`)}</h2>
+					<p class="home-service__subtitle">{t(`services.cards.${service.key}.subtitle`)}</p>
+					<p class="section-lead">{t(`services.cards.${service.key}.summary`)}</p>
+					<a href={service.href} class="btn-action">
+						{t(`services.cards.${service.key}.cta`)}
+						<span aria-hidden="true">{service.external ? '↗' : '→'}</span>
+					</a>
+				</div>
+				<figure class="home-service__art">
+					{#if service.key === 'linux'}
+						<WorkstationDemo />
+					{:else if service.art}
 						<img
-							src="/images/inwd-living-ring.webp"
-							alt={t('services.inwd.observability.imageAlt')}
-							width="480"
-							height="475"
+							class="home-service__image home-service__image--{service.art.style}"
+							src={service.art.src}
+							srcset={service.art.srcset}
+							sizes={service.art.srcset ? '(min-width: 64rem) 40vw, 100vw' : undefined}
+							alt={t(`services.cards.${service.key}.imageAlt`)}
+							width={service.art.width}
+							height={service.art.height}
 							loading="lazy"
 							decoding="async"
-							class="w-20 sm:w-32 h-auto shrink-0"
 						/>
-					</div>
-
-					<!-- Multi-Cloud -->
-					<div class="border-2 border-secondary/30 p-6">
-						<h4 class="text-lg font-display uppercase text-secondary mb-4">
-							{t('services.inwd.multiCloud.title')}
-						</h4>
-						<ul class="space-y-2">
-							{#each tObj<string[]>('services.inwd.multiCloud.items') || [] as item}
-								<li class="text-slate-400 text-sm">• {item}</li>
-							{/each}
-						</ul>
-					</div>
-				</div>
+					{:else}
+						<ToolTiles label={t('services.cards.consulting.toolsLabel')} />
+					{/if}
+				</figure>
 			</div>
 		</section>
+	{/each}
 
-		<!-- Linux Migration Section -->
-		<section id="linux" class="mb-20 scroll-mt-24">
-			<div class="card-retro bg-surface-dark p-8 lg:p-12">
-				<h2 class="text-3xl font-display uppercase text-white mb-6">{t('services.linux.title')}</h2>
-
-				<p class="text-xl font-mono text-primary mb-4">{t('services.linux.subtitle')}</p>
-				<p class="text-slate-400 mb-8 leading-relaxed">{t('services.linux.description')}</p>
-
-				<div class="grid md:grid-cols-3 gap-8">
-					<!-- Assessment -->
-					<div class="border-2 border-primary/30 p-6">
-						<h4 class="text-lg font-display uppercase text-primary mb-4">
-							{t('services.linux.assessment.title')}
-						</h4>
-						<ul class="space-y-2">
-							{#each tObj<string[]>('services.linux.assessment.items') || [] as item}
-								<li class="text-slate-400 text-sm">• {item}</li>
-							{/each}
-						</ul>
-					</div>
-
-					<!-- Transition -->
-					<div class="border-2 border-primary/30 p-6">
-						<h4 class="text-lg font-display uppercase text-primary mb-4">
-							{t('services.linux.transition.title')}
-						</h4>
-						<ul class="space-y-2">
-							{#each tObj<string[]>('services.linux.transition.items') || [] as item}
-								<li class="text-slate-400 text-sm">• {item}</li>
-							{/each}
-						</ul>
-					</div>
-
-					<!-- Training -->
-					<div class="border-2 border-secondary/30 p-6">
-						<h4 class="text-lg font-display uppercase text-secondary mb-4">
-							{t('services.linux.training.title')}
-						</h4>
-						<ul class="space-y-2">
-							{#each tObj<string[]>('services.linux.training.items') || [] as item}
-								<li class="text-slate-400 text-sm">• {item}</li>
-							{/each}
-						</ul>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<!-- Kiosk Section -->
-		<section id="kiosk" class="mb-20 scroll-mt-24">
-			<div class="card-retro bg-surface-dark p-8 lg:p-12">
-				<h2 class="text-3xl font-display uppercase text-white mb-6">{t('services.kiosk.title')}</h2>
-
-				<p class="text-xl font-mono text-primary mb-4">{t('services.kiosk.subtitle')}</p>
-				<p class="text-slate-400 mb-8 leading-relaxed">{t('services.kiosk.description')}</p>
-
-				<a
-					href="/totem"
-					class="btn-retro-primary inline-block text-lg font-bold py-3 px-8 uppercase tracking-widest"
-				>
-					{t('services.kiosk.learnMore')} <span aria-hidden="true">→</span>
-				</a>
-			</div>
-		</section>
-
-		<!-- Consulting Section -->
-		<section id="consulting" class="mb-20 scroll-mt-24">
-			<div class="card-retro bg-surface-dark p-8 lg:p-12">
-				<h2 class="text-3xl font-display uppercase text-white mb-6">{t('services.consulting.title')}</h2>
-
-				<p class="text-xl font-mono text-secondary mb-8">{t('services.consulting.subtitle')}</p>
-
-				<ul class="space-y-4">
-					{#each tObj<string[]>('services.consulting.items') || [] as item}
-						<li class="text-slate-400 flex items-start gap-2">
-							<span class="text-primary">•</span>
-							{item}
-						</li>
-					{/each}
-				</ul>
-			</div>
-		</section>
-
-		<!-- CTA Section -->
-		<section class="text-center bg-surface-dark border-2 border-primary p-8 lg:p-12">
-			<h2 class="text-3xl font-display uppercase text-white mb-4">{t('services.cta.title')}</h2>
-			<p class="text-slate-400 mb-8 max-w-2xl mx-auto">{t('services.cta.description')}</p>
-
-			<div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-				<a href="mailto:info@webdeploy.it" class="btn-retro-primary py-3 px-8 font-bold uppercase">
-					{t('services.cta.contactUs')} info@webdeploy.it
-				</a>
-				<a
-					href="mailto:careers@webdeploy.it"
-					class="btn-retro-secondary py-3 px-8 font-bold uppercase"
-				>
-					{t('services.cta.careers')} careers@webdeploy.it
-				</a>
-			</div>
-		</section>
-	</div>
+	<ContactBand />
 </div>
+
+<style>
+	.services-page {
+		font-family: var(--font-reading, system-ui, sans-serif);
+	}
+</style>
