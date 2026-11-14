@@ -519,7 +519,7 @@ export const en = {
 			errorSubmit:
 				'Submission failed. Please try again shortly; if it keeps happening, email us at info@webdeploy.it.',
 			consent:
-				'I consent to the processing of my data to receive communications about WEBDEPLOY™ early access. I can withdraw consent at any time. See <a href="/privacy" class="text-primary hover:underline">Privacy</a> and <a href="/privacy#dpa" class="text-primary hover:underline">DPA</a>.',
+				'I consent to the processing of my data to receive communications about WEBDEPLOY™ early access. I can withdraw consent at any time. See <a href="/privacy" class="text-primary underline underline-offset-2">Privacy</a> and <a href="/privacy#dpa" class="text-primary underline underline-offset-2">DPA</a>.',
 			gdprNote: 'Double opt-in: you\'ll get a confirmation email. No spam, no sharing with third parties.'
 		},
 		confirmed: {
@@ -914,7 +914,7 @@ export const en = {
 	// Cookie / marketing consent
 	consent: {
 		title: 'Privacy & cookies',
-		body: 'We use Matomo (cookieless analytics, always on) and, only with your consent, the Meta pixel to measure our ad campaigns. Details in our <a href="/privacy" class="text-primary hover:underline">privacy policy</a>.',
+		body: 'We use Matomo (cookieless analytics, always on) and, only with your consent, the Meta pixel to measure our ad campaigns. Details in our <a href="/privacy" class="text-primary underline underline-offset-2">privacy policy</a>.',
 		accept: 'Accept marketing cookies',
 		reject: 'Reject marketing cookies'
 	}

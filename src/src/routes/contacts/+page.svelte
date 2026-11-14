@@ -15,7 +15,7 @@
 		</div>
 	</section>
 
-	<section class="contacts-columns" aria-label={t('contacts.title')}>
+	<section class="contacts-columns">
 		<div class="page-container contacts-columns__layout">
 			<div class="contacts-column">
 				<h2 class="contacts-column__title">{t('contacts.business.title')}</h2>

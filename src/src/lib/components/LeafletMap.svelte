@@ -59,7 +59,7 @@
                 iconAnchor: [16, 32],
             });
 
-            marker = L.marker(webdeployCoordinates, { icon: customIcon })
+            marker = L.marker(webdeployCoordinates, { icon: customIcon, title: "WEBDEPLOY S.R.L." })
                 .addTo(map)
                 .bindPopup(popupContent());
 

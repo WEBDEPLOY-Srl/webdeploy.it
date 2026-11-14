@@ -744,6 +744,7 @@ body {
 
 .home-service__credit a {
   color: var(--color-primary);
+  text-decoration: underline;
   text-underline-offset: 0.2rem;
 }
 

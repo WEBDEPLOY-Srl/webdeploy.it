@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.39.1] - 2026-11-14
+
+### Fixed
+- Links inside running text (privacy policy, DPA, licence and partner links) are underlined, so they no
+  longer rely on colour alone to stand out (WCAG 1.4.1).
+- The "Share:" label on news articles meets the 4.5:1 contrast minimum (WCAG 1.4.3).
+- The map marker on the contacts page has an accessible name (WCAG 4.1.2).
+- The second section on the contacts and backup pages no longer repeats the page title as a landmark
+  label, so landmarks are unique.
+
 ## [1.39.0] - 2026-11-14
 
 ### Added

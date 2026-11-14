@@ -220,7 +220,7 @@
 </script>
 
 <div class="flex items-center gap-4 flex-wrap">
-	<span class="text-text-muted font-mono text-sm">{t('news.share')}:</span>
+	<span class="text-slate-400 font-mono text-sm">{t('news.share')}:</span>
 	<button
 		onclick={shareOnLinkedIn}
 		class="btn-social-linkedin inline-flex items-center gap-2 px-4 py-2 font-mono text-sm"

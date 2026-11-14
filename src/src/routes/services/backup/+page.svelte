@@ -52,7 +52,7 @@
 		</div>
 	</section>
 
-	<section class="home-section backup-band" aria-label={t('services.backup.title')}>
+	<section class="home-section backup-band">
 		<div class="page-container backup-grid">
 			{#each sections as key (key)}
 				<div class="backup-item">
