@@ -298,7 +298,7 @@ export const it = {
 				"La nostra soluzione per totem sfrutta Sonmi OS, un'innovativa distribuzione Linux sviluppata da m4ss.net, una startup tecnologica specializzata in soluzioni IoT industriali.",
 			features: [
 				"Affidabilità di livello industriale, grazie all'esperienza di m4ss.net nell'IoT",
-				'Principi etici nella tecnologia: entrambe le aziende sostengono EFF e FSF',
+				'Principi etici nella tecnologia: entrambe le aziende condividono i principi di EFF e FSF',
 				"Attenzione all'ambiente: attività alimentate al 100% da energia pulita",
 				"Etica hacker: cambiare le regole del gioco attraverso l'innovazione"
 			]

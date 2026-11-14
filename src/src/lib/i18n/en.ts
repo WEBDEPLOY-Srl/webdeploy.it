@@ -298,7 +298,7 @@ export const en = {
 				'Our kiosk solution leverages Sonmi OS, an innovative Linux distribution developed by m4ss.net - a technology startup specializing in industrial IoT solutions.',
 			features: [
 				"Industrial-grade reliability from m4ss.net's IoT expertise",
-				'Ethical technology principles - both companies support EFF and FSF',
+				'Ethical technology principles - both companies endorse EFF and FSF',
 				'Environmental consciousness - 100% clean energy operations',
 				'Hacker ethics mindset - changing the rules of the game through innovation'
 			]
