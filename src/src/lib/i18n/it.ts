@@ -25,6 +25,8 @@ export const it = {
 	home: {
 		heroName: 'webdeploy',
 		heroText: 'developing greatness',
+		metaTitle: 'Infrastruttura open source, Linux e backup cifrati',
+		metaDescription: 'WEBDEPLOY gestisce infrastruttura open source per team che vogliono sistemi affidabili: server gestiti con inWD, migrazione a Linux, backup cifrati e chioschi.',
 		heroSubtitle: 'A look into the Future<void>',
 		heroEyebrow: 'WEBDEPLOY™ / open source',
 		heroTagline: 'Software e infrastruttura open source per team che vogliono sistemi chiari e affidabili.',
@@ -150,7 +152,7 @@ export const it = {
 		linux: {
 			title: 'Migrazione di postazioni a Linux',
 			metaDescription:
-				'Come WEBDEPLOY porta le postazioni da Windows a Linux: inventari di software e periferiche concordati con te, test concordati, una postazione di prova e gestione inWD.',
+				'Come WEBDEPLOY porta le postazioni da Windows a Linux: elenchi di software e dispositivi concordati con te, test concordati, una postazione di prova, poi gestione inWD.',
 			imageAlt: 'Emblema inWD Host gestito: un rack di tre server con spie di stato, ricoperto di foglie e vegetazione',
 			subtitle: 'Da Windows a Linux, verificato prima che qualcuno cambi',
 			description:
@@ -267,6 +269,7 @@ export const it = {
 	totem: {
 		heroName: 'Totem interattivo inWD™',
 		diagramAlt: 'Totem nero verticale con codice verde sullo schermo',
+		metaDescription: 'inWD Kiosk: chioschi Linux per negozi, ambulatori, scuole e spazi pubblici, alternativa open source ai chioschi Windows, con l\'interfaccia che ti serve.',
 		heroTagline: "L'alternativa open source basata su Linux ai sistemi kiosk Windows",
 		requestDemo: 'Richiedi una demo',
 		learnMore: 'Scopri di più',
@@ -490,6 +493,7 @@ export const it = {
 	earlyAccess: {
 		title: 'Early access NIS2/CRA',
 		subtitle: 'Hosting progettato per essere conforme a NIS2 e CRA, con evidenze pronte per l\'audit.',
+		metaDescription: 'Iscriviti all\'early access per un hosting progettato per essere conforme a NIS2 e CRA, con evidenze pronte per l\'audit da WEBDEPLOY e inWD.',
 		benefitsTitle: 'Cosa ottieni',
 		benefits: [
 			'Gap analysis NIS2/CRA per PMI e MSP: 25 minuti di lettura, zero buzzword',
@@ -538,6 +542,7 @@ export const it = {
 	news: {
 		title: 'Notizie',
 		pageDescription: 'Ultime notizie e aggiornamenti da WEBDEPLOY',
+		metaDescription: 'Notizie da WEBDEPLOY: avvisi di sicurezza, eventi open source e aggiornamenti sui nostri servizi Linux, infrastruttura e backup.',
 		readMore: 'Leggi di più',
 		backToNews: 'Notizie',
 		interestedSimilar: 'Ti interessa una soluzione simile per la tua istituzione?',
@@ -744,6 +749,7 @@ export const it = {
 		},
 		php2shell: {
 			title: 'PHP2Shell: RCE senza login nel core di PHP, patcha subito',
+			metaDescription: 'PHP2Shell (CVE-2026-109618 e CVE-2026-109619): vulnerabilità critiche di PHP che permettono l\'esecuzione di codice da remoto. Versioni colpite e come aggiornare.',
 			imageAlt:
 				'Illustrazione ad acquerello: un elefante gigante rattoppato si nasconde tra rack di server coperti di rampicanti con spie rosse accese, mentre un giovane elfo lo indica tenendo per mano una compagna',
 			date: '22/10/2026',

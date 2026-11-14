@@ -10,7 +10,7 @@
 
 <Seo
 	title={t('totem.heroName')}
-	description={t('totem.heroTagline')}
+	description={t('totem.metaDescription')}
 	image="/images/inwd-kiosk-photo.webp"
 />
 

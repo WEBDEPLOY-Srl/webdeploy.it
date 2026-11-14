@@ -29,9 +29,9 @@
 			</div>
 		</div>
 		<div class="p-6">
-			<h3 class="text-xl font-display font-bold text-white mb-3 uppercase tracking-wide group-hover:text-primary transition-colors line-clamp-2">
+			<h2 class="text-xl font-display font-bold text-white mb-3 uppercase tracking-wide group-hover:text-primary transition-colors line-clamp-2">
 				{title}
-			</h3>
+			</h2>
 			{#if description}
 				<p class="text-slate-400 text-sm leading-relaxed mb-4 line-clamp-3">{description}</p>
 			{/if}

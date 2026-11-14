@@ -49,7 +49,7 @@
 	];
 </script>
 
-<Seo title={t('services.title')} description={t('services.metaDescription')} />
+<Seo title={t('services.title')} description={t('services.metaDescription')} image="/images/og/services.jpg" />
 
 <div class="services-page">
 	<section class="home-section home-services" aria-labelledby="services-title">

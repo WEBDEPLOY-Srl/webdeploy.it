@@ -101,7 +101,7 @@
             <p class="text-slate-400 font-mono text-sm mb-2">
                 {t("contacts.map.error")}
             </p>
-            <p class="text-slate-500 text-xs">
+            <p class="text-slate-400 text-xs">
                 {t("contacts.address")}
             </p>
         </div>

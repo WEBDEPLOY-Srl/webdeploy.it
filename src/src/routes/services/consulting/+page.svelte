@@ -5,7 +5,20 @@
 	import ToolTiles from '$lib/components/ToolTiles.svelte';
 </script>
 
-<Seo title={t('services.consulting.title')} description={t('services.consulting.metaDescription')} />
+<Seo
+	title={t('services.consulting.title')}
+	description={t('services.consulting.metaDescription')}
+	image="/images/og/consulting.jpg"
+	jsonLd={{
+		'@context': 'https://schema.org',
+		'@type': 'Service',
+		name: t('services.consulting.title'),
+		description: t('services.consulting.metaDescription'),
+		serviceType: 'Open source consulting',
+		url: 'https://webdeploy.it/services/consulting',
+		provider: { '@type': 'Organization', name: 'WEBDEPLOY S.R.L.', url: 'https://webdeploy.it' }
+	}}
+/>
 
 <div class="services-page">
 	<section class="home-service home-service--art-right" aria-labelledby="consulting-title">

@@ -23,7 +23,7 @@
 	});
 </script>
 
-<Seo title={t('earlyAccess.confirmed.title')} description={t('earlyAccess.confirmed.subtitle')} />
+<Seo title={t('earlyAccess.confirmed.title')} description={t('earlyAccess.confirmed.subtitle')} noindex />
 
 <div class="py-16 lg:py-24">
 	<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -55,7 +55,7 @@
 			<a href="https://inwd.org" class="btn-retro-primary inline-block px-8 py-3 font-display uppercase">
 				{t('earlyAccess.confirmed.cta')}
 			</a>
-			<p class="text-xs text-slate-500 mt-6">
+			<p class="text-xs text-slate-400 mt-6">
 				{t('earlyAccess.confirmed.tagline')}
 			</p>
 		</div>

@@ -134,7 +134,7 @@
 					placeholder={t('earlyAccess.form.emailPlaceholder')}
 					aria-invalid={status === 'error' && errorKind === 'validation' && !email}
 					aria-describedby={status === 'error' ? 'ea-form-error' : undefined}
-					class="w-full bg-background-dark border-2 border-border-default text-white px-4 py-3 font-mono placeholder:text-slate-600 focus:border-primary focus:outline-none transition-colors"
+					class="w-full bg-background-dark border-2 border-border-default text-white px-4 py-3 font-mono placeholder:text-slate-400 focus:border-primary focus:outline-none transition-colors"
 				/>
 			</label>
 
@@ -144,7 +144,7 @@
 					type="text"
 					bind:value={name}
 					autocomplete="name"
-					class="w-full bg-background-dark border-2 border-border-default text-white px-4 py-3 font-mono placeholder:text-slate-600 focus:border-primary focus:outline-none transition-colors"
+					class="w-full bg-background-dark border-2 border-border-default text-white px-4 py-3 font-mono placeholder:text-slate-400 focus:border-primary focus:outline-none transition-colors"
 				/>
 			</label>
 
@@ -154,7 +154,7 @@
 					type="text"
 					bind:value={company}
 					autocomplete="organization"
-					class="w-full bg-background-dark border-2 border-border-default text-white px-4 py-3 font-mono placeholder:text-slate-600 focus:border-primary focus:outline-none transition-colors"
+					class="w-full bg-background-dark border-2 border-border-default text-white px-4 py-3 font-mono placeholder:text-slate-400 focus:border-primary focus:outline-none transition-colors"
 				/>
 			</label>
 
@@ -209,6 +209,6 @@
 			{status === 'sending' ? t('earlyAccess.form.sending') : t('earlyAccess.form.submit')}
 		</button>
 
-		<p class="text-xs text-slate-500 leading-relaxed">{@html t('earlyAccess.form.gdprNote')}</p>
+		<p class="text-xs text-slate-400 leading-relaxed">{@html t('earlyAccess.form.gdprNote')}</p>
 	</form>
 {/if}

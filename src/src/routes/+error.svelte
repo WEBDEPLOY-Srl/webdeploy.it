@@ -70,7 +70,7 @@
 		</div>
 
 		<!-- Additional Help -->
-		<p class="mt-12 text-slate-500 text-sm font-mono">
+		<p class="mt-12 text-slate-400 text-sm font-mono">
 			{t('error.needHelp')}
 			<a href="mailto:info@webdeploy.it" class="text-primary hover:underline">
 				info@webdeploy.it

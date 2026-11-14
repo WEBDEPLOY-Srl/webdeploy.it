@@ -10,13 +10,13 @@
 				<p class="text-2xl font-display font-bold text-white uppercase tracking-widest mb-6">
 					WEBDEPLOY™
 				</p>
-				<p class="site-footer__description text-slate-500 text-sm font-mono mb-6 max-w-xs">
+				<p class="site-footer__description text-slate-400 text-sm font-mono mb-6 max-w-xs">
 					<span aria-hidden="true">//</span> {t('footer.tagline')}<br />
 					<span aria-hidden="true">&gt;</span> {t('footer.description')}
 				</p>
 				<a
 					href="mailto:info@webdeploy.it"
-					class="inline-flex items-center min-h-[44px] px-3 text-sm font-mono text-slate-500 hover:text-primary transition-colors border border-slate-700 hover:border-primary"
+					class="inline-flex items-center min-h-[44px] px-3 text-sm font-mono text-slate-400 hover:text-primary transition-colors border border-slate-700 hover:border-primary"
 				>
 					info@webdeploy.it
 				</a>
@@ -24,12 +24,12 @@
 
 			<!-- Product -->
 			<div>
-				<h4
+				<h2
 					class="font-display font-bold text-white uppercase tracking-wider mb-4 sm:mb-6 border-b border-slate-700 pb-2 w-fit"
 				>
 					{t('footer.product')}
-				</h4>
-				<ul class="site-footer__links space-y-1 text-sm font-mono text-slate-500">
+				</h2>
+				<ul class="site-footer__links space-y-1 text-sm font-mono text-slate-400">
 					<li>
 						<a
 							href="/totem"
@@ -46,6 +46,20 @@
 					</li>
 					<li>
 						<a
+							href="/services/linux-workstations"
+							class="block py-2 hover:text-primary hover:underline decoration-dashed underline-offset-4 min-h-[44px] flex items-center"
+							>{t('nav.linuxMigration')}</a
+						>
+					</li>
+					<li>
+						<a
+							href="/services/backup"
+							class="block py-2 hover:text-primary hover:underline decoration-dashed underline-offset-4 min-h-[44px] flex items-center"
+							>{t('nav.backup')}</a
+						>
+					</li>
+					<li>
+						<a
 							href="/news"
 							class="block py-2 hover:text-primary hover:underline decoration-dashed underline-offset-4 min-h-[44px] flex items-center"
 							>{t('nav.news')}</a
@@ -56,12 +70,12 @@
 
 			<!-- Resources -->
 			<div>
-				<h4
+				<h2
 					class="font-display font-bold text-white uppercase tracking-wider mb-4 sm:mb-6 border-b border-slate-700 pb-2 w-fit"
 				>
 					{t('footer.resources')}
-				</h4>
-				<ul class="site-footer__links space-y-1 text-sm font-mono text-slate-500">
+				</h2>
+				<ul class="site-footer__links space-y-1 text-sm font-mono text-slate-400">
 					<li>
 						<a
 							href="/developer-manifesto"
@@ -74,12 +88,12 @@
 
 			<!-- Company -->
 			<div>
-				<h4
+				<h2
 					class="font-display font-bold text-white uppercase tracking-wider mb-4 sm:mb-6 border-b border-slate-700 pb-2 w-fit"
 				>
 					{t('footer.company')}
-				</h4>
-				<ul class="site-footer__links space-y-1 text-sm font-mono text-slate-500">
+				</h2>
+				<ul class="site-footer__links space-y-1 text-sm font-mono text-slate-400">
 					<li>
 						<a
 							href="/contacts"
@@ -107,7 +121,7 @@
 
 		<!-- Legal Info -->
 		<div
-			class="site-footer__legal border-t border-slate-800 pt-8 text-center text-xs font-mono text-slate-600 space-y-2"
+			class="site-footer__legal border-t border-slate-800 pt-8 text-center text-xs font-mono text-slate-400 space-y-2"
 		>
 			<p>{t('footer.registeredOffice')}: Parma, Via Puccini 15, 43123</p>
 			<p>PEC: legal@pec.webdeploy.it | P.IVA: IT02993340344 | SDI: 3RQHC04</p>

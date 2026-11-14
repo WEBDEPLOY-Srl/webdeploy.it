@@ -10,7 +10,16 @@
 <Seo
 	title={t('services.linux.title')}
 	description={t('services.linux.metaDescription')}
-	image="/images/linux-workstation.webp"
+	image="/images/og/linux.jpg"
+	jsonLd={{
+		'@context': 'https://schema.org',
+		'@type': 'Service',
+		name: t('services.linux.title'),
+		description: t('services.linux.metaDescription'),
+		serviceType: 'Linux workstation migration',
+		url: 'https://webdeploy.it/services/linux-workstations',
+		provider: { '@type': 'Organization', name: 'WEBDEPLOY S.R.L.', url: 'https://webdeploy.it' }
+	}}
 />
 
 <div class="services-page">

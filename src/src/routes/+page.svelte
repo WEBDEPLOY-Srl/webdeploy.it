@@ -172,7 +172,7 @@
 	];
 </script>
 
-<Seo title={t('home.heroText')} description={t('home.heroTagline')} image="/webdeploy-logo.svg" />
+<Seo title={t('home.metaTitle')} description={t('home.metaDescription')} />
 
 <svelte:head>
 	<link rel="preload" as="image" href="/images/neon-cafe-workshop.webp" fetchpriority="high" />

@@ -6,7 +6,7 @@
 
 <Seo
 	title={t('news.title')}
-	description={t('news.pageDescription')}
+	description={t('news.metaDescription')}
 />
 
 <div class="py-16 lg:py-24">

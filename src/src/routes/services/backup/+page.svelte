@@ -6,7 +6,20 @@
 	const sections = ['encrypted', 'open', 'access', 'restore'] as const;
 </script>
 
-<Seo title={t('services.backup.title')} description={t('services.backup.metaDescription')} />
+<Seo
+	title={t('services.backup.title')}
+	description={t('services.backup.metaDescription')}
+	image="/images/og/backup.jpg"
+	jsonLd={{
+		'@context': 'https://schema.org',
+		'@type': 'Service',
+		name: t('services.backup.title'),
+		description: t('services.backup.metaDescription'),
+		serviceType: 'Encrypted backup',
+		url: 'https://webdeploy.it/services/backup',
+		provider: { '@type': 'Organization', name: 'WEBDEPLOY S.R.L.', url: 'https://webdeploy.it' }
+	}}
+/>
 
 <div class="services-page">
 	<section class="home-service home-service--art-right" aria-labelledby="backup-title">

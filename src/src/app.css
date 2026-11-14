@@ -490,7 +490,7 @@ body {
   color: var(--color-text-body);
 }
 
-.home-preview .site-footer h4 {
+.home-preview .site-footer h2 {
   margin-bottom: 1rem;
   border-color: var(--home-rule);
   font-family: var(--font-display);

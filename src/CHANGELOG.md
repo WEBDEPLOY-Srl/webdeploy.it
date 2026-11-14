@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.39.0] - 2026-11-14
+
+### Added
+- The sitemap is generated at build time from the page files, so new pages appear without editing it;
+  it lists all 13 public pages, including the three service pages that the hand-written one missed.
+- 1200 × 630 share images for the homepage, `/services`, Linux workstations, backups and consulting,
+  replacing the SVG logo that social networks do not display.
+- schema.org `Service` data on the three service pages and `NewsArticle` data on news posts.
+- Linux workstation migration and encrypted backups links in the footer.
+
+### Changed
+- Search titles and descriptions: a descriptive homepage title, and descriptions of a useful length
+  for the homepage, news, kiosk, early access and the PHP2Shell article.
+- Heading order: footer and news card headings are `h2`, so no page skips a heading level.
+- Small grey text in the footer, early-access form, map, error and confirmation pages meets WCAG AA
+  contrast.
+- The early-access confirmation page is kept out of search results and the sitemap.
+
+### Removed
+- The hand-written `static/sitemap.xml`.
+
 ## [1.38.1] - 2026-11-14
 
 ### Changed
