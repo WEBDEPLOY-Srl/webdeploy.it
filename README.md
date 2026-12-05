@@ -19,6 +19,23 @@ local Leaflet with OpenStreetMap tiles.
   [CONTRIBUTING.md](./CONTRIBUTING.md).
 - Security problems are not reported in public issues, see [Security](#security).
 
+## Review the light and dark designs
+
+The `themes/` workspace serves both designs together at a single page URL. A fresh visit opens in the light design. Drag the divider from the right edge, click its handle for a half-and-half comparison, or focus it and use the arrow keys. Both pages stay interactive while you compare them.
+
+From a checkout of `develop`:
+
+```sh
+cd themes
+npm ci --include=dev
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4389
+```
+
+Open [the comparison](http://127.0.0.1:4389/). For live edits to the light SvelteKit application, run `npm run dev`. The review build prepares the dark pages from the vanilla sources with the design changes in `themes/night/`. Run `npm run check` for TypeScript and Svelte diagnostics. The browser suite runs with `npm run test:e2e` after a build and installation of the configured Playwright browsers.
+
+The comparison router runs in Vite. Publishing the light build directory alone does not serve the two-pane site. The current production image and its nginx checks continue to use the vanilla build below.
+
 ## Build and preview
 
 Use Node.js 24 or newer. The repository's `.nvmrc` selects Node 26. From the project root:

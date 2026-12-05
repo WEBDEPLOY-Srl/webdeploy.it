@@ -1,0 +1,23 @@
+/* Keep the campaign action in view beside the tall interactive kiosk. */
+main .kiosk-page .readable-hero__eyebrow {
+	margin: 0 0 .65rem;
+	font: 500 .875rem/1.35 var(--font-mono, monospace);
+	letter-spacing: .02em;
+	text-transform: none;
+}
+@media (min-width: 64rem) {
+	main .kiosk-page .readable-hero__copy {
+		align-self: start;
+		padding-top: clamp(1.5rem, 6vh, 4rem);
+	}
+}
+@media (max-width: 40rem) and (max-height: 45rem) {
+	main .kiosk-page .readable-hero { padding-block: .75rem 2rem; }
+	main .kiosk-page .readable-hero__title {
+		font-size: clamp(2.375rem, 11vw, 3.5rem);
+		line-height: 1;
+	}
+	main .kiosk-page .readable-hero__tagline { margin-top: .6rem; font-size: .9375rem; line-height: 1.4; }
+	main .kiosk-page .readable-hero__actions { gap: .4rem; margin-top: .7rem; }
+	main .kiosk-page .readable-hero__actions a { min-height: 2.75rem; padding: .5rem .55rem; font-size: .8125rem; }
+}

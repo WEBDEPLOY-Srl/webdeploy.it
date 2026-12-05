@@ -1,0 +1,18 @@
+/* Keep both kiosk view choices visible beside the device. */
+.kiosk-demo__switch {
+	position: static;
+	top: auto;
+	left: auto;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.5rem;
+	justify-content: normal;
+	width: min(100%, 20rem);
+	height: auto;
+	margin-top: 1rem;
+	padding: 0;
+}
+
+.kiosk-demo__switch button {
+	font-size: 0.875rem;
+}

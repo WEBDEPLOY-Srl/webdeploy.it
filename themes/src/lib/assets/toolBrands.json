@@ -1,0 +1,292 @@
+{
+  "Forgejo": {
+    "src": "/tool-marks/company/forgejo.svg",
+    "source": "https://forgejo.org/favicon.svg"
+  },
+  "Planka": {
+    "src": "/tool-marks/company/planka.png",
+    "policy": "https://planka.app/terms",
+    "source": "https://planka.app/assets/marketing/logos/logo.png?v=6a87a0a1"
+  },
+  "AFFiNE": {
+    "src": "/tool-marks/company/affine.png",
+    "policy": "https://affine.pro/terms",
+    "source": "https://affine.pro/favicon-96.png"
+  },
+  "Nextcloud": {
+    "src": "/tool-marks/company/nextcloud.svg",
+    "policy": "https://nextcloud.com/trademarks/",
+    "source": "https://nextcloud.com/c/uploads/2023/04/nextcloud-logo-icon-blue.svg",
+    "mark": "®",
+    "notice": "Nextcloud and its logo are registered trademarks of Nextcloud GmbH in Germany and/or other countries."
+  },
+  "Collabora Online": {
+    "src": "/tool-marks/company/collabora.png",
+    "policy": "https://www.collaboraonline.com/trademark-policy/",
+    "source": "https://www.collaboraonline.com/wp-content/uploads/2023/06/collabora-symbols-600.png"
+  },
+  "Penpot": {
+    "src": "/tool-marks/company/penpot.ico",
+    "policy": "https://penpot.app/terms",
+    "source": "https://penpot.app/favicon.ico"
+  },
+  "Matrix": {
+    "src": "/tool-marks/company/matrix.svg",
+    "notice": "The Matrix logo is a trademark of The Matrix.org Foundation. Its use does not imply endorsement or affiliation.",
+    "policy": "https://matrix.org/legal/trademark-policy/",
+    "source": "https://matrix.org/assets/favicon.svg",
+    "mark": "™"
+  },
+  "FluffyChat": {
+    "src": "/tool-marks/company/fluffychat.ico",
+    "source": "https://fluffychat.im/favicon.ico"
+  },
+  "Jitsi Meet": {
+    "src": "/tool-marks/company/jitsi.png",
+    "policy": "https://jitsi.org/powered-by-jitsi/",
+    "source": "https://jitsi.org/wp-content/uploads/2020/04/Jitsi-favicon-196.png"
+  },
+  "Stalwart": {
+    "src": "/tool-marks/company/stalwart.svg",
+    "policy": "https://www.stalw.art/legal/copyrights/",
+    "source": "https://stalw.art/favicon.svg",
+    "mark": "®",
+    "notice": "Stalwart and its logo are registered trademarks of Stalwart Labs Ltd in the UK and EU and Stalwart Labs LLC in the US."
+  },
+  "listmonk": {
+    "src": "/tool-marks/company/listmonk.webp",
+    "source": "https://listmonk.app/static/images/favicon.webp"
+  },
+  "n8n": {
+    "src": "/tool-marks/company/n8n.svg",
+    "policy": "https://guidelines.n8n.design/",
+    "source": "https://guidelines.n8n.design/downloads/logo/symbol/n8n-symbol-accent.svg"
+  },
+  "Matomo": {
+    "src": "/tool-marks/company/matomo.png",
+    "policy": "https://matomo.org/trademark/",
+    "source": "https://matomo.org/wp-content/uploads/2026/04/favicon-matomo-2026-450x450.png",
+    "mark": "®",
+    "notice": "Matomo is a registered word mark of the Matomo project."
+  },
+  "Actual Budget": {
+    "src": "/tool-marks/company/actual-budget.ico",
+    "source": "https://actualbudget.org/img/favicon.ico"
+  },
+  "linkding": {
+    "src": "/tool-marks/company/linkding.svg",
+    "source": "https://linkding.link/favicon.svg"
+  },
+  "Thunderbird": {
+    "src": "/tool-marks/company/thunderbird.png",
+    "policy": "https://www.mozilla.org/en-US/foundation/trademarks/policy/",
+    "source": "https://www.thunderbird.net/media/img/thunderbird/favicon-196.png",
+    "notice": "Thunderbird and the Thunderbird logo are trademarks of Mozilla.org in the U.S. and other countries."
+  },
+  "Firefox": {
+    "src": "/tool-marks/company/firefox.png",
+    "policy": "https://www.mozilla.org/en-US/foundation/trademarks/policy/",
+    "source": "https://www.firefox.com/media/img/favicons/firefox/browser/favicon-196x196.59e3822720be.png",
+    "notice": "Firefox and the Firefox logo are trademarks of Mozilla.org in the U.S. and other countries."
+  },
+  "Arch Linux": {
+    "src": "/tool-marks/company/arch.svg",
+    "policy": "https://terms.archlinux.org/docs/trademark-policy/",
+    "source": "https://archlinux.org/static/logos/archlinux-logo-dark-scalable.518881f04ca9.svg",
+    "mark": "™",
+    "notice": "Arch Linux and the Arch Linux logo are trademarks of the Arch Linux Project Lead and Judd Vinet."
+  },
+  "KDE Plasma": {
+    "src": "/tool-marks/company/plasma.svg",
+    "policy": "https://kde.org/stuff/clipart/",
+    "source": "https://kde.org/stuff/clipart/logo/plasma-logo-colorful.svg"
+  },
+  "Wayland": {
+    "src": "/tool-marks/company/wayland.png",
+    "source": "https://wayland.freedesktop.org/wayland.png"
+  },
+  "FuriLabs": {
+    "src": "/tool-marks/company/furilabs.png",
+    "source": "https://furilabs.com/image/uploads/2026/06/logo-black-transparent-1cfb5f1f.png"
+  },
+  "Linux": {
+    "src": "/tool-marks/infra/linux.svg",
+    "notice": "Linux is the registered trademark of Linus Torvalds. Tux was drawn by Larry Ewing. SVG artwork by Garrett LeSage.",
+    "policy": "https://www.kernel.org/faq.html",
+    "source": "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/images/logo.svg",
+    "mark": "®"
+  },
+  "Debian": {
+    "src": "/tool-marks/infra/debian.svg",
+    "notice": "Debian is a registered United States trademark of Software in the Public Interest, Inc. Its Open Use Logo is available under LGPL-3+ or CC BY-SA 3.0.",
+    "policy": "https://www.debian.org/trademark",
+    "source": "https://www.debian.org/logos/openlogo.svg",
+    "mark": "®"
+  },
+  "Alpine Linux": {
+    "src": "/tool-marks/infra/alpine.svg",
+    "notice": "Alpine Linux and its logo identify the Alpine Linux project.",
+    "policy": "https://lists.alpinelinux.org/~alpine/devel/%3CCA%2BT2pCHpuJcz%3DZs9LkSw%3DJqdrao2kdBfbyTrQsdESKH%3D47tSHw%40mail.gmail.com%3E",
+    "source": "https://alpinelinux.org/alpinelinux-logo.svg"
+  },
+  "Ansible": {
+    "src": "/tool-marks/infra/ansible.svg",
+    "notice": "Ansible is a registered trademark of Red Hat, Inc. The community artwork is distributed by Ansible Logos under CC BY-SA 4.0.",
+    "policy": "https://github.com/ansible/logos",
+    "source": "https://raw.githubusercontent.com/ansible/logos/main/community-logo/Ansible-Community-Logo-RGB-Black.svg",
+    "mark": "®"
+  },
+  "OpenTofu": {
+    "src": "/tool-marks/infra/opentofu.svg",
+    "notice": "OpenTofu® is a registered trademark of LF Projects, LLC.",
+    "policy": "https://lfprojects.org/policies/trademark-policy/",
+    "source": "https://opentofu.org/favicons/favicon.svg",
+    "mark": "®"
+  },
+  "Docker": {
+    "src": "/tool-marks/infra/docker.ico",
+    "notice": "Docker and the Docker logo are trademarks or registered trademarks of Docker, Inc. in the United States and/or other countries.",
+    "policy": "https://www.docker.com/legal/trademark-guidelines/",
+    "source": "https://www.docker.com/favicon.ico"
+  },
+  "Caddy": {
+    "src": "/tool-marks/infra/caddy.png",
+    "source": "https://caddyserver.com/resources/images/favicon.png?v=fef9d0c"
+  },
+  "Let’s Encrypt": {
+    "src": "/tool-marks/infra/lets-encrypt.svg",
+    "notice": "Let’s Encrypt™ is a trademark of Internet Security Research Group. All rights reserved.",
+    "policy": "https://www.abetterinternet.org/trademarks/",
+    "source": "https://letsencrypt.org/images/letsencrypt-logo-horizontal.svg",
+    "mark": "™"
+  },
+  "NGINX": {
+    "src": "/tool-marks/infra/nginx.svg",
+    "notice": "NGINX® is a registered trademark of F5, Inc.",
+    "policy": "https://www.f5.com/company/policies/trademarks",
+    "source": "https://nginx.org/img/nginx_logo.svg",
+    "mark": "®"
+  },
+  "WireGuard": {
+    "src": "/tool-marks/infra/wireguard.png",
+    "notice": "“WireGuard” and the “WireGuard” logo are registered trademarks of Jason A. Donenfeld.",
+    "policy": "https://www.wireguard.com/trademark-policy/",
+    "source": "https://www.wireguard.com/img/icons/apple-touch-icon-57.png",
+    "mark": "®"
+  },
+  "PostgreSQL": {
+    "src": "/tool-marks/infra/postgresql.png",
+    "notice": "Postgres, PostgreSQL and the Slonik logo are trademarks or registered trademarks of the PostgreSQL Community Association of Canada.",
+    "policy": "https://www.postgresql.org/about/policies/trademarks/",
+    "source": "https://www.postgresql.org/media/img/about/press/elephant.png"
+  },
+  "MariaDB": {
+    "src": "/tool-marks/infra/mariadb-server.svg",
+    "notice": "MariaDB® is a trademark of MariaDB Corporation Ab.; MariaDB Server and mariadb.org marks are exclusively licensed to the MariaDB Foundation.",
+    "policy": "https://mariadb.org/about/trademark/",
+    "source": "https://raw.githubusercontent.com/MariaDB/.github/main/assets/logos/svg/mariaDBServerLogotype_dark_transparent.svg",
+    "mark": "®"
+  },
+  "Valkey": {
+    "src": "/tool-marks/infra/valkey.png",
+    "notice": "Valkey® is a registered trademark of LF Projects, LLC.",
+    "policy": "https://lfprojects.org/policies/trademark-policy/",
+    "source": "https://valkey.io/img/favicon/apple-touch-icon.png",
+    "mark": "®"
+  },
+  "Ory": {
+    "src": "/tool-marks/infra/ory.svg",
+    "source": "https://www.ory.com/icon.svg?c4370a965aac90e8"
+  },
+  "SuperTokens": {
+    "src": "/tool-marks/infra/supertokens.ico",
+    "source": "https://supertokens.com/favicon.ico"
+  },
+  "Grafana": {
+    "src": "/tool-marks/ops/grafana.svg",
+    "notice": "Grafana® and its logo are marks of Grafana Labs. No affiliation, endorsement, or sponsorship is implied.",
+    "policy": "https://grafana.com/trademark-policy/",
+    "source": "https://github.com/grafana/grafana/blob/main/packages/grafana-ui/src/components/PageLoader/grafana_icon.svg",
+    "mark": "®"
+  },
+  "Prometheus": {
+    "src": "/tool-marks/ops/prometheus.svg",
+    "notice": "Prometheus® is a trademark of The Linux Foundation. No endorsement is implied.",
+    "policy": "https://www.linuxfoundation.org/legal/trademark-usage",
+    "source": "https://github.com/prometheus/prometheus/blob/main/documentation/images/prometheus-logo.svg",
+    "mark": "®"
+  },
+  "Sentry": {
+    "src": "/tool-marks/ops/sentry.ico",
+    "notice": "Sentry retains rights to its logo and marks. No affiliation, endorsement, or sponsorship is implied.",
+    "policy": "https://sentry.io/branding/",
+    "source": "https://sentry.io/favicon.ico"
+  },
+  "Loki": {
+    "src": "/tool-marks/ops/loki.svg",
+    "notice": "Loki® is a Grafana Labs mark. No affiliation, endorsement, or sponsorship is implied.",
+    "policy": "https://grafana.com/trademark-policy/",
+    "source": "https://github.com/grafana/grafana/blob/main/public/app/features/loki-helpers/loki_icon.svg",
+    "mark": "®"
+  },
+  "ntfy": {
+    "src": "/tool-marks/ops/ntfy.ico",
+    "notice": "ntfy project icon; no affiliation or endorsement is implied.",
+    "source": "https://ntfy.sh/_site/images/favicon.ico"
+  },
+  "BorgBackup": {
+    "src": "/tool-marks/ops/borgbackup.svg",
+    "notice": "Copyright © 2010–2014 Jonas Borgström and © 2015–2026 The Borg Collective. BSD 3-Clause license; no endorsement by the authors or project is implied.",
+    "policy": "https://github.com/borgbackup/borg/blob/master/LICENSE",
+    "source": "https://github.com/borgbackup/borg/blob/master/docs/_static/logo.svg"
+  },
+  "BorgWarehouse": {
+    "src": "/tool-marks/ops/borgwarehouse.svg",
+    "notice": "BorgWarehouse project mark.",
+    "source": "https://github.com/Ravinou/borgwarehouse/blob/main/public/borgwarehouse-logo-violet.svg"
+  },
+  "Woodpecker CI": {
+    "src": "/tool-marks/ops/woodpecker-ci.svg",
+    "notice": "Woodpecker CI project mark.",
+    "source": "https://github.com/woodpecker-ci/woodpecker-ci.github.io/blob/main/img/logo.svg"
+  },
+  "Trivy": {
+    "src": "/tool-marks/ops/trivy.svg",
+    "notice": "Trivy is Aqua Security’s open-source project.",
+    "policy": "https://www.aquasec.com/brand/",
+    "source": "https://github.com/aquasecurity/trivy/blob/main/brand/Trivy-OSS-Logo-Color-Horizontal-RGB.svg"
+  },
+  "Suricata": {
+    "src": "/tool-marks/ops/suricata.png",
+    "notice": "OISF retains the rights to the Suricata name and logo; both are protected trademarks.",
+    "policy": "https://suricata.io/branding-images/",
+    "source": "https://suricata.io/wp-content/uploads/2021/01/cropped-favicon-180x180.png",
+    "mark": "™"
+  },
+  "Fail2Ban": {
+    "src": "/tool-marks/ops/fail2ban.svg",
+    "notice": "Embedded source metadata credits Jose Hevia/OpenClipArt and identifies the drawing as public domain.",
+    "policy": "https://github.com/fail2ban/fail2ban-publications",
+    "source": "https://github.com/fail2ban/fail2ban-publications/blob/master/images/logo.svg"
+  },
+  "LibreOffice": {
+    "src": "/tool-marks/libreoffice.ico",
+    "source": "https://www.libreoffice.org/favicon.ico",
+    "mark": "®",
+    "notice": "LibreOffice is a registered trademark of The Document Foundation."
+  },
+  "Postiz": {
+    "src": "/tool-marks/postiz-current.ico",
+    "source": "https://postiz.com/favicon.ico"
+  },
+  "Rauthy": {
+    "src": "/tool-marks/rauthy.png",
+    "source": "https://sebadob.github.io/rauthy/rauthy_grey_small.png"
+  },
+  "Mastodon": {
+    "src": "/tool-marks/mastodon.svg",
+    "source": "https://raw.githubusercontent.com/mastodon/joinmastodon/main/public/logos/logo-purple.svg",
+    "policy": "https://joinmastodon.org/trademark",
+    "notice": "Mastodon and the Mastodon logo are trademarks of Mastodon GmbH."
+  }
+}

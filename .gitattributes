@@ -3,3 +3,5 @@
 # The build compares these upstream distributions to their published byte digests.
 src/vendor/altcha-3.6.0/** -text whitespace=-trailing-space,-blank-at-eof,cr-at-eol
 src/vendor/leaflet-1.9.4/** -text whitespace=-trailing-space,-blank-at-eof,cr-at-eol
+# Keep the supplied artwork byte-for-byte.
+themes/static/tool-marks/** -text whitespace=-trailing-space,-blank-at-eof,cr-at-eol

@@ -1,0 +1,18 @@
+@font-face {
+	font-family: 'IBM Plex Mono';
+	src: url('/fonts/ibm-plex-mono-regular.woff2') format('woff2');
+	font-weight: 400;
+	font-display: swap;
+}
+
+/* Titles, wordmarks and eyebrows can also use paragraph markup. */
+p:not(:where(
+	.opening__signature, .readable-hero__subtitle, .site-footer__wordmark, .tagline,
+	.section-eyebrow, .manifesto-eyebrow, .editorial-news__eyebrow, .utility-kicker,
+	.early-access-kicker, .privacy-policy__kicker, .kiosk-demo__title,
+	.kiosk-demo__update-title, .font-display
+)),
+.home-page .section-points li {
+	/* Shared prose rule takes precedence over scoped page and component font shorthands. */
+	font-family: 'IBM Plex Mono', monospace !important;
+}

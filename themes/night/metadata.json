@@ -1,0 +1,16 @@
+{
+  "totem": {
+    "title": "inWD™ Kiosk | A dedicated Linux kiosk for your app - WEBDEPLOY",
+    "description": "Run your app on a Linux kiosk with only the tools it needs and no desktop. Use your existing interface or have WEBDEPLOY adapt it for touch. Request a demo.",
+    "metaTitle": "inWD™ Kiosk | A dedicated Linux kiosk for your app - WEBDEPLOY",
+    "ogTitle": "inWD™ Kiosk | A dedicated Linux kiosk for your app - WEBDEPLOY",
+    "ogDescription": "Run your app on a Linux kiosk with only the tools it needs and no desktop. Use your existing interface or have WEBDEPLOY adapt it for touch. Request a demo.",
+    "twitterTitle": "inWD™ Kiosk | A dedicated Linux kiosk for your app - WEBDEPLOY",
+    "twitterDescription": "Run your app on a Linux kiosk with only the tools it needs and no desktop. Use your existing interface or have WEBDEPLOY adapt it for touch. Request a demo."
+  },
+  "manifesto": {
+    "description": "Why WEBDEPLOY builds with open source, documents its work and contributes back to the projects it uses.",
+    "ogDescription": "Why WEBDEPLOY builds with open source, documents its work and contributes back to the projects it uses.",
+    "twitterDescription": "Why WEBDEPLOY builds with open source, documents its work and contributes back to the projects it uses."
+  }
+}

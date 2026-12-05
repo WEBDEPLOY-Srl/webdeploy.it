@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Add a review build with the light inWD and dark WEBDEPLOY designs, a draggable comparison on every page, and the animated workshop homepage.
+
 ## [2.0.8] - 2026-11-26
 
 ### Fixed

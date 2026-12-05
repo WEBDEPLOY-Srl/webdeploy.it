@@ -1,0 +1,10 @@
+{
+	"extends": "$app/tsconfig",
+	"compilerOptions": {
+		"sourceMap": true,
+		"strict": true,
+		"paths": { "$lib/*": ["./src/lib/*"] }
+	},
+	"include": ["src", "vite.config.ts", "night-preview.ts"],
+	"exclude": ["node_modules"]
+}

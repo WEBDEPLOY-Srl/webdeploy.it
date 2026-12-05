@@ -1,0 +1,140 @@
+<main id="main-content" class="site-main" tabindex="-1"><div class="kiosk-page">
+	<section class="readable-hero">
+		<div class="readable-hero__content">
+			<div class="readable-hero__copy">
+				<p class="readable-hero__eyebrow">inWD™ Kiosk</p>
+				<h1 class="readable-hero__title">A kiosk for your existing app.</h1>
+				<p class="readable-hero__tagline">It boots straight into your app on Linux. Bring your existing interface or let us adapt it for touch.</p>
+				<div class="readable-hero__actions">
+					<a href="mailto:info@webdeploy.it?subject=inWD%20Kiosk%20demo" class="readable-hero__primary">Request a demo</a
+					><a href="#kiosk-demo">Try an example</a>
+				</div>
+			</div>
+			<div class="readable-hero__visual"><div
+	id="kiosk-demo" class="kiosk-demo" tabindex="-1"
+	data-complete="% complete"
+	role="group"
+	aria-label="Example kiosk interface"
+>
+	<div class="kiosk-demo__device">
+		<div class="kiosk-demo__screen">
+			<div class="kiosk-demo__app">
+				<div class="kiosk-demo__status"><span>inWD™ Kiosk</span> <span></span></div>
+				<div class="kiosk-demo__body">
+					<h2 class="kiosk-demo__title">Welcome</h2>
+					<p class="kiosk-demo__prompt">Tap a tile to explore</p>
+					<div class="kiosk-demo__tiles">
+						<button type="button" class="kiosk-demo__tile" data-view="hours">
+							<span class="pixel-icon pixel-icon-clock" aria-hidden="true"></span>
+							Opening hours</button
+						><button type="button" class="kiosk-demo__tile" data-view="map">
+							<span class="pixel-icon pixel-icon-map" aria-hidden="true"></span>
+							Find your way</button
+						><button type="button" class="kiosk-demo__tile" data-view="events">
+							<span class="pixel-icon pixel-icon-calendar" aria-hidden="true"></span>
+							Today
+						</button>
+					</div>
+				</div>
+				<p class="kiosk-demo__footer">M4SS Linux Embedded Machine</p>
+			</div>
+		</div>
+		<picture class="kiosk-demo__picture">
+			<source type="image/avif" srcset="/assets/media/images/inwd-kiosk-frame-320.89b1988eefc30360.avif 320w, /assets/media/images/inwd-kiosk-frame-576.9711e72f56cf94bc.avif 576w, /assets/media/images/inwd-kiosk-frame-898.8c764852b3866d52.avif 898w" sizes="(max-width: 352px) calc(100vw - 2rem), 320px" />
+			<img
+				class="kiosk-demo__frame"
+				src="/assets/media/images/inwd-kiosk-frame.2b9e514b8d3a7c2b.webp"
+				srcset="/assets/media/images/inwd-kiosk-frame-320.edb226f48827f50f.webp 320w, /assets/media/images/inwd-kiosk-frame-576.20b52f3ec5713ca6.webp 576w, /assets/media/images/inwd-kiosk-frame-640.507a377aeb3ced55.webp 640w, /assets/media/images/inwd-kiosk-frame.2b9e514b8d3a7c2b.webp 898w"
+				sizes="(max-width: 352px) calc(100vw - 2rem), 320px"
+				alt="Vertical black kiosk displaying green code on its screen"
+				width="898"
+				height="1752"
+				fetchpriority="high"
+				decoding="async"
+			/>
+		</picture>
+	</div>
+	<div class="kiosk-demo__switch" role="group" aria-label="Kiosk system">
+		<button type="button" data-mode="windows" aria-pressed="false">Windows kiosk</button>
+		<button type="button" data-mode="inwd" aria-pressed="true">inWD™ Kiosk</button>
+	</div>
+	<span class="sr-only kiosk-demo__announcement" role="status"></span>
+	<p class="kiosk-demo__caption">This visitor guide is an example interface. The Windows switch shows a simulated update.</p>
+
+	<template data-panel="hours"><div class="kiosk-demo__body">
+	<button type="button" class="kiosk-demo__back">
+		<span class="pixel-icon pixel-icon-arrow-left" aria-hidden="true"></span> Back
+	</button>
+	<h2 class="kiosk-demo__title">Opening hours</h2>
+	<ul class="kiosk-demo__list">
+		<li>Mon–Fri 9:00–19:00</li>
+		<li>Saturday 10:00–18:00</li>
+		<li>Sunday closed</li>
+	</ul>
+</div>
+</template>
+	<template data-panel="map"><div class="kiosk-demo__body">
+	<button type="button" class="kiosk-demo__back">
+		<span class="pixel-icon pixel-icon-arrow-left" aria-hidden="true"></span> Back
+	</button>
+	<h2 class="kiosk-demo__title">Find your way</h2>
+	<ul class="kiosk-demo__list">
+		<li>Ground floor: reception, café</li>
+		<li>First floor: exhibition</li>
+		<li>Second floor: library</li>
+	</ul>
+</div>
+</template>
+	<template data-panel="events"><div class="kiosk-demo__body">
+	<button type="button" class="kiosk-demo__back">
+		<span class="pixel-icon pixel-icon-arrow-left" aria-hidden="true"></span> Back
+	</button>
+	<h2 class="kiosk-demo__title">Today</h2>
+	<ul class="kiosk-demo__list">
+		<li>10:30 Guided tour</li>
+		<li>14:00 Open source workshop</li>
+		<li>17:00 Linux install party</li>
+	</ul>
+</div>
+</template>
+	<template data-panel="windows"><div class="kiosk-demo__update">
+	<span class="kiosk-demo__spinner" aria-hidden="true"
+		><span></span><span></span><span></span><span></span><span></span
+	></span>
+	<p class="kiosk-demo__update-title">Working on updates</p>
+	<p class="kiosk-demo__update-title">0% complete</p>
+	<p class="kiosk-demo__update-note">Don’t turn off your kiosk. This will take a while.</p>
+</div>
+</template>
+</div>
+</div>
+		</div>
+	</section>
+	<section id="why-linux" class="kiosk-section kiosk-features-anchor" aria-label="inWD™ Kiosk benefits">
+		<div class="page-container kiosk-columns">
+			<div class="kiosk-column">
+				<h2>No desktop underneath</h2>
+				<p class="section-lead">We install your app and just the tools it needs, such as a browser or a touchscreen driver. No Windows PC required.</p>
+			</div>
+			<div class="kiosk-column">
+				<h2>Make it yours</h2>
+				<p class="section-lead">Add your logo to the indoor kiosk. Our 55-inch model connects by Wi-Fi or Ethernet.</p>
+			</div>
+			<div class="kiosk-column">
+				<h2 id="kiosk-technology-title">Get remote support</h2>
+				<p class="section-lead">WEBDEPLOY looks after your kiosks remotely using S451, the device management platform from M4SS.</p>
+				<a href="https://s451.net/en/" class="underlined-link">Explore S451</a>
+			</div>
+		</div>
+	</section>
+	<section class="contact-band">
+		<div class="contact-band__top"></div>
+		<div class="contact-band__bottom"></div>
+		<div class="contact-band__inner">
+			<h2 class="contact-band__title">What should your kiosk run?</h2>
+			<p class="contact-band__lead">Tell us about your app and what people need to do on the screen.</p>
+			<a href="mailto:info@webdeploy.it?subject=inWD%20Kiosk%20demo" class="btn-cta-primary contact-band__action">Request a demo</a>
+		</div>
+	</section>
+</div>
+</main>
