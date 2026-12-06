@@ -116,3 +116,41 @@ wd-live-divider[data-dragging="true"] .wd-live-divider__grip { cursor: grabbing;
 }
 
 #wd-stage:has(wd-live-divider[data-dragging]) > iframe {pointer-events: none;}
+
+.wd-exit-comparison {
+	position: absolute;
+	inset-block-start: clamp(4.25rem, calc(50% + 2.25rem), calc(100% - 3rem));
+	left: clamp(4.25rem, var(--wd-split, 100%), calc(100% - 4.25rem));
+	z-index: 3;
+	display: inline-flex;
+	min-block-size: 2.5rem;
+	align-items: center;
+	justify-content: center;
+	padding: .5rem .8rem;
+	border: 1px solid rgba(255, 255, 255, .82);
+	border-radius: 999px;
+	background: rgba(7, 16, 27, .94);
+	color: #fff;
+	box-shadow: 0 4px 18px rgba(0, 0, 0, .38), inset 0 0 0 1px rgba(255, 255, 255, .12);
+	font: 600 .875rem/1.2 system-ui, sans-serif;
+	text-decoration: none;
+	white-space: nowrap;
+	transform: translateX(-50%);
+}
+
+.wd-exit-comparison:hover {background: #172e3c;}
+
+.wd-exit-comparison:focus-visible {
+	outline: 3px solid #49d8ef;
+	outline-offset: 3px;
+}
+
+@media (max-width: 40rem) {
+	.wd-exit-comparison {
+		inset-block-start: clamp(4rem, calc(50% + 2rem), calc(100% - 2.75rem));
+		left: clamp(3.5rem, var(--wd-split, 100%), calc(100% - 3.5rem));
+		min-block-size: 2.375rem;
+		padding-inline: .7rem;
+		font-size: .8125rem;
+	}
+}

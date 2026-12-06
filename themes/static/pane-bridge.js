@@ -3,6 +3,7 @@
   if (window.parent === window) return;
   const mode = document.documentElement.dataset.wdView;
   if (mode !== 'day' && mode !== 'night') return;
+  document.documentElement.dataset.wdPane = mode;
   function stage() { try { return window.parent.wdStage; } catch { return null; } }
 
   document.addEventListener('click', event => {

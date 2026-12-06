@@ -12,7 +12,7 @@
 			{ href: '/news', label: 'nav.news' }
 		] },
 		{ title: 'footer.resources', links: [
-			{ href: '/newsletter', label: 'footer.newsletter', rel: 'external' },
+			{ href: '/newsletter', label: 'footer.newsletter', rel: 'external', reload: true },
 			{ href: '/developer-manifesto', label: 'nav.manifesto' },
 			{ href: 'https://github.com/WEBDEPLOY-Srl/webdeploy.it', label: 'footer.sourceCode', rel: 'external noopener' }
 		] },
@@ -20,7 +20,7 @@
 			{ href: '/contacts', label: 'nav.contacts' },
 			{ href: 'mailto:careers@webdeploy.it', label: 'footer.careers' },
 			{ href: '/privacy', label: 'footer.privacy' },
-			{ href: '/security', label: 'footer.security', rel: 'external' }
+			{ href: '/security', label: 'footer.security', rel: 'external', reload: true }
 		] }
 	];
 </script>
@@ -40,7 +40,7 @@
 					<h2 id={'footer-group-' + index}>{t(group.title)}</h2>
 					<ul>
 						{#each group.links as link (link.href)}
-							<li><a href={link.href} rel={link.rel}>{t(link.label)}</a></li>
+							<li><a href={link.href} rel={link.rel} data-sveltekit-reload={link.reload ? '' : undefined}>{t(link.label)}</a></li>
 						{/each}
 						{#if group.title === 'footer.company'}
 							<li><button type="button" onclick={(event) => consent.openSettings(event.currentTarget)}>{t('footer.cookieSettings')}</button></li>

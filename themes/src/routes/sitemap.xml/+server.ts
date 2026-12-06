@@ -3,16 +3,19 @@ const SITE = 'https://webdeploy.it';
 
 // Reached from an email link, not meant to be found through search.
 const EXCLUDED = new Set(['/early-access/confermato']);
+// These indexable pages exist only in the night snapshot, not in SvelteKit routes.
+const NIGHT_ONLY_INDEXABLE = ['/newsletter', '/security'];
 
 export const prerender = true;
 
 export function GET() {
-	const pages = Object.keys(import.meta.glob('/src/routes/**/+page.svelte'))
+	const pages = new Set(Object.keys(import.meta.glob('/src/routes/**/+page.svelte'))
 		.map((file) => file.replace('/src/routes', '').replace(/\/\+page\.svelte$/, '') || '/')
-		.filter((path) => !path.includes('[') && !EXCLUDED.has(path))
-		.sort();
+		.filter((path) => !path.includes('[') && !EXCLUDED.has(path)));
+	for (const path of NIGHT_ONLY_INDEXABLE) pages.add(path);
 
-	const urls = pages
+	const urls = [...pages]
+		.sort()
 		.map((path) => `\t<url>\n\t\t<loc>${SITE}${path === '/' ? '/' : path}</loc>\n\t</url>`)
 		.join('\n');
 

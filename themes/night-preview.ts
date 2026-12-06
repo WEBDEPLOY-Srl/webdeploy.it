@@ -219,8 +219,8 @@ function sendHtml(
 	else res.end(body);
 }
 
-function sendRedirect(res: ServerResponse, location: string): void {
-	res.statusCode = 302;
+function sendRedirect(res: ServerResponse, location: string, status = 302): void {
+	res.statusCode = status;
 	res.setHeader('Location', location);
 	res.setHeader('Content-Length', '0');
 	res.end();
@@ -294,6 +294,7 @@ function paneDocumentMarkup(source: string, view: PreviewView): string {
 	html = html.replace(/<link\b[^>]*>/gi, (link) =>
 		resourcePath(link, 'href') === '/appearance-switch.css' ? '' : link
 	);
+	// Preserve Svelte head nodes for hydration. The pane response header controls indexing.
 	html = html.replace(/<wd-appearance-switch\b[^>]*>[\s\S]*?<\/wd-appearance-switch\s*>/gi, '');
 	html = html.replace(/<wd-appearance-switch\b[^>]*\/?\s*>/gi, '');
 	if (view === 'night') {
@@ -303,8 +304,10 @@ function paneDocumentMarkup(source: string, view: PreviewView): string {
 	let foundHtml = false;
 	html = html.replace(/<html\b([^>]*)>/i, (_tag, attributes: string) => {
 		foundHtml = true;
-		const cleanAttributes = attributes.replace(/\sdata-wd-view\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
-		return '<html' + cleanAttributes + ' data-wd-view="' + view + '">';
+		const cleanAttributes = attributes
+			.replace(/\sdata-wd-view\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+			.replace(/\sdata-wd-pane\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+		return '<html' + cleanAttributes + ' data-wd-view="' + view + '" data-wd-pane="' + view + '">';
 	});
 	if (!foundHtml) throw new Error('Pane document has no html element');
 
@@ -344,6 +347,7 @@ function paneFallback(route: string, view: PreviewView): { path: string; fragmen
 function paneLocation(request: URL, view: PreviewView, targetPath = request.pathname, fragment?: string): string {
 	const target = new URL(targetPath, 'http://vite.local');
 	target.search = request.search;
+	target.searchParams.delete('compare');
 	target.searchParams.set('__wd_pane', view);
 	target.hash = fragment ?? request.hash;
 	return `${target.pathname}${target.search}${target.hash}`;
@@ -351,6 +355,7 @@ function paneLocation(request: URL, view: PreviewView, targetPath = request.path
 
 function shellLocation(request: URL, view: PreviewView): string {
 	const target = new URL(request.href);
+	target.searchParams.delete('compare');
 	target.searchParams.set('__wd_pane', view);
 	target.hash = '';
 	return `${target.pathname}${target.search}`;
@@ -385,7 +390,7 @@ function sharingMetadata(source: string | null): string {
 		}
 		const property = htmlAttribute(tag, 'property');
 		const key = property ?? htmlAttribute(tag, 'name');
-		if (!key || !/^(?:og:[a-z_:]+|twitter:[a-z_:]+|description|robots)$/i.test(key)) continue;
+		if (!key || !/^(?:og:[a-z_:]+|twitter:[a-z_:]+|description)$/i.test(key)) continue;
 		const content = htmlAttribute(tag, 'content');
 		if (content === null) continue;
 		tags.push('<meta ' + (property ? 'property' : 'name') + '="' + key + '" content="' + escapeHtml(decodeHtmlEntities(content)) + '">');
@@ -397,6 +402,26 @@ function shellHtml(request: URL, title: string, favicon: string, source: string 
 	const nightSrc = escapeHtml(shellLocation(request, 'night'));
 	const daySrc = escapeHtml(shellLocation(request, 'day'));
 	return '<!doctype html><html lang="en" data-wd-shell><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>' + escapeHtml(title) + '</title>' + sharingMetadata(source) + '<link rel="icon" href="' + escapeHtml(favicon) + '"><link rel="stylesheet" href="/always-compare.css"><script src="/live-divider.js" defer></script><script src="/always-compare.js" defer></script></head><body><main id="wd-stage" style="--wd-split:100%"><wd-live-divider></wd-live-divider><iframe id="wd-night" title="Night site" src="' + nightSrc + '" loading="eager" tabindex="-1" inert></iframe><iframe id="wd-day" title="Day site" src="' + daySrc + '" loading="eager"></iframe></main></body></html>';
+}
+
+function comparisonLocation(request: URL): string {
+	const target = new URL(request.href);
+	target.searchParams.delete('__wd_pane');
+	target.searchParams.set('compare', '1');
+	return `${target.pathname}${target.search}${target.hash}`;
+}
+
+function primaryDocumentMarkup(source: string, request: URL, view: PreviewView): string {
+	const href = escapeHtml(comparisonLocation(request));
+	const entry = '<a class="wd-open-comparison" data-sveltekit-reload href="' + href + '">';
+
+	if (view === 'day') {
+		// The prerendered layout owns this link. Include this request’s query before hydration.
+		return source.replace(/<a class="wd-open-comparison"[^>]*>/, () => entry);
+	}
+	return source
+		.replace('</head>', '<link rel="stylesheet" href="/compare-entry.css">\n</head>')
+		.replace(/<body\b[^>]*>/i, (tag) => tag + entry + 'Compare themes</a>');
 }
 
 function shellTitleSource(route: string | null, dayPages: Map<string, string>, nightPages: Map<string, string>): string | null {
@@ -462,6 +487,11 @@ function sendPaneDocument(
 	sendHtml(req, res, paneErrorHtml(view), 404);
 }
 
+function sendNotFound(req: IncomingMessage, res: ServerResponse): void {
+	res.setHeader('X-Robots-Tag', 'noindex, follow');
+	sendHtml(req, res, paneErrorHtml('day'), 404);
+}
+
 function isDocumentRequest(
 	req: IncomingMessage,
 	url: URL | null,
@@ -469,7 +499,6 @@ function isDocumentRequest(
 ): boolean {
 	if (req.method !== 'GET' && req.method !== 'HEAD') return false;
 	if (!url || url.origin !== 'http://vite.local') return false;
-	if (!String(req.headers.accept ?? '').toLowerCase().includes('text/html')) return false;
 	if (!normalizedPath) return true;
 	if (
 		normalizedPath.startsWith('/_app/') ||
@@ -477,14 +506,20 @@ function isDocumentRequest(
 		normalizedPath.startsWith('/src/') ||
 		normalizedPath.startsWith('/node_modules/') ||
 		normalizedPath.startsWith('/.svelte-kit/') ||
+		normalizedPath.startsWith('/__vite_') ||
+		normalizedPath === '/__open-in-editor' ||
 		/(?:^|\/)__data\.json$/i.test(normalizedPath) ||
 		url.searchParams.has('x-sveltekit-invalidated')
 	) {
 		return false;
 	}
-	return !/\.(?:avif|css|gif|ico|jpe?g|js|json|map|mjs|pdf|png|svg|txt|webp|woff2?|xml)$/i.test(
+	return !/\.(?:avif|css|gif|ico|jpe?g|js|json|map|md|mjs|pdf|png|svg|txt|webp|woff2?|xml|ts|tsx|jsx|svelte|vue|wasm|webmanifest)$/i.test(
 		normalizedPath
 	);
+}
+
+function isNoindexVariant(url: URL): boolean {
+	return url.searchParams.has('__wd_pane') || url.searchParams.get('compare') === '1';
 }
 
 function isNightAssetRequest(pathname: string, normalizedPath: string | null): boolean {
@@ -517,6 +552,7 @@ function createMiddleware(
 		const pathname = rawPathname(req);
 		const route = normalizePathname(pathname);
 		const isAssetRequest = isNightAssetRequest(pathname, route);
+		if (url && isNoindexVariant(url)) res.setHeader('X-Robots-Tag', 'noindex, follow');
 
 		if (isAssetRequest) {
 			if (req.method !== 'GET' && req.method !== 'HEAD') {
@@ -571,22 +607,42 @@ function createMiddleware(
 		if (!url) return next();
 		applyPageCacheHeaders(res as PreviewResponse);
 
+		if (route) {
+			const clean = route.replace(/\.html$/, '');
+			const canonical = clean === '/index' ? '/' : clean;
+			if (canonical !== pathname && (dayRoutes.has(canonical) || nightPages.has(canonical))) {
+				sendRedirect(res, redirectLocation(url, canonical), 301);
+				return;
+			}
+		}
 		const paneView = validView(url.searchParams.get('__wd_pane'));
 		if (paneView) {
 			sendPaneDocument(req, res, paneView, url, route, dayPages, dayRoutes, nightPages, viteCanServeDay, next);
 			return;
 		}
-		sendShell(req, res, url, route, dayRoutes, dayPages, nightPages);
-	};
-}
+		if (url.searchParams.get('compare') === '1') {
+			sendShell(req, res, url, route, dayRoutes, dayPages, nightPages);
+			return;
+		}
+		if (!route) {
+			sendNotFound(req, res);
+			return;
+		}
 
-function applyPreviewRobotsHeader(
-	_req: IncomingMessage,
-	res: ServerResponse,
-	next: Connect.NextFunction
-): void {
-	res.setHeader('X-Robots-Tag', 'noindex, follow');
-	next();
+		const daySource = readSnapshot(daySiteRoot, dayPages.get(route));
+		if (daySource !== null) {
+			sendHtml(req, res, primaryDocumentMarkup(daySource, url, 'day'));
+			return;
+		}
+		if (viteCanServeDay && dayRoutes.has(route)) return next();
+
+		const nightSource = readSnapshot(nightSiteRoot, nightPages.get(route));
+		if (nightSource !== null) {
+			sendHtml(req, res, primaryDocumentMarkup(nightSource, url, 'night'));
+			return;
+		}
+		sendNotFound(req, res);
+	};
 }
 
 export function nightPreviewPlugin(): Plugin {
@@ -604,11 +660,9 @@ export function nightPreviewPlugin(): Plugin {
 		name: 'webdeploy-night-preview-routing',
 		enforce: 'pre',
 		configureServer(server) {
-			server.middlewares.use(applyPreviewRobotsHeader);
 			server.middlewares.use(middleware);
 		},
 		configurePreviewServer(server) {
-			server.middlewares.use(applyPreviewRobotsHeader);
 			server.middlewares.use(previewMiddleware);
 		}
 	};

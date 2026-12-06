@@ -21,7 +21,7 @@ local Leaflet with OpenStreetMap tiles.
 
 ## Review the light and dark designs
 
-The `themes/` workspace serves both designs together at a single page URL. A fresh visit opens in the light design. Drag the divider from the right edge, click its handle for a half-and-half comparison, or focus it and use the arrow keys. Both pages stay interactive while you compare them.
+The `themes/` workspace serves the light design directly at each page URL, with the dark design on routes available only in that theme. Search engines and visitors without JavaScript receive the page heading, copy and links in the HTML. Select **Compare themes** to open both designs side by side. Drag the divider or use its arrow keys to adjust the split. The comparison and its individual panes send a `noindex` directive.
 
 Run these commands from the repository root.
 
@@ -32,9 +32,9 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4389
 ```
 
-Open [the comparison](http://127.0.0.1:4389/). For live edits to the light SvelteKit application, run `npm run dev`. The review build prepares the dark pages from the vanilla sources with the design changes in `themes/night/`. Run `npm run check` for TypeScript and Svelte diagnostics. The browser suite runs with `npm run test:e2e` after a build and installation of the configured Playwright browsers.
+Open [the local site](http://127.0.0.1:4389/) or [the theme comparison](http://127.0.0.1:4389/?compare=1). For live edits to the light SvelteKit application, run `npm run dev`. The review build prepares the dark pages from the vanilla sources with the design changes in `themes/night/`. Run `npm run check` for TypeScript and Svelte diagnostics. The browser suite runs with `npm run test:e2e` after a build and installation of the configured Playwright browsers.
 
-The comparison router runs in Vite. Publishing the light build directory alone does not serve the two-pane site. The current production image and its nginx checks continue to use the vanilla build below.
+The theme server uses Vite to serve the light build, the dark-only pages and the comparison. Deployments of this workspace need that routing and both builds to serve every URL in its sitemap. The production nginx image uses the vanilla build below.
 
 ## Build and preview
 

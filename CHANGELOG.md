@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-06
+
+### Fixed
+
+- Serve a complete theme page at each canonical URL so visitors and search engines can read its content directly. The optional comparison and its panes remain available for review and are excluded from indexing.
+
 ## [2.1.0] - 2026-12-06
 
 ### Added

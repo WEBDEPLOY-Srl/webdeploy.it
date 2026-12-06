@@ -8,6 +8,7 @@
 	import CookieConsent from '$lib/components/CookieConsent.svelte';
 	import { onMount, tick } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
+	import { page } from '$app/state';
 	import { browser } from '$app/env';
 
 	import { locale } from '$lib/stores/locale.svelte';
@@ -17,6 +18,11 @@
 	import { logI18n, logAnalytics } from '$lib/utils/logger';
 
 	let { children } = $props();
+	let compareHref = $derived.by(() => {
+		const url = new URL(page.url.href);
+		url.searchParams.set('compare', '1');
+		return `${url.pathname}${url.search}${url.hash}`;
+	});
 
 	// Update html lang attribute when locale changes
 	$effect(() => {
@@ -92,6 +98,7 @@
 
 <svelte:head>
 	<link rel="icon" type="image/png" href="/wd-wordmark.png" />
+	<link rel="stylesheet" href="/compare-entry.css" />
 
 	<!-- Preload critical fonts for faster LCP (self-hosted) -->
 	<link
@@ -125,7 +132,6 @@
 			"addressCountry": "IT"
 		},
 		"email": "info@webdeploy.it",
-		"serviceType": ["DevOps", "Linux Migration", "Managed Infrastructure", "Interactive Kiosk"],
 		"areaServed": {
 			"@type": "Country",
 			"name": "Italy"
@@ -136,6 +142,7 @@
 
 <div class="site-shell home-preview min-h-screen relative selection:bg-secondary selection:text-white">
 	<a href="#main-content" class="skip-link">{t('common.skipToContent')}</a>
+	<a class="wd-open-comparison" data-sveltekit-reload href={compareHref}>Compare themes</a>
 	<CrtEffects />
 	<HomeNavigation />
 	<main id="main-content" class="flex flex-col w-full relative z-10" tabindex="-1">

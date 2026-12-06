@@ -6,7 +6,8 @@
   const night = document.querySelector('#wd-night');
   const frames = [day, night];
   const divider = stage.querySelector('wd-live-divider');
-  let position = 100;
+  const comparisonMode = new URL(location.href).searchParams.get('compare') === '1';
+  let position = 50;
   let scrollJob = 0;
   let routeGeneration = 0;
   const attached = new WeakSet();
@@ -25,7 +26,22 @@
     for (const key of ['compare','__wd_pane','__wd_view','__wd_frame','__wd_until']) url.searchParams.delete(key);
     return url;
   };
+  const withMode = href => {
+    const url = clean(href);
+    if (comparisonMode) url.searchParams.set('compare','1');
+    return url;
+  };
   let address = clean(location.href);
+  const exitLink = document.createElement('a');
+  exitLink.className = 'wd-exit-comparison';
+  exitLink.href = address.pathname + address.search + address.hash;
+  exitLink.textContent = 'Exit comparison';
+  stage.append(exitLink);
+
+  function updateExitLink(href) {
+    const url = clean(href);
+    exitLink.href = url.pathname + url.search + url.hash;
+  }
 
   function setPosition(value) {
     if (!Number.isFinite(value)) return;
@@ -108,7 +124,7 @@
     d.defaultView.addEventListener('scroll',()=>scrollChanged(frame),{passive:true});
     if(!frames.every(f=>ready.get(f)===documentOf(f)))return;
     // A dark-only route falls back to the homepage in the light pane.
-    if (position === 100 && address.pathname !== '/' &&
+    if (address.pathname !== '/' &&
         day.contentWindow.location.pathname === '/' && night.contentWindow.location.pathname === address.pathname) {
       setPosition(0);
     }
@@ -130,6 +146,7 @@
     if(next.origin!==location.origin)return;
     const old=address;
     address=next;
+    updateExitLink(next);
     if(old.pathname===next.pathname && old.search===next.search) {
       const f=source || (position>=50 ? day : night);
       if (followAnchor(f,next.hash)) {
@@ -157,9 +174,10 @@
       if(!source||!visible(source))return;
       const next=clean(href);
       if(next.origin!==location.origin)return;
-      if(next.href!==location.href){
-        history.replaceState({...history.state,wdSplit:position},'',location.href);
-        history.pushState({wdSplit:position},'',next.href);
+      const outerNext=withMode(next);
+      if(outerNext.href!==location.href){
+        history.replaceState({...history.state,wdSplit:position},'',withMode(address).href);
+        history.pushState({wdSplit:position},'',outerNext.href);
       }
       visit(next,source);
     }
@@ -168,8 +186,8 @@
     frame.addEventListener('load',()=>attach(frame));
     attach(frame);
   }
-  history.replaceState({...history.state,wdSplit:100},'',address.href);
-  setPosition(100);
+  history.replaceState({...history.state,wdSplit:position},'',withMode(address).href);
+  setPosition(position);
   window.addEventListener('popstate',event=>{
     if(Number.isFinite(event.state?.wdSplit))setPosition(event.state.wdSplit);
     visit(clean(location.href));
