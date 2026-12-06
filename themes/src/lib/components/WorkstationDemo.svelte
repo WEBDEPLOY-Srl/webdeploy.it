@@ -1,5 +1,8 @@
 <script lang="ts">
 	import { t } from '$lib/i18n';
+	import workstationPreview from '../../../../src/static/images/workstation-screen-preview.webp?url';
+
+	let { priority = false }: { priority?: boolean } = $props();
 
 	type App = 'files' | 'browser' | 'office';
 	type Point = [number, number];
@@ -53,12 +56,14 @@
 	let notice = $state(false);
 	let clock = $state('');
 	let scale = $state(0);
+	let hydrated = $state(false);
 	let device: HTMLDivElement;
 
 	const reduceMotion = () =>
 		typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	$effect(() => {
+		hydrated = true;
 		const tick = () => {
 			clock = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 		};
@@ -132,6 +137,17 @@
 
 <div class="ws-demo" role="group" aria-label={t('services.linux.testMachine.demo.label')}>
 	<div class="ws-demo__device" bind:this={device} style="aspect-ratio: {FRAME_W} / {FRAME_H}">
+		<img
+			class="ws-demo__preview"
+			class:ws-demo__preview--hidden={scale > 0}
+			src={workstationPreview}
+			width="800"
+			height="1016"
+			alt=""
+			loading={priority ? 'eager' : 'lazy'}
+			fetchpriority={priority ? 'high' : undefined}
+			decoding="async"
+		/>
 		<div class="ws-demo__stage" style="transform: scale({scale}); visibility: {scale ? 'visible' : 'hidden'}">
 			{#each screens as s (s.key)}
 				<div
@@ -251,16 +267,17 @@
 			class="ws-demo__frame"
 			src="/images/linux-workstation-frame-800.webp"
 			srcset="/images/linux-workstation-frame-800.webp 800w, /images/linux-workstation-frame.webp 1113w"
-			sizes="min(34rem, 100vw)"
+			sizes={priority ? 'min(27rem, 100vw)' : 'min(34rem, 100vw)'}
 			alt={t('services.linux.testMachine.imageAlt')}
 			width={FRAME_W}
 			height={FRAME_H}
-			loading="lazy"
+			loading={priority ? 'eager' : 'lazy'}
+			fetchpriority={priority ? 'high' : undefined}
 			decoding="async"
 		/>
 	</div>
 
-	<div class="ws-demo__controls" role="group" aria-label={t('services.linux.testMachine.demo.controls')}>
+	<div class="ws-demo__controls" role="group" aria-label={t('services.linux.testMachine.demo.controls')} hidden={!hydrated}>
 		{#each apps as a (a.app)}
 			<button type="button" aria-pressed={selected === a.app} onclick={() => open(a.app)}>
 				{t(`services.linux.testMachine.demo.${a.app}`)}
@@ -283,6 +300,18 @@
 	.ws-demo__device {
 		position: relative;
 		width: 100%;
+	}
+
+	.ws-demo__preview {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+	}
+
+	.ws-demo__preview--hidden {
+		visibility: hidden;
 	}
 
 	.ws-demo__frame {

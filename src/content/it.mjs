@@ -115,41 +115,53 @@ export const it = {
 				'Come WEBDEPLOY porta le postazioni da Windows a Linux: elenchi di software e dispositivi concordati con te, test concordati, una postazione di prova, poi gestione inWD.',
 			imageAlt:
 				'Emblema inWD Host gestito: un rack di tre server con spie di stato, ricoperto di foglie e vegetazione',
-			subtitle: 'Da Windows a Linux, verificato prima che qualcuno cambi',
+			heroHeadline: 'Passa a Linux. Parti da una postazione.',
+			subtitle: 'Verifica una giornata reale su una postazione Linux prima che cambi il team.',
 			description:
-				'Una migrazione funziona solo se tutto ciò che il tuo team usa funziona ancora il giorno del passaggio. Per questo, prima di cambiare qualsiasi macchina, concordiamo con te cosa deve funzionare e come lo verificheremo.',
+				'Raccogliamo software, account e dispositivi da cui dipende il tuo team, concordiamo come testarli e li proviamo su una postazione pilota prima del passaggio.',
+			pilotCta: 'Scrivici per una postazione pilota',
+			seeChecks: 'Vedi cosa testiamo',
+			emailSubject: 'Postazione%20pilota%20Linux',
 			inventory: {
-				title: 'Ogni programma e ogni dispositivo, in elenco',
-				subtitle: 'Niente da scoprire dopo',
-				body: 'Insieme a te scriviamo due elenchi: una distinta del software (SBoM) con ogni programma usato dal tuo team, e una distinta delle periferiche come stampanti, scanner, etichettatrici, lettori di tessere e tavolette di firma. Per ogni voce troviamo la versione Linux, un sostituto o un modo per continuare a usarla.',
-				examplesLabel: 'Voci di esempio',
+				title: 'Attività da verificare sulla postazione pilota',
+				subtitle: 'Ogni attività quotidiana diventa una verifica con un risultato visibile',
+				body: 'Elenchiamo il software e le periferiche che il tuo team usa, poi concordiamo il criterio di superamento per ciascuno. Se manca una versione Linux, troviamo un sostituto o un modo per continuare a usarla.',
+				examplesLabel: 'Esempi di esito positivo',
 				examples: [
-					{ item: "Documenti d'ufficio", result: 'LibreOffice, provato sui tuoi file' },
-					{ item: 'Posta e calendario', result: 'Thunderbird, con i tuoi account' },
-					{ item: 'Applicazioni web', result: 'Firefox, ogni accesso verificato' },
-					{ item: 'Etichettatrice', result: 'Driver Linux, etichette di prova stampate' },
-					{ item: 'Lettore di tessere', result: 'Provato con i servizi che lo usano' }
+					{ item: 'File e modelli d’ufficio', result: "Aprire in LibreOffice i file e i modelli dell'anno scorso." },
+					{ item: 'Posta e calendario', result: 'Accedere agli account esistenti con Thunderbird.' },
+					{ item: 'Applicazioni web', result: 'Accedere ai servizi web usati dal team ogni giorno.' },
+					{ item: 'Stampa', result: 'Stampare una fattura e un’etichetta di prova sulle stampanti del team.' },
+					{ item: 'Scansione', result: 'Salvare una scansione di prova nella cartella condivisa.' },
+					{ item: 'Lettori di tessere e tavolette di firma', result: 'Testare ogni dispositivo con il servizio che lo usa.' }
 				],
-				examplesNote: 'I tuoi elenchi li scriviamo con te, voce per voce.'
+				examplesNote: 'L’elenco e i criteri di superamento si definiscono con te.'
 			},
 			testing: {
-				title: 'Test concordati con te',
-				subtitle: 'Pronto vuol dire test superato',
-				body: 'Per ogni voce dei due elenchi definiamo con te il test da superare. Una voce è pronta quando il suo test è superato, non quando lo diciamo noi.',
-				points: [
-					'Stampare una fattura vera sulla tua stampante',
-					'Scansionare nella cartella condivisa',
-					"Aprire i file e i modelli dell'anno scorso",
-					'Accedere ai servizi web che usi ogni giorno'
+				title: 'Un percorso di verifica prima del passaggio',
+				subtitle: 'Pronto significa che il test concordato è superato',
+				body: 'Rivedi i risultati con le persone che useranno Linux. Per ciò che non supera il test, concordate una versione Linux, un sostituto o un modo praticabile per continuare a usarlo.',
+				steps: [
+					{ title: 'Elenca il lavoro', body: 'Programmi, account, file e dispositivi collegati.' },
+					{ title: 'Concorda ogni test', body: 'Scrivi il risultato che dimostra che una voce funziona.' },
+					{ title: 'Prova una postazione', body: 'Svolgi quelle attività con una persona del team.' },
+					{ title: 'Rivedi i risultati', body: 'Decidi cosa è pronto e cosa richiede un’alternativa.' }
 				]
 			},
 			testMachine: {
-				title: 'Una postazione da provare prima',
-				subtitle: 'I problemi li trova una persona, non tutti',
-				body: 'Prima del passaggio ricevi una postazione Linux su cui lavorare. Chi la usa, per quanto tempo e per quali attività lo concordiamo con te, così chi userà Linux ogni giorno trova i problemi prima che tutti cambino.',
+				title: 'Una postazione prima del passaggio del team',
+				subtitle: 'Il test si definisce con le persone che useranno Linux',
+				body: 'Prima del passaggio generale, prepariamo una postazione Linux per il test. Concordiamo con te chi la usa, per quanto tempo e quali attività svolge, così chi userà Linux ogni giorno può trovare i problemi in anticipo.',
+				planLabel: 'Cosa comprende il test pilota',
+				plan: [
+					{ item: 'Chi la prova', result: 'Le persone che useranno Linux ogni giorno' },
+					{ item: 'Per quanto tempo', result: 'Si concorda con il team in base ai test' },
+					{ item: 'Quali attività', result: 'Il lavoro quotidiano e i dispositivi elencati' }
+				],
 				demo: {
 					label: 'Demo interattiva di una postazione KDE Plasma',
 					controls: 'Prova la postazione',
+					note: 'Anteprima illustrativa: finestre e coda di stampa sono simulate. La postazione pilota viene configurata per le attività e i dispositivi reali del tuo team.',
 					files: 'Apri i file',
 					browser: 'Apri il browser',
 					office: 'Scrivi un documento',
@@ -173,19 +185,50 @@ export const it = {
 				link: 'Scopri inWD',
 				imageAlt:
 					'Emblema inWD Tronco / Rack: un tronco spezzato con tre unità rack, rametti con foglie alle radici'
-			}
+			},
+			contactTitle: 'Stai pianificando un test con Linux?',
+			contactBody: 'Scrivici quali programmi, account e dispositivi vuoi verificare su una postazione pilota.'
 		},
 		backup: {
 			title: 'Backup cifrati',
+			promiseTitle: 'Recupera una versione precedente',
+			promiseSubtitle: 'Backup cifrati, ripristinati e verificati ogni mese',
 			metaDescription:
 				'Backup cifrati con BorgBackup inclusi in inWD: cifrati prima di lasciare le tue macchine, open source, accessi decisi da te e un ripristino verificato ogni mese.',
 			subtitle: 'Parte di inWD',
 			description:
-				'Backup che lasciano i dati della tua azienda nelle tue mani: cifrati sulle tue macchine, conservati dove solo tu puoi leggerli e ripristinati regolarmente, così sai che funzionano.',
+				'BorgBackup cifra i dati sul tuo server prima che lascino la macchina. Decidi tu chi può leggere un backup o avviare un ripristino.',
+			detailsLabel: 'Backup cifrati, software open source, accessi concordati e ripristini mensili',
+			emailSubject: 'Backup%20cifrati%20e%20ripristino',
+			heroImageAlt: 'Illustrazione di uno schedario aperto e di una fattura recuperata con un segno di spunta',
 			imageAlt: 'Logo di BorgBackup',
 			imageCredit:
 				'Logo BorgBackup © The Borg Collective, licenza BSD 3-Clause, ricolorato da WEBDEPLOY™. WEBDEPLOY™ non è affiliata né approvata dal progetto BorgBackup.',
 			licenceLink: 'Licenza',
+			walkthrough: {
+				title: 'Esempio: recupera una fattura precedente',
+				steps: {
+					archive: {
+						title: 'Trova la copia precedente',
+						body: 'La copia precedente si trova in un archivio BorgBackup, cifrata prima che i dati lascino la tua macchina.'
+					},
+					restore: {
+						title: 'Ripristina la fattura',
+						body: "Una copia precedente viene ripristinata dall'archivio BorgBackup."
+					},
+					check: {
+						title: 'Apri e controlla il file',
+						body: 'Controlliamo il risultato del ripristino.'
+					}
+				}
+			},
+			cta: {
+				email: 'Parliamo dei backup',
+				example: 'Vedi l’esempio di ripristino',
+				closingTitle: 'Vuoi proteggere i dati della tua attività?',
+				closingBody:
+					'Raccontaci cosa vuoi proteggere. Ti spieghiamo come i backup cifrati e le verifiche mensili dei ripristini si integrano con inWD.'
+			},
 			sections: {
 				encrypted: {
 					title: 'Cifrati prima di lasciare le tue macchine',
@@ -203,9 +246,9 @@ export const it = {
 					body: 'Chi può leggere i tuoi backup e chi può avviare un ripristino lo decidiamo con te, lo mettiamo per iscritto e lo verifichiamo.'
 				},
 				restore: {
-					title: 'Un ripristino verificato ogni mese',
-					subtitle: 'Un backup conta quando si ripristina',
-					body: 'Ogni mese ripristiniamo dai tuoi backup e controlliamo il risultato, così sai che funzionano prima del giorno in cui ti servono.'
+					title: 'Un backup conta quando si ripristina',
+					subtitle: 'Controlliamo il risultato',
+					body: 'Ripristiniamo dai tuoi backup e controlliamo il risultato, così sai che funzionano prima del giorno in cui ti servono.'
 				}
 			},
 			inwd: {

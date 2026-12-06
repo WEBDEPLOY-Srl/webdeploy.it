@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-06
+
+### Changed
+
+- Redesign the encrypted backup and Linux workstation migration pages around a monthly restore and a one-workstation pilot. Both pages include a service-specific enquiry link in the light and dark designs.
+
 ## [2.1.1] - 2026-12-06
 
 ### Fixed

@@ -1,12 +1,19 @@
 <script lang="ts">
 	import { t, tObj } from '$lib/i18n';
 	import '$lib/service-editorial.css';
+	import '$lib/linux-workstations.css';
 	import Seo from '$lib/components/Seo.svelte';
-	import ContactBand from '$lib/components/ContactBand.svelte';
 	import WorkstationDemo from '$lib/components/WorkstationDemo.svelte';
+	import workstationPreview from '../../../../../src/static/images/workstation-screen-preview.webp?url';
 
 	type Example = { item: string; result: string };
+	type Step = { title: string; body: string };
+	type PilotDetail = { item: string; result: string };
 </script>
+
+<svelte:head>
+	<link rel="preload" as="image" href={workstationPreview} fetchpriority="high" />
+</svelte:head>
 
 <Seo
 	title={t('services.linux.title')}
@@ -24,34 +31,40 @@
 />
 
 <div class="services-page service-editorial service-detail service-detail--linux">
-	<section class="home-service home-service--art-right linux-intro" aria-labelledby="linux-title">
-		<div class="page-container home-service__layout">
-			<div class="home-service__copy">
+	<section class="home-service linux-intro" aria-labelledby="linux-title">
+		<div class="page-container home-service__layout linux-intro__layout">
+			<div class="home-service__copy linux-intro__copy">
 				<a href="/services" class="back-link">
 					<span aria-hidden="true">←</span>
 					{t('services.allServices')}
 				</a>
-				<h1 id="linux-title" class="section-title">{t('services.linux.title')}</h1>
+				<h1 id="linux-title" class="section-title">{t('services.linux.heroHeadline')}</h1>
 				<p class="home-service__subtitle linux-intro__subtitle">{t('services.linux.subtitle')}</p>
 				<p class="section-lead">{t('services.linux.description')}</p>
-			</div>
-			<figure class="home-service__art">
-				<div class="design-art-stage design-art-stage--linux">
-					<img
-						src="/design-art/linux.webp"
-						alt=""
-						width="700"
-						height="700"
-						fetchpriority="high"
-						decoding="async"
-					/>
+				<div class="linux-intro__actions">
+					<a
+						href={`mailto:info@webdeploy.it?subject=${t('services.linux.emailSubject')}`}
+						class="linux-action linux-action--primary"
+					>
+						{t('services.linux.pilotCta')}
+					</a>
+					<a href="#linux-inventory" class="linux-action linux-action--text">
+						{t('services.linux.seeChecks')}
+					</a>
 				</div>
+			</div>
+			<figure class="home-service__art linux-intro__art">
+				<WorkstationDemo priority />
+				<figcaption class="linux-demo-caption">
+					<p>{t('services.linux.testMachine.demo.note')}</p>
+					<p class="home-service__credit">{t('services.linux.testMachine.imageCaption')}</p>
+				</figcaption>
 			</figure>
 		</div>
 	</section>
 
-	<section class="home-service home-service--art-left" aria-labelledby="linux-inventory">
-		<div class="page-container home-service__layout">
+	<section class="home-service linux-checks" aria-labelledby="linux-inventory">
+		<div class="page-container home-service__layout linux-checks__layout">
 			<div class="home-service__copy">
 				<h2 id="linux-inventory">{t('services.linux.inventory.title')}</h2>
 				<p class="home-service__subtitle">{t('services.linux.inventory.subtitle')}</p>
@@ -74,34 +87,41 @@
 
 	<section class="home-section linux-band" aria-labelledby="linux-testing">
 		<div class="page-container linux-band__layout">
-			<div>
+			<div class="linux-band__intro">
 				<h2 id="linux-testing" class="section-title">{t('services.linux.testing.title')}</h2>
 				<p class="home-service__subtitle">{t('services.linux.testing.subtitle')}</p>
 				<p class="section-lead">{t('services.linux.testing.body')}</p>
 			</div>
-			<ul class="section-points">
-				{#each tObj<string[]>('services.linux.testing.points') ?? [] as point}
-					<li>{point}</li>
+			<ol class="linux-steps">
+				{#each tObj<Step[]>('services.linux.testing.steps') ?? [] as step (step.title)}
+					<li>
+						<h3>{step.title}</h3>
+						<p>{step.body}</p>
+					</li>
 				{/each}
-			</ul>
+			</ol>
 		</div>
 	</section>
 
-	<section class="home-service home-service--art-right" aria-labelledby="linux-test-machine">
-		<div class="page-container home-service__layout">
+	<section class="home-service linux-pilot" aria-labelledby="linux-test-machine">
+		<div class="page-container linux-pilot__layout">
 			<div class="home-service__copy">
 				<h2 id="linux-test-machine">{t('services.linux.testMachine.title')}</h2>
 				<p class="home-service__subtitle">{t('services.linux.testMachine.subtitle')}</p>
 				<p class="section-lead">{t('services.linux.testMachine.body')}</p>
 			</div>
-			<figure class="home-service__art">
-				<WorkstationDemo />
-				<figcaption class="home-service__credit">{t('services.linux.testMachine.imageCaption')}</figcaption>
-			</figure>
+			<dl class="linux-pilot__details" aria-label={t('services.linux.testMachine.planLabel')}>
+				{#each tObj<PilotDetail[]>('services.linux.testMachine.plan') ?? [] as detail (detail.item)}
+					<div>
+						<dt>{detail.item}</dt>
+						<dd>{detail.result}</dd>
+					</div>
+				{/each}
+			</dl>
 		</div>
 	</section>
 
-	<section class="home-service home-service--art-left" aria-labelledby="linux-support">
+	<section class="home-service home-service--art-left linux-support" aria-labelledby="linux-support">
 		<div class="page-container home-service__layout">
 			<div class="home-service__copy">
 				<h2 id="linux-support">{t('services.linux.support.title')}</h2>
@@ -125,5 +145,18 @@
 		</div>
 	</section>
 
-	<ContactBand />
+	<section class="linux-contact" aria-labelledby="linux-contact-title">
+		<div class="page-container linux-contact__layout">
+			<div>
+				<h2 id="linux-contact-title">{t('services.linux.contactTitle')}</h2>
+				<p>{t('services.linux.contactBody')}</p>
+			</div>
+			<a
+				href={`mailto:info@webdeploy.it?subject=${t('services.linux.emailSubject')}`}
+				class="linux-action linux-action--primary"
+			>
+				{t('services.linux.pilotCta')}
+			</a>
+		</div>
+	</section>
 </div>
