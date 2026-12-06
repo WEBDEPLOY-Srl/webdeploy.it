@@ -7,8 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-06
+
 ### Added
+
 - Add a review build with the light inWD and dark WEBDEPLOY designs, a draggable comparison on every page, and the animated workshop homepage.
+- Include the pinned Lighthouse runner manifests so contributors can reproduce the manual audit from a checkout.
+
+### Fixed
+
+- Redirect generated HTML filenames to their canonical URLs and return HTTP 404 for direct requests to the error page.
+- Keep the theme comparison and both panes out of search results when served by the review server.
+- Correct the organization and service metadata and remove the repeated brand name from the newsletter signup title.
+- Document the browser libraries used by the theme comparison and clarify the contributor preview instructions.
 
 ## [2.0.8] - 2026-11-26
 

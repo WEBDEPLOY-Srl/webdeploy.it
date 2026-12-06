@@ -145,11 +145,18 @@ strict results for each. This is a manual release check on the production image.
 Woodpecker pipeline continues to verify building, licensing, types, dependencies and real browsers.
 
 The CLI is pinned to Lighthouse 13.6.0 in an external npm project. Its `package.json` and
-`package-lock.json` are stored in `~/work/webdeploy-oss/lighthouse/runner/`. Install it with
-`npm ci --prefix "$HOME/work/webdeploy-oss/lighthouse/runner" --ignore-scripts`. For a new
-workstation, copy those two records from the verified runner first. The archived runner lock
-has SHA-256 `6a0c4d525a5b555e08ea814a10413f0de3aa962178faf913b9f595bdd61fd67b`. The website's
-npm lock remains independent.
+`package-lock.json` are committed in `tooling/lighthouse/runner/`; the lock has SHA-256
+`b3fd409c9a29dbcb0a64f048071fe0e6e97fba318ebc871325ac547339587257`. Run these commands from the repository root to install or refresh the external runner.
+
+```sh
+quality_dir="$HOME/work/webdeploy-oss/lighthouse"
+mkdir -p "$quality_dir/runner"
+cp tooling/lighthouse/runner/package.json tooling/lighthouse/runner/package-lock.json "$quality_dir/runner/"
+npm ci --prefix "$quality_dir/runner" --ignore-scripts
+```
+
+Keep the runner installation and reports outside the repository. The website's npm lock remains
+independent.
 
 Use Chrome for Testing 157.0.8103.78, the full-browser revision declared by the runner's
 locked Puppeteer 25.18.1. The initial Playwright Chromium 159.0.8154.6 pairing intermittently

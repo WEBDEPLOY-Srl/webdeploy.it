@@ -23,7 +23,7 @@ local Leaflet with OpenStreetMap tiles.
 
 The `themes/` workspace serves both designs together at a single page URL. A fresh visit opens in the light design. Drag the divider from the right edge, click its handle for a half-and-half comparison, or focus it and use the arrow keys. Both pages stay interactive while you compare them.
 
-From a checkout of `develop`:
+Run these commands from the repository root.
 
 ```sh
 cd themes

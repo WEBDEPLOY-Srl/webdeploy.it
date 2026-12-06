@@ -94,8 +94,8 @@ async function gather(budget, initial) {
 	const runner = external(await realpath(values.runner ?? join(output, 'runner')));
 	const lockBytes = await readFile(join(runner, 'package-lock.json'));
 	const lockSha256 = createHash('sha256').update(lockBytes).digest('hex');
-	if (lockSha256 !== '6a0c4d525a5b555e08ea814a10413f0de3aa962178faf913b9f595bdd61fd67b')
-		throw new Error('The external Lighthouse lockfile differs from the documented runner');
+	if (lockSha256 !== 'b3fd409c9a29dbcb0a64f048071fe0e6e97fba318ebc871325ac547339587257')
+		throw new Error('The external Lighthouse lockfile differs from tooling/lighthouse/runner/package-lock.json');
 	const lock = JSON.parse(lockBytes.toString());
 	const pkg = JSON.parse(await readFile(join(runner, 'node_modules/lighthouse/package.json'), 'utf8'));
 	if (lock.packages?.['node_modules/lighthouse']?.version !== version || lock.packages?.['']?.dependencies?.lighthouse !== version || pkg.version !== version)

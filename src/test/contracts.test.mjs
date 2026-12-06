@@ -8,7 +8,7 @@ import { en } from '../content/en.mjs';
 import { it } from '../content/it.mjs';
 import { pages } from '../data/pages.mjs';
 import { site } from '../data/site.mjs';
-import { jsonLd, organization, publisher } from '../build-tools/schema.mjs';
+import { jsonLd, organization, pageSchema, publisher } from '../build-tools/schema.mjs';
 import { render } from '../build-tools/template.mjs';
 
 test('nginx sets one static policy for the public tracker and signup configuration', async () => {
@@ -66,6 +66,7 @@ test('footer actions and routes resolve against both dictionaries', async () => 
 test('organization, support and publisher data remain safe in an HTML data block', () => {
 	const org = organization(site);
 	assert.equal(org.name, site.legalName);
+	assert.equal('serviceType' in org, false);
 	assert.deepEqual(org.contactPoint, [
 		{
 			'@type': 'ContactPoint',
@@ -77,6 +78,13 @@ test('organization, support and publisher data remain safe in an HTML data block
 		{ '@type': 'ContactPoint', contactType: 'human resources', email: site.contact.careersEmail }
 	]);
 	assert.equal(publisher(site).url, site.url);
+	const servicePage = pages.find((page) => page.kind === 'service');
+	assert.ok(servicePage?.serviceType);
+	const serviceSchema = pageSchema(servicePage, site, 'Service title', 'Service description');
+	const service = JSON.parse(
+		serviceSchema.slice(serviceSchema.indexOf('>') + 1, serviceSchema.lastIndexOf('<'))
+	);
+	assert.equal(service.serviceType, servicePage.serviceType);
 	const text = '</script><!--\u2028\u2029';
 	const block = jsonLd({ text });
 	const encoded = block.slice(block.indexOf('>') + 1, block.lastIndexOf('<'));

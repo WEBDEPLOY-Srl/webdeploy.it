@@ -74,13 +74,15 @@ export function previewServer({ root, upstream }) {
 			const pathname = decodeURIComponent(url.pathname).replace(/\/{2,}/g, '/');
 			const cleanPath = pathname.replace(/\/+$/, '') || '/';
 			const short = cleanPath.replace(/^\/+/, '');
-			if (pathname.endsWith('/') && pathname !== '/') {
-				if (await isFile(within(root, short + '.html'))) {
-					res.writeHead(301, { location: `/${short}${url.search}` });
-					res.end();
-					return;
-				}
-			} else {
+			const alias = /^\/([a-z0-9-]+(?:\/[a-z0-9-]+)*)(?:\.html|\/)$/.exec(pathname);
+			const page = pathname === '/index' ? 'index' : alias?.[1];
+			if (page && page !== '404' && await isFile(within(root, page + '.html'))) {
+				const canonical = page === 'index' ? '/' : '/' + page;
+				res.writeHead(301, { location: canonical + url.search });
+				res.end();
+				return;
+			}
+			if ((!pathname.endsWith('/') || pathname === '/') && short !== '404' && short !== '404.html') {
 				const candidates = short ? [short, short + '.html'] : ['index.html'];
 				for (const name of candidates) {
 					const path = within(root, name);

@@ -60,7 +60,6 @@ export interface SiteFacts {
 		region: string;
 		country: string;
 	};
-	services: readonly string[];
 	areaServed: string;
 	analytics?: { matomo: { url: string; siteId: string }; metaPixelId: string };
 }

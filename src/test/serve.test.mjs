@@ -17,6 +17,7 @@ test('preview canonicalizes existing pages and 404s slashless directories', asyn
 	await mkdir(join(root, 'newsletter'));
 	await writeFile(join(root, 'newsletter', 'confirmed.html'), '<h1>Confirmed</h1>');
 	await mkdir(join(root, 'assets'));
+	await writeFile(join(root, '404.html'), '<h1>Missing</h1>');
 	const server = previewServer({ root });
 	const closed = once(server, 'close');
 	context.after(async () => {
@@ -40,6 +41,19 @@ test('preview canonicalizes existing pages and 404s slashless directories', asyn
 		const duplicate = await fetch(origin + path, { redirect: 'manual' });
 		assert.equal(duplicate.status, 301);
 		assert.equal(duplicate.headers.get('location'), '/contacts');
+	}
+	for (const [path, canonical] of [
+		['/index', '/'], ['/index/', '/'], ['/index.html', '/'],
+		['/newsletter.html', '/newsletter'], ['/newsletter/confirmed.html', '/newsletter/confirmed']
+	]) {
+		const alias = await fetch(origin + path + '?a=1&b=2', { redirect: 'manual' });
+		assert.equal(alias.status, 301);
+		assert.equal(alias.headers.get('location'), canonical + '?a=1&b=2');
+	}
+	for (const path of ['/404', '/404/', '/404.html', '/missing.html']) {
+		const error = await fetch(origin + path, { redirect: 'manual' });
+		assert.equal(error.status, 404);
+		assert.equal(await error.text(), '<h1>Missing</h1>');
 	}
 	assert.equal((await fetch(origin + '/')).status, 200);
 	assert.equal((await fetch(origin + '/assets')).status, 404);

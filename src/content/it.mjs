@@ -762,7 +762,7 @@ export const it = {
 
 	// Iscrizione alla newsletter
 	newsletter: {
-		title: 'Newsletter WEBDEPLOY',
+		title: 'Iscrizione alla newsletter',
 		metaDescription:
 			'Scegli se ricevere via email notizie, avvisi o offerte sui servizi WEBDEPLOY.',
 		heading: 'Sogni la\nnetiquette?',

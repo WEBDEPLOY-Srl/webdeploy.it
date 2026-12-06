@@ -241,3 +241,17 @@ test('the outer kiosk URL includes the campaign share card before either pane ru
 	expect(html).toContain('name="twitter:card" content="summary_large_image"');
 	expect(html).toContain('rel="canonical" href="https://webdeploy.it/totem"');
 });
+
+test('review server excludes comparison pages, individual panes and static resources from indexing', async ({ request }) => {
+	for (const query of ['utm_source=review', '__wd_pane=day', '__wd_pane=night']) {
+		const response = await request.get('/totem?' + query, { headers: { accept: 'text/html' } });
+		expect(response.status()).toBe(200);
+		expect(response.headers()['x-robots-tag']).toBe('noindex, follow');
+		expect(await response.text()).toContain('rel="canonical" href="https://webdeploy.it/totem"');
+	}
+
+	for (const path of ['/', '/index.html', '/robots.txt']) {
+		const response = await request.get(path, { headers: { accept: '*/*' } });
+		expect(response.headers()['x-robots-tag']).toBe('noindex, follow');
+	}
+});

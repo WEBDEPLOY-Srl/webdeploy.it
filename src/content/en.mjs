@@ -758,7 +758,7 @@ export const en = {
 
 	// Newsletter signup
 	newsletter: {
-		title: 'WEBDEPLOY newsletter',
+		title: 'Newsletter signup',
 		metaDescription: 'Choose whether to receive news, notices or offers about WEBDEPLOY services by email.',
 		heading: 'Do you dream\nof netiquette?',
 		intro: 'Security advisories, open source event reports, and whatever else in computing catches my curiosity.\n- zbolo.',

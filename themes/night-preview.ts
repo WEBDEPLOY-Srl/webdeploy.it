@@ -580,6 +580,15 @@ function createMiddleware(
 	};
 }
 
+function applyPreviewRobotsHeader(
+	_req: IncomingMessage,
+	res: ServerResponse,
+	next: Connect.NextFunction
+): void {
+	res.setHeader('X-Robots-Tag', 'noindex, follow');
+	next();
+}
+
 export function nightPreviewPlugin(): Plugin {
 	const nightPages = loadNightPages();
 	const dayPages = availableDayPages();
@@ -595,9 +604,11 @@ export function nightPreviewPlugin(): Plugin {
 		name: 'webdeploy-night-preview-routing',
 		enforce: 'pre',
 		configureServer(server) {
+			server.middlewares.use(applyPreviewRobotsHeader);
 			server.middlewares.use(middleware);
 		},
 		configurePreviewServer(server) {
+			server.middlewares.use(applyPreviewRobotsHeader);
 			server.middlewares.use(previewMiddleware);
 		}
 	};

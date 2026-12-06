@@ -27,10 +27,13 @@ The fonts are subsets in WOFF2 format, served from the site's own host.
 | Library | Licence | Notes |
 |---|---|---|
 | [ALTCHA](https://altcha.org/) 3.6.0 | MIT | The newsletter ships the published minified external custom element, its stylesheet and its SHA worker locally. The included Svelte runtime retains its MIT notice. |
-| [Leaflet](https://leafletjs.com/) 1.9.4, © 2010-2023 Volodymyr Agafonkin, © 2010-2011 CloudMade | BSD-2-Clause | Contact map. Its stylesheet and marker images are bundled. |
-| [Simple Icons](https://simpleicons.org/) 16.38.0 path data | CC0-1.0 (the icon data) | The native site stores selected SVG paths in `src/partials/marks/`; the theme's `ToolTiles.svelte` imports path data from `simple-icons`. Brand marks remain with their owners. |
+| [Leaflet](https://leafletjs.com/) 1.9.4, © 2010-2023 Volodymyr Agafonkin, © 2010-2011 CloudMade | BSD-2-Clause | Contact map in the vanilla site and theme review build. Its stylesheet and marker images are bundled. |
+| [Simple Icons](https://simpleicons.org/) 16.38.0 source data | CC0-1.0 (the icon data) | The vanilla site stores selected paths in `src/partials/marks/`. Brand marks remain with their owners. |
+| `simple-icons` npm package 16.38.0 | CC0-1.0 (the icon data) | The theme review build imports path data from this lockfile-pinned package. Brand marks remain with their owners. |
+| [Svelte](https://svelte.dev/) 5.57.3 and [SvelteKit](https://svelte.dev/docs/kit) 3.5.0 | MIT | The theme review build includes their browser runtime. |
+| [Three.js](https://threejs.org/) 0.187.0 | MIT | The theme review build uses it for the workshop painting. |
 
-The pinned browser distributions, original archive integrity values and file checksums are documented in [the vendor inventory](./src/vendor/README.md).
+The vanilla site’s vendored browser distributions, archive integrity values and file checksums are documented in [the vendor inventory](./src/vendor/README.md).
 
 ## Map data
 
