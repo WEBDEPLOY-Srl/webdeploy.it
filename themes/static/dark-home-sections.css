@@ -120,10 +120,6 @@
   background-size: calc(100% / 32) calc(100% / 32);
 }
 
-.home-service-card--inwd .home-service-card__art img {
-  object-position: center 52%;
-}
-
 .home-service-card__copy {
   display: flex;
   min-height: 13.5rem;

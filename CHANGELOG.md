@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.4] - 2026-12-08
+
+### Changed
+
+- Give the Managed Infrastructure homepage icon the same grid-aligned pixel treatment as the other two services.
+
 ## [2.2.3] - 2026-12-08
 
 ### Changed
