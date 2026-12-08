@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.3] - 2026-12-08
+
+### Fixed
+
+- Keep Lago Santo visible behind the moving leaves and blend the photograph into the homepage with a watercolor-edge mask.
+- Remove the Centro Torri photograph and square decorations from Contacts, and reserve the Oslo bridge photograph for a future news article.
+
 ## [2.5.2] - 2026-12-08
 
 ### Changed

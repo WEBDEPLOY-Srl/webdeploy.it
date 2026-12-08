@@ -11,9 +11,9 @@ export type WorkshopScene = {
 
 export function createWorkshopScene(
 	canvas: HTMLCanvasElement,
-	image: HTMLImageElement,
+	imageAspect: number,
 ): WorkshopScene | null {
-	if (image.naturalWidth <= 0 || image.naturalHeight <= 0) return null;
+	if (!Number.isFinite(imageAspect) || imageAspect <= 0) return null;
 
 	let context: WebGL2RenderingContext | null = null;
 	let renderer: THREE.WebGLRenderer | null = null;
@@ -39,32 +39,22 @@ export function createWorkshopScene(
 	};
 
 	try {
-		context = canvas.getContext('webgl2', { antialias: true, alpha: false });
+		context = canvas.getContext('webgl2', { antialias: true, alpha: true });
 		if (!context) return null;
 
 		const activeRenderer = track(
-			new THREE.WebGLRenderer({ canvas, context, antialias: true, alpha: false }),
+			new THREE.WebGLRenderer({ canvas, context, antialias: true, alpha: true }),
 		);
 		renderer = activeRenderer;
-		activeRenderer.setClearColor(0xffffff, 1);
+		// The HTML image remains the backdrop even if WebGL cannot draw a frame.
+		activeRenderer.setClearColor(0x000000, 0);
 		activeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
 		const scene = new THREE.Scene();
 
-		const texture = track(new THREE.Texture(image));
-		texture.colorSpace = THREE.SRGBColorSpace;
-		texture.minFilter = THREE.LinearFilter;
-		texture.generateMipmaps = false;
-		texture.needsUpdate = true;
-		const textureImage = texture.image as HTMLImageElement;
-		const imageAspect = textureImage.naturalWidth / textureImage.naturalHeight;
 		const camera = new THREE.OrthographicCamera(-imageAspect / 2, imageAspect / 2, 0.5, -0.5, -1, 1);
 
-		const imageGeometry = track(new THREE.PlaneGeometry(imageAspect, 1));
-		const imageMaterial = track(new THREE.MeshBasicMaterial({ map: texture }));
-		scene.add(new THREE.Mesh(imageGeometry, imageMaterial));
-
-		// Loose leaves carried across the room by the wind. Each crosses a whole
+		// Loose leaves carried across the photograph by the wind. Each crosses a whole
 		// number of times per loop, so the last frame equals the first.
 		const position = new Float32Array(LEAVES * 3);
 		const seed = new Float32Array(LEAVES * 4);
@@ -95,7 +85,7 @@ export function createWorkshopScene(
       vec3 q = position;
       q.x = -0.80 + u * 1.60;
       q.y += sin(uPhase * 2.0 + aSeed.y) * 0.035 + sin(uPhase * 3.0 + aSeed.y * 3.0) * 0.010 - u * 0.12;
-      vAlpha = smoothstep(0.0, 0.12, u) * smoothstep(1.0, 0.85, u) * 0.85;
+      vAlpha = smoothstep(0.0, 0.12, u) * (1.0 - smoothstep(0.85, 1.0, u)) * 0.85;
       vSpin = uPhase * 2.0 + aSeed.y;
       vTint = fract(aSeed.x * 7.0);
       gl_PointSize = aSeed.w * 0.026 * uPixelsPerUnit;

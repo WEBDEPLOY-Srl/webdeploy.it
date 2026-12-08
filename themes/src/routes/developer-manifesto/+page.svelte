@@ -17,19 +17,16 @@
 			<div class="manifesto-intro__copy">
 				<h1 id="manifesto-title">{t('manifesto.title')}</h1>
 			</div>
-			<figure class="manifesto-intro__photo">
-				<img
-					src="/images/elvebakken-bru-oslo-900.webp"
-					srcset="/images/elvebakken-bru-oslo-480.webp 480w, /images/elvebakken-bru-oslo-900.webp 900w"
-					sizes="(max-width: 38rem) 24rem, (max-width: 54rem) 42vw, 34rem"
-					alt="A snow-covered footbridge beside a brick building at night."
-					width="900"
-					height="1200"
-					decoding="async"
-					fetchpriority="high"
-				/>
-				<figcaption>Elvebakken bru, Oslo</figcaption>
-			</figure>
+			<img
+				class="manifesto-intro__art"
+				src="/design-art/people.webp"
+				alt=""
+				width="700"
+				height="700"
+				loading="eager"
+				decoding="async"
+				fetchpriority="high"
+			/>
 		</div>
 	</section>
 
@@ -120,23 +117,12 @@
 		text-wrap: balance;
 	}
 
-	.manifesto-intro__photo {
-		width: min(100%, 34rem);
-		margin: 0;
-		justify-self: end;
-	}
-
-	.manifesto-intro__photo img {
+	.manifesto-intro__art {
 		display: block;
-		width: 100%;
-		height: auto;
-	}
-
-	.manifesto-intro__photo figcaption {
-		margin-top: 0.55rem;
-		color: var(--editorial-muted);
-		font-size: 0.78rem;
-		line-height: 1.45;
+		width: min(100%, 34rem);
+		max-height: 29rem;
+		justify-self: end;
+		object-fit: contain;
 	}
 
 	.manifesto-group {
@@ -284,8 +270,8 @@
 			min-height: 0;
 		}
 
-		.manifesto-intro__photo {
-			width: min(100%, 24rem);
+		.manifesto-intro__art {
+			max-height: 22rem;
 		}
 
 		.manifesto-group__layout {
@@ -309,8 +295,9 @@
 			font-size: clamp(3.75rem, 18vw, 5rem);
 		}
 
-		.manifesto-intro__photo {
+		.manifesto-intro__art {
 			width: min(100%, 24rem);
+			max-height: 22rem;
 			justify-self: center;
 		}
 

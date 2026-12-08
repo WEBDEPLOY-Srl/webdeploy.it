@@ -10,7 +10,7 @@
 	<section class="contacts-hero" aria-labelledby="contacts-title">
 		<div class="contacts-wrap contacts-hero__layout">
 			<div class="contacts-hero__copy">
-				<p class="utility-kicker"><span class="pixel-spark" aria-hidden="true"></span>{t('contacts.eyebrow')}</p>
+				<p class="utility-kicker">{t('contacts.eyebrow')}</p>
 				<h1 id="contacts-title">{t('contacts.title')}</h1>
 				<p class="contacts-hero__lead">{t('contacts.lead')}</p>
 			</div>
@@ -24,7 +24,6 @@
 		<div class="contacts-wrap contacts-information__grid">
 			<article class="contacts-entry">
 				<div class="contacts-entry__heading">
-					<span class="contacts-entry__marker" aria-hidden="true"></span>
 					<h2>{t('contacts.business.title')}</h2>
 				</div>
 				<a href="mailto:info@webdeploy.it" class="contacts-email">info@webdeploy.it</a>
@@ -43,7 +42,6 @@
 
 			<article class="contacts-entry contacts-entry--careers">
 				<div class="contacts-entry__heading">
-					<span class="contacts-entry__marker" aria-hidden="true"></span>
 					<h2>{t('contacts.careers.title')}</h2>
 				</div>
 				<a href="mailto:careers@webdeploy.it" class="contacts-email">careers@webdeploy.it</a>
@@ -56,22 +54,9 @@
 	<section class="contacts-location" aria-label={t('contacts.business.location')}>
 		<div class="contacts-wrap contacts-location__heading">
 			<div>
-				<p class="utility-kicker"><span class="pixel-spark" aria-hidden="true"></span>{t('contacts.business.location')}</p>
+				<p class="utility-kicker">{t('contacts.business.location')}</p>
 				<p class="contacts-location__address">{t('contacts.address')}</p>
 			</div>
-			<figure class="contacts-location__photo">
-				<img
-					src="/images/centro-torri-parma-900.webp"
-					srcset="/images/centro-torri-parma-480.webp 480w, /images/centro-torri-parma-900.webp 900w"
-					sizes="(max-width: 48rem) 8rem, 15rem"
-					alt="A silhouetted tree and rooftops against an orange evening sky."
-					width="900"
-					height="1200"
-					loading="lazy"
-					decoding="async"
-				/>
-				<figcaption>Centro Torri, Parma</figcaption>
-			</figure>
 		</div>
 		<div class="contacts-wrap contacts-location__map">
 			<LeafletMap />
@@ -107,17 +92,6 @@
 		font-weight: 400;
 		letter-spacing: 0.04em;
 		line-height: 1.5;
-	}
-
-	.pixel-spark,
-	.contacts-entry__marker {
-		position: relative;
-		display: inline-block;
-		width: 0.7rem;
-		height: 0.7rem;
-		flex: none;
-		background: var(--utility-accent);
-		box-shadow: 0.35rem 0.35rem 0 #d1ad75;
 	}
 
 	.contacts-hero {
@@ -190,12 +164,6 @@
 		align-items: center;
 		gap: 1rem;
 		margin-bottom: 1.25rem;
-	}
-
-	.contacts-entry__marker {
-		width: 0.45rem;
-		height: 0.45rem;
-		box-shadow: 0.25rem 0.25rem 0 #d1ad75;
 	}
 
 	.contacts-entry h2 {
@@ -273,29 +241,10 @@
 	}
 
 	.contacts-location__heading {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(8rem, 15rem);
+		display: flex;
 		justify-content: space-between;
-		align-items: center;
+		align-items: end;
 		padding-bottom: 1.25rem;
-	}
-
-	.contacts-location__photo {
-		width: 100%;
-		margin: 0;
-	}
-
-	.contacts-location__photo img {
-		display: block;
-		width: 100%;
-		height: auto;
-	}
-
-	.contacts-location__photo figcaption {
-		margin-top: 0.45rem;
-		color: var(--utility-muted);
-		font-size: 0.75rem;
-		line-height: 1.45;
 	}
 
 	.contacts-location__heading .utility-kicker {
@@ -332,11 +281,6 @@
 		.contacts-hero__art {
 			width: min(100%, 15rem);
 			margin: 0 0 0 auto;
-		}
-
-		.contacts-location__heading {
-			grid-template-columns: minmax(0, 1fr) 8rem;
-			gap: 1rem;
 		}
 
 		.contacts-information__grid {

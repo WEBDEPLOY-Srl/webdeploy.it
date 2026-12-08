@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: 2026 WEBDEPLOY S.R.L.
 // SPDX-License-Identifier: AGPL-3.0-only
 import { expect, test } from '@playwright/test';
+import sharp from 'sharp';
 
 const baseURL = process.env.THEME_REVIEW_BASE_URL ?? 'http://127.0.0.1:4397';
 const baseOrigin = new URL(baseURL).origin;
@@ -170,6 +171,40 @@ test('reduced motion keeps the daylight hero on its static image', async ({ page
 		day.locator('html').evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
 	).toBe(true);
 	expectNoSubmissions(page);
+});
+
+test('animated leaves preserve the lake photograph underneath', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/');
+	const artwork = page.locator('.opening__painting');
+	const photo = artwork.locator('img');
+	const leaves = artwork.locator('canvas');
+	await photo.evaluate(image => image.decode());
+	await expect(leaves).toBeHidden();
+	const capture = async () => sharp(await artwork.screenshot()).removeAlpha().raw().toBuffer();
+	const still = await capture();
+	const supported = await page.evaluate(() => {
+		const gl = document.createElement('canvas').getContext('webgl2');
+		gl?.getExtension('WEBGL_lose_context')?.loseContext();
+		return !!gl;
+	});
+	await page.emulateMedia({ reducedMotion: 'no-preference' });
+	await expect(photo).toBeVisible();
+	if (!supported) {
+		await expect(leaves).toBeHidden();
+		return;
+	}
+	await expect(leaves).toBeVisible();
+	expect(await leaves.evaluate(canvas => canvas.getContext('webgl2')?.getContextAttributes()?.alpha)).toBe(true);
+	const animated = await capture();
+	expect(animated.length).toBe(still.length);
+	let changed = 0;
+	for (let i = 0; i < still.length; i += 3) {
+		if (Math.max(...[0, 1, 2].map(c => Math.abs(still[i+c] - animated[i+c]))) > 18) changed++;
+	}
+	// Only the small leaf silhouettes may cover the underlying photograph.
+	expect(changed / (still.length / 3)).toBeLessThan(0.03);
+	await expect.poll(async () => !(await capture()).equals(animated)).toBe(true);
 });
 
 test('news and manifesto retain current copy in both live panes', async ({ page }) => {

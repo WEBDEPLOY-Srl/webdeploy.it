@@ -48,10 +48,10 @@
 			try {
 				const { createWorkshopScene } = await import('./workshop-leaves');
 				if (!active()) return;
-				scene = createWorkshopScene(canvas, image);
+				scene = createWorkshopScene(canvas, image.naturalWidth / image.naturalHeight);
 				if (!scene) finish();
 			} catch {
-				logAnimation.log('Workshop painting using the static image');
+				logAnimation.log('Homepage leaves using the static photo');
 				finish();
 			} finally {
 				loading = false;
@@ -173,6 +173,8 @@
 	.opening__painting {
 		position: relative;
 		aspect-ratio: 4 / 3;
+		/* Use the original workshop illustration’s painted edge on both layers. */
+		mask: url('/images/lake-watercolour-edge.png') center / 100% 100% no-repeat;
 		pointer-events: none;
 	}
 	img, canvas {
