@@ -159,7 +159,7 @@
 			alt="A person stands on a stone jetty facing the lake and its forested shore." fetchpriority="high" />
 		<canvas bind:this={canvas} aria-hidden="true" hidden></canvas>
 	</div>
-	<figcaption>Lago Santo Parmense</figcaption>
+	<figcaption>— Lago Santo Parmense.</figcaption>
 </figure>
 
 <style>

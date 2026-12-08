@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Punctuate the homepage lake caption with an em dash and a final period.
+
 ## [2.5.7] - 2026-12-08
 
 ### Changed
