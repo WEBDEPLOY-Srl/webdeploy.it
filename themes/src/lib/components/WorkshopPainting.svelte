@@ -189,8 +189,9 @@
 	}
 	canvas[hidden] { display: none; }
 	figcaption {
-		margin-top: .45rem;
+		margin: .2rem 5% 0;
+		text-align: end;
 		color: #435a68;
-		font: .8rem/1.45 var(--font-sans);
+		font: italic 500 clamp(1rem, 1.25vw, 1.2rem)/1.25 'Cormorant Garamond', Georgia, serif;
 	}
 </style>
