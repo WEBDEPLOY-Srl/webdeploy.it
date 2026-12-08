@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.2] - 2026-12-08
+
+### Changed
+
+- Feature Lago Santo Parmense behind the inWD homepage leaves, Elvebakken bru on the manifesto, and Centro Torri on the contacts page.
+
 ## [2.5.1] - 2026-12-08
 
 ### Changed

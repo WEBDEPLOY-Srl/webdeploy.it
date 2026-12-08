@@ -3,6 +3,10 @@
 	import { logAnimation } from '$lib/utils/logger';
 	import type { createWorkshopScene } from './workshop-leaves';
 
+	const photo = '/images/lago-santo-parmense-1120.webp';
+	const sources = [640, 1120, 1600].map(width => `/images/lago-santo-parmense-${width}.webp ${width}w`).join(', ');
+	const sizes = '(max-width: 50rem) 90vw, (max-width: 100rem) 60vw, 60rem';
+
 	let container: HTMLDivElement;
 	let image: HTMLImageElement;
 	let canvas: HTMLCanvasElement;
@@ -145,42 +149,46 @@
 	});
 </script>
 
-<div class="opening__painting" bind:this={container}>
-	<img bind:this={image} src="/images/daylight-workshop.webp" width="1500" height="1000"
-		alt="Sunlight falls across a leafy workshop where a developer takes coffee with a robot." fetchpriority="high" />
-	<canvas bind:this={canvas} aria-hidden="true" hidden></canvas>
-</div>
+<svelte:head>
+	<link rel="preload" as="image" imagesrcset={sources} imagesizes={sizes} fetchpriority="high" />
+</svelte:head>
+
+<figure class="opening__photo">
+	<div class="opening__painting" bind:this={container}>
+		<img bind:this={image} src={photo} srcset={sources} {sizes} width="1600" height="1200"
+			alt="A person stands on a stone jetty facing the lake and its forested shore." fetchpriority="high" />
+		<canvas bind:this={canvas} aria-hidden="true" hidden></canvas>
+	</div>
+	<figcaption>Lago Santo Parmense</figcaption>
+</figure>
 
 <style>
+	.opening__photo {
+		grid-area: photo;
+		width: 100%;
+		max-width: 60rem;
+		margin: 0;
+		justify-self: end;
+	}
 	.opening__painting {
-		position: absolute;
-		right: 1%;
-		bottom: 1.5%;
-		width: 72%;
-		height: 78%;
+		position: relative;
+		aspect-ratio: 4 / 3;
 		pointer-events: none;
 	}
 	img, canvas {
+		display: block;
 		width: 100%;
 		height: 100%;
 		object-fit: contain;
-		object-position: 55% bottom;
-	}
-	img {
-		display: block;
 	}
 	canvas {
 		position: absolute;
 		inset: 0;
 	}
-	@media (max-width: 50rem) {
-		img, canvas { object-position: center; }
-		.opening__painting {
-			position: relative;
-			inset: auto;
-			width: calc(100% + 1.2rem);
-			height: clamp(12rem, 32svh, 21rem);
-			margin: 1rem -.6rem .7rem;
-		}
+	canvas[hidden] { display: none; }
+	figcaption {
+		margin-top: .45rem;
+		color: #435a68;
+		font: .8rem/1.45 var(--font-sans);
 	}
 </style>

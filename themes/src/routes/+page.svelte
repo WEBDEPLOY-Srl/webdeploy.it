@@ -129,10 +129,6 @@
 
 <Seo title={t('home.metaTitle')} description={t('home.metaDescription')} />
 
-<svelte:head>
-	<link rel="preload" as="image" href="/images/daylight-workshop.webp" fetchpriority="high" />
-</svelte:head>
-
 <div class="home-page">
 	<section class="opening" aria-labelledby="opening-title">
 		<div class="opening__canvas">
@@ -218,13 +214,14 @@
 		width: min(100%, 100rem);
 		margin-inline: auto;
 		position: relative;
-		min-height: clamp(34rem, calc(100svh - 4.75rem), 59rem);
 		padding: clamp(1.5rem, 5vh, 3.5rem) clamp(1.3rem, 5.5vw, 6rem) 3rem;
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
+		display: grid;
+		grid-template: 'heading heading' auto 'copy photo' auto / minmax(15rem, 1fr) minmax(0, 2fr);
+		gap: clamp(1rem, 2.5vw, 2.5rem);
+		align-items: center;
 	}
 	.opening h1 {
+		grid-area: heading;
 		position: relative;
 		z-index: 1;
 		margin: 0;
@@ -234,10 +231,11 @@
 	}
 	.opening h1 em {font-weight: 500;}
 	.opening__copy {
+		grid-area: copy;
 		position: relative;
-		margin-block: auto;
+		margin: 0;
 		padding-block: 2rem;
-		width: min(29%, 24rem);
+		width: min(100%, 24rem);
 	}
 	.opening__signature {
 		font: 400 clamp(1.45rem, 2vw, 2rem)/1 'VT323', monospace;
@@ -263,7 +261,7 @@
 	.opening__actions a:last-child:hover {color:#934844;}
 	.opening__actions a:focus-visible {outline:2px solid #256b78;outline-offset:3px;}
 	@media(max-width: 50rem) {
-		.opening__canvas {min-height:auto; padding:clamp(1.4rem, 5vw, 3rem) clamp(1rem, 5vw, 2rem) 2.5rem;}
+		.opening__canvas {grid-template: 'heading' auto 'photo' auto 'copy' auto / minmax(0, 1fr); gap:1.1rem; padding:clamp(1.4rem, 5vw, 3rem) clamp(1rem, 5vw, 2rem) 2.5rem;}
 		.opening h1 {font-size:clamp(3.9rem, 14vw, 6rem); line-height:.85; max-width:12ch;}
 		.opening__copy {width:min(100%, 31rem); margin:0; padding:0;}
 		.opening__intro {margin:.6rem 0 .8rem;}

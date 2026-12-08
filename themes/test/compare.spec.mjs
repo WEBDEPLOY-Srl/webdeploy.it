@@ -162,7 +162,9 @@ test('reduced motion keeps the daylight hero on its static image', async ({ page
 
 	const day = pane(page, 'day');
 	await expect(day.getByRole('heading', { level: 1, name: /Developing greatness/i })).toBeVisible();
-	await expect(day.locator('.opening__painting img')).toBeVisible();
+	const photo = day.locator('.opening__painting img');
+	await expect(photo).toBeVisible();
+	await expect.poll(() => photo.evaluate(image => image.currentSrc)).toContain('/images/lago-santo-parmense-');
 	await expect(day.locator('.opening__painting canvas')).toBeHidden();
 	await expect.poll(() =>
 		day.locator('html').evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
