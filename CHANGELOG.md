@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.1] - 2026-12-08
+
+### Changed
+
+- Place the inWD services summary link directly under the Services heading as a text link on desktop and mobile.
+
 ## [2.5.0] - 2026-12-08
 
 ### Changed

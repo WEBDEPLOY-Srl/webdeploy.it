@@ -91,11 +91,13 @@ test('services lead the daylight desktop and mobile navigation', async ({ page }
 	await expect(desktopPanel).toBeVisible();
 	await expect(desktopServices).toHaveAttribute('aria-label', 'Services');
 	await expect(desktopServices.locator('a').first()).toContainText('Managed Infrastructure');
-	await expect(desktopServices.locator('a').last()).toHaveAttribute('href', '/services');
-	await expect(desktopServices.locator('a').last().locator('.home-navigation__link-title')).toHaveText('All services summary');
-	await desktopServices.locator('a').first().focus();
-	await page.keyboard.press('ArrowUp');
-	await expect(desktopServices.locator('a').last()).toBeFocused();
+	const summary = desktopPanel.locator('h2 + a');
+	await expect(summary).toHaveText('All services summary');
+	await expect(summary).toHaveAttribute('href', '/services');
+	await expect(summary.locator('img, svg')).toHaveCount(0);
+	await expect(summary).toBeFocused();
+	await page.keyboard.press('ArrowDown');
+	await expect(desktopServices.locator('a').first()).toBeFocused();
 	await page.keyboard.press('Escape');
 	await expect(servicesTrigger).toHaveAttribute('aria-expanded', 'false');
 
@@ -109,7 +111,10 @@ test('services lead the daylight desktop and mobile navigation', async ({ page }
 	await expect(mobilePanel).toBeVisible();
 	await expect(mobilePanel.locator('.home-navigation__group').first().getByRole('heading')).toHaveText('Services');
 	await expect(mobilePanel.locator('.home-navigation__directory-link').first()).toContainText('Managed Infrastructure');
-	await expect(mobilePanel.locator('.home-navigation__group').first().locator('a').last()).toHaveAttribute('href', '/services');
+	const mobileSummary = mobilePanel.locator('.home-navigation__group').first().locator('h3 + a');
+	await expect(mobileSummary).toHaveText('All services summary');
+	await expect(mobileSummary).toHaveAttribute('href', '/services');
+	await expect(mobileSummary.locator('img, svg')).toHaveCount(0);
 	expectNoSubmissions(page);
 });
 

@@ -17,8 +17,7 @@
 				{ label: 'nav.managedInfra', href: 'https://inwd.org', icon: 'managed-host', description: 'Monitoring and maintenance for the hosts you already run.' },
 				{ label: 'nav.linuxMigration', href: '/services/linux-workstations', icon: 'linux', description: 'Try a pilot workstation before your team switches.' },
 				{ label: 'nav.backup', href: '/services/backup', icon: 'data-archive', description: 'Encrypt your backups and test a restore every month.' },
-				{ label: 'services.cards.consulting.title', href: '/services/consulting', icon: 'people', description: 'Plan an open source adoption or migration with your team.' },
-				{ label: 'nav.allServicesSummary', href: '/services', icon: 'service-record', description: 'Browse all WEBDEPLOY services and solutions.' }
+				{ label: 'services.cards.consulting.title', href: '/services/consulting', icon: 'people', description: 'Plan an open source adoption or migration with your team.' }
 			]
 		}
 	} as const;
@@ -49,6 +48,7 @@
 	async function enterPanel(which: Panel, event: KeyboardEvent) {
 		if (event.key !== 'ArrowDown') return;
 		event.preventDefault();
+		event.stopPropagation();
 		openTrigger = event.currentTarget as HTMLButtonElement;
 		open = which;
 		await tick();
@@ -91,6 +91,10 @@
 	afterNavigate(() => closePanel());
 </script>
 
+{#snippet servicesSummary()}
+	<a class="home-navigation__summary" href="/services" aria-current={page.url.pathname === '/services' ? 'page' : undefined} onclick={() => closePanel()}>{t('nav.allServicesSummary')}</a>
+{/snippet}
+
 {#snippet trigger(group: Group)}
 	<button class="home-navigation__explore" type="button" aria-expanded={open === group} aria-controls="home-navigation-panel"
 		onclick={event => togglePanel(group, event.currentTarget)} onkeydown={event => enterPanel(group, event)}>
@@ -122,10 +126,14 @@
 		<div class="home-navigation__panel-inner">
 			<div class="home-navigation__intro">
 				<h2 id="home-navigation-title">{open === 'mobile' || !open ? 'Menu' : t(groups[open].title)}</h2>
+				{#if open === 'services'}{@render servicesSummary()}{/if}
 			</div>
 			{#each shownGroups as key (key)}
 				<section class="home-navigation__group" aria-label={t(groups[key].title)}>
-					{#if open === 'mobile'}<h3>{t(groups[key].title)}</h3>{/if}
+					{#if open === 'mobile'}
+						<h3>{t(groups[key].title)}</h3>
+						{#if key === 'services'}{@render servicesSummary()}{/if}
+					{/if}
 					<div class="home-navigation__links">
 						{#each groups[key].items as item (item.href)}
 							<a class="home-navigation__directory-link" href={item.href} aria-current={page.url.pathname === item.href ? 'page' : undefined} onclick={() => closePanel()}>
@@ -310,6 +318,15 @@
 		font-weight: 500;
 		letter-spacing: -0.04em;
 		line-height: 0.93;
+	}
+
+	.home-navigation__summary {
+		display: inline-block;
+		padding-block: 0.65rem;
+		color: var(--nav-accent);
+		font-size: 0.95rem;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
 	}
 
 	.home-navigation__group h3 {
