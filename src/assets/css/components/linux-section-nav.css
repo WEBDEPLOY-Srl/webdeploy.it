@@ -11,13 +11,6 @@
 	font: 600 .85rem/1.3 var(--font-mono, monospace);
 }
 
-.linux-nameplate img {
-	display: block;
-	width: 2.75rem;
-	height: 2.75rem;
-	object-fit: contain;
-}
-
 .linux-nameplate span {
 	padding-block: .25rem;
 	border-block-end: 2px solid currentColor;

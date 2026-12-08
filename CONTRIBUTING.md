@@ -210,7 +210,7 @@ The two-run receipt is under `releases/<start-time>/release.json`.
 
 The driver checks the served sitemap against the route inventory, verifies the index policy
 and HTTP status of every target, and generates a cold mobile and desktop report for each of
-the 15 page designs. It starts a fresh Chromium process for every measurement and keeps default
+the 16 page designs. It starts a fresh Chromium process for every measurement and keeps default
 network/CPU throttling. The real 404 additionally gets an ordinary navigation report before
 the supplementary `--ignore-status-code` run gathers the remaining categories on that same
 error response. The release gate requires both full matrices to pass. For an uncommitted

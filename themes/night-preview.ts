@@ -339,7 +339,6 @@ function paneErrorHtml(view: PreviewView): string {
 }
 
 function paneFallback(route: string, view: PreviewView): { path: string; fragment?: string } | null {
-	if (view === 'night' && route === '/services') return { path: '/', fragment: '#services' };
 	const fallbackPath = (view === 'night' ? DAY_ONLY_REDIRECTS : NIGHT_ONLY_REDIRECTS).get(route);
 	return fallbackPath ? { path: fallbackPath } : null;
 }

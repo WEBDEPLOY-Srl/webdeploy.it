@@ -289,6 +289,15 @@
                         >
                             {t("nav.backup")}
                         </a>
+                        <a
+                            href="/services"
+                            role="menuitem"
+                            class="block px-4 py-3 hover:bg-primary/10 border-b border-slate-700 min-h-[44px] flex items-center"
+                            onclick={closeAllDropdowns}
+                            onkeydown={handleMenuItemKeydown}
+                        >
+                            {t("nav.allServicesSummary")}
+                        </a>
                     </div>
                 </div>
 
@@ -360,7 +369,7 @@
                     class="block px-4 hover:bg-primary/10 flex items-center"
                     onclick={closeMobileMenu}
                 >
-                    {t("nav.services")}
+                    {t("nav.allServicesSummary")}
                 </a>
                 <a
                     href="/developer-manifesto"

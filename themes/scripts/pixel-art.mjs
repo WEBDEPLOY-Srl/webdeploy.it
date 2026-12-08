@@ -22,7 +22,6 @@ function candidates(tag, name) {
 }
 
 function gridSize(tag) {
-	if (tag.includes('linux-pilot__illustration')) return 64;
 	if (/ws-demo__(?:frame|preview)|kiosk-demo__frame/.test(tag)) return 128;
 	return 32;
 }

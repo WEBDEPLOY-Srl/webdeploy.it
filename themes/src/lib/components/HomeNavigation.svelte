@@ -17,7 +17,8 @@
 				{ label: 'nav.managedInfra', href: 'https://inwd.org', icon: 'managed-host', description: 'Monitoring and maintenance for the hosts you already run.' },
 				{ label: 'nav.linuxMigration', href: '/services/linux-workstations', icon: 'linux', description: 'Try a pilot workstation before your team switches.' },
 				{ label: 'nav.backup', href: '/services/backup', icon: 'data-archive', description: 'Encrypt your backups and test a restore every month.' },
-				{ label: 'services.cards.consulting.title', href: '/services/consulting', icon: 'people', description: 'Plan an open source adoption or migration with your team.' }
+				{ label: 'services.cards.consulting.title', href: '/services/consulting', icon: 'people', description: 'Plan an open source adoption or migration with your team.' },
+				{ label: 'nav.allServicesSummary', href: '/services', icon: 'service-record', description: 'Browse all WEBDEPLOY services and solutions.' }
 			]
 		}
 	} as const;

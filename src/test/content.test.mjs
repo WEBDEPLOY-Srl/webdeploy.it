@@ -78,6 +78,7 @@ test('retains canonical sitemap coverage and the site, service and article data'
 		'/newsletter',
 		'/privacy',
 		'/security',
+		'/services',
 		'/services/backup',
 		'/services/consulting',
 		'/services/linux-workstations',

@@ -88,7 +88,7 @@ syntax, `npm run typecheck` runs strict TypeScript checking of JSDoc, and `npm r
 Run `npm run test:unit`, `npm run build` and `npm audit --audit-level=high`. With the nginx image
 running, `E2E_BASE_URL=http://127.0.0.1:18080 npm run test:e2e` runs the complete browser suite.
 The [manual Lighthouse release gate](./CONTRIBUTING.md#lighthouse-production-gate) measures all
-15 designs on mobile and desktop twice. Each cell requires a quiet workstation. Runtime errors and
+16 designs on mobile and desktop twice. Each cell requires a quiet workstation. Runtime errors and
 measurements with a benchmark below 1000 are recorded under a bounded, score-blind retry policy.
 Every non-404 visit must load the Matomo script exactly once and send at least one successful
 tracking request without visitor input. On 2026-11-20 the owner accepted a mobile Performance 99

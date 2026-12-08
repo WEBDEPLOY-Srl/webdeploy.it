@@ -6,6 +6,7 @@
 export const en = {
 	// Navigation
 	nav: {
+		allServicesSummary: "All services summary",
 		products: 'Products',
 		kiosk: 'inWD™ Kiosk',
 		news: 'News',
@@ -104,10 +105,39 @@ export const en = {
 
 	// Service pages
 	services: {
+		title: "Services",
+		metaDescription: "Open source services from WEBDEPLOY: managed infrastructure, encrypted backups, Linux workstation migration, interactive kiosks, and technical consulting.",
+		heading: "Five ways we work with you",
+		intro: "Each service runs on open source software you can inspect. Pick one to see how it works.",
+		enquiry: "Discuss your project",
+		enquiryTitle: "Which service fits your project?",
 		cards: {
+			linux: {
+				title: "Linux Workstation Migration",
+				summary: "We move your workstations from Windows to Linux after checking, with you, that every program and every device your team uses still works.",
+				cta: "How a migration works"
+			},
+			inwd: {
+				title: "inWD™ Managed Infrastructure",
+				summary: "Servers managed as code, with a Git history for every change. inWD has its own site with all the details.",
+				cta: "Visit inwd.org"
+			},
+			backup: {
+				title: "Encrypted Backups",
+				summary: "BorgBackup backups, encrypted on your machines before they leave, with a restore tested every month.",
+				cta: "How backups work"
+			},
+			kiosk: {
+				title: "inWD™ Kiosk",
+				summary: "Kiosks for shops, clinics, schools and public spaces, running Linux and the interface you need.",
+				cta: "See the kiosk"
+			},
 			consulting: {
-				toolsLabel: 'Open source tools we run every day'
-			}
+				title: "Open Source Consulting",
+				summary: "Advice on open source alternatives, custom development, contributing back, and licence compliance.",
+				cta: "Explore consulting",
+				toolsLabel: "Open source tools we run every day"
+			},
 		},
 		linux: {
 			title: 'Linux Workstation Migration',

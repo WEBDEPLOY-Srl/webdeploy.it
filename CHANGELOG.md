@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-08
+
+### Changed
+
+- Publish a five-service overview at `/services` and link it from the Services submenu.
+- Replace the Linux migration page’s demo and pilot illustration with the inWD Tux artwork and present rollout guidance without numbering.
+
 ## [2.4.0] - 2026-12-08
 
 ### Changed

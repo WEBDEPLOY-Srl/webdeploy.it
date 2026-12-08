@@ -9,7 +9,7 @@ test.describe('desktop disclosure navigation by keyboard', () => {
 	test.use({ viewport: { width: 1440, height: 900 } });
 	for (const [name, controls, items] of /** @type {const} */ ([
 		['Products', 'products-menu', 1],
-		['Services', 'services-menu', 4]
+		['Services', 'services-menu', 5]
 	])) {
 		test(`${name} menu opens, moves and closes with the keyboard`, async ({ page, traffic }) => {
 			void traffic;
@@ -17,6 +17,7 @@ test.describe('desktop disclosure navigation by keyboard', () => {
 			const trigger = page.locator(`button[aria-controls="${controls}"]`);
 			const menuItems = page.locator(`#${controls} a[href]`);
 			await expect(menuItems).toHaveCount(items);
+			if (name === 'Services') await expect(menuItems.last()).toHaveAttribute('href', '/services');
 			await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 			// ArrowDown on the trigger opens the menu and lands on the first item.
 			await trigger.focus();
@@ -92,6 +93,7 @@ test.describe('mobile menu', () => {
 		await expect(services).toHaveAttribute('aria-expanded', 'false');
 		await services.click();
 		await expect(services).toHaveAttribute('aria-expanded', 'true');
+		await expect(page.locator('#mobile-services-menu a[href]').last()).toHaveAttribute('href', '/services');
 		const link = page.locator('#mobile-services-menu a[href="/services/backup"]');
 		await expect(link).toBeVisible();
 		// Following a link closes the menu on the new page.

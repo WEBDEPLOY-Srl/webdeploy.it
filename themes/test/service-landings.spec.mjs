@@ -60,8 +60,26 @@ test('Linux section navigation reaches each stage of the pilot without JavaScrip
 			expect(new URL(page.url()).hash).toBe('#' + id);
 			await expect(page.locator('h2#' + id)).toBeInViewport();
 		}
-		const art = page.locator('img.linux-pilot__illustration');
+		await expect(page.locator('main .ws-demo, main ol')).toHaveCount(0);
+		const art = page.locator('img.linux-tux');
+		await expect(art).toHaveAttribute('alt', 'Tux');
+		if (!query) await expect(art).toHaveAttribute('src', '/design-art/linux.webp');
+		await expect(page.locator('ul.linux-steps')).toBeVisible();
+		expect(await page.locator('.linux-steps li').first().evaluate((item) => getComputedStyle(item, '::before').content)).not.toMatch(/counter|\d/);
 		await art.scrollIntoViewIfNeeded();
 		await expect.poll(() => art.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+	}
+});
+
+test('services summary links to each offering without JavaScript in either theme', async ({ page }) => {
+	for (const query of ['', '?__wd_pane=night']) {
+		const response = await page.goto('/services' + query);
+		expect(response?.status()).toBe(200);
+		await expect(page.locator('main h1')).toBeVisible();
+		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://webdeploy.it/services');
+		for (const href of ['/services/linux-workstations', '/services/backup', '/services/consulting', '/totem', 'https://inwd.org']) {
+			await expect(page.locator('main a[href="' + href + '"]').first()).toBeVisible();
+		}
+		await expect(page.locator('main .ws-demo, main ol')).toHaveCount(0);
 	}
 });

@@ -5,7 +5,6 @@
 		<div class="page-container home-service__layout linux-intro__layout">
 			<div class="home-service__copy linux-intro__copy">
 				<div class="linux-nameplate">
-					<svg viewBox="0 0 24 24" aria-hidden="true">{{>marks/kernel-org}}</svg>
 					<span>{{services.linux.title}}</span>
 				</div>
 				<h1 id="linux-title" class="section-title"><span>{{services.linux.heroHeadline.first}}</span> <span class="linux-title__invitation">{{services.linux.heroHeadline.second}}</span></h1>
@@ -23,11 +22,7 @@
 				</div>
 			</div>
 			<figure class="home-service__art linux-intro__art">
-				{{>workstation}}
-				<figcaption class="linux-demo-caption">
-					<p>{{services.linux.testMachine.demo.note}}</p>
-					<p class="home-service__credit">{{services.linux.testMachine.imageCaption}}</p>
-				</figcaption>
+				<img class="linux-tux" src="/design-art/linux.webp" width="700" height="700" alt="Tux" fetchpriority="high" decoding="async" />
 			</figure>
 		</div>
 	</section>
@@ -49,15 +44,6 @@
 				<p class="section-lead">{{services.linux.testMachine.body}}</p>
 			</div>
 			<div class="linux-pilot__sheet">
-				<img
-					class="linux-pilot__illustration"
-					src="/images/linux-pilot-peripherals.webp"
-					width="900"
-					height="360"
-					loading="lazy"
-					decoding="async"
-					alt=""
-				/>
 				<dl class="linux-pilot__details" aria-label="{{services.linux.testMachine.planLabel}}">
 					<div>
 						<dt>{{services.linux.testMachine.plan.0.item}}</dt>
@@ -123,7 +109,7 @@
 				<p class="home-service__subtitle">{{services.linux.testing.subtitle}}</p>
 				<p class="section-lead">{{services.linux.testing.body}}</p>
 			</div>
-			<ol class="linux-steps">
+			<ul class="linux-steps">
 				<li>
 					<h3>{{services.linux.testing.steps.0.title}}</h3>
 					<p>{{services.linux.testing.steps.0.body}}</p>
@@ -140,7 +126,7 @@
 					<h3>{{services.linux.testing.steps.3.title}}</h3>
 					<p>{{services.linux.testing.steps.3.body}}</p>
 				</li>
-			</ol>
+			</ul>
 		</div>
 	</section>
 

@@ -6,6 +6,7 @@
 export const it = {
 	// Navigation
 	nav: {
+		allServicesSummary: "Panoramica di tutti i servizi",
 		products: 'Prodotti',
 		kiosk: 'Totem interattivo inWD™',
 		news: 'Notizie',
@@ -104,10 +105,39 @@ export const it = {
 
 	// Service pages
 	services: {
+		title: "Servizi",
+		metaDescription: "Servizi open source di WEBDEPLOY: infrastruttura gestita, backup cifrati, migrazione di postazioni a Linux, chioschi interattivi e consulenza tecnica.",
+		heading: "Cinque modi di lavorare con te",
+		intro: "Ogni servizio usa software open source che puoi ispezionare. Scegline uno per vedere come funziona.",
+		enquiry: "Parliamo del tuo progetto",
+		enquiryTitle: "Quale servizio fa al caso tuo?",
 		cards: {
+			linux: {
+				title: "Migrazione di postazioni a Linux",
+				summary: "Portiamo le tue postazioni da Windows a Linux dopo aver verificato con te che ogni programma e ogni dispositivo usato dal tuo team continui a funzionare.",
+				cta: "Come funziona una migrazione"
+			},
+			inwd: {
+				title: "inWD™ Infrastruttura gestita",
+				summary: "Server gestiti come codice, con una cronologia Git per ogni modifica. inWD ha un sito dedicato con tutti i dettagli.",
+				cta: "Visita inwd.org"
+			},
+			backup: {
+				title: "Backup cifrati",
+				summary: "Backup con BorgBackup, cifrati sulle tue macchine prima di uscire, con un ripristino verificato ogni mese.",
+				cta: "Come funzionano i backup"
+			},
+			kiosk: {
+				title: "inWD™ Kiosk",
+				summary: "Chioschi per negozi, ambulatori, scuole e spazi pubblici, con Linux e l'interfaccia che ti serve.",
+				cta: "Scopri il chiosco"
+			},
 			consulting: {
-				toolsLabel: 'Strumenti open source che usiamo ogni giorno'
-			}
+				title: "Consulenza open source",
+				summary: "Consulenza su alternative open source, sviluppo su misura, contributi ai progetti e conformità delle licenze.",
+				cta: "Scopri la consulenza",
+				toolsLabel: "Strumenti open source che usiamo ogni giorno"
+			},
 		},
 		linux: {
 			title: 'Migrazione di postazioni a Linux',

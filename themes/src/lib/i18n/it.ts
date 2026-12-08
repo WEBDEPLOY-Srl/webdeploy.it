@@ -1,5 +1,6 @@
 export const it = {
 	"nav": {
+		"allServicesSummary": "Panoramica di tutti i servizi",
 		"home": "Home",
 		"products": "Prodotti",
 		"kiosk": "Totem interattivo inWD™",
@@ -112,6 +113,8 @@ export const it = {
 		}
 	},
 	"services": {
+		"enquiry": "Parliamo del tuo progetto",
+		"enquiryTitle": "Quale servizio fa al caso tuo?",
 		"title": "Servizi",
 		"metaDescription": "Servizi open source di WEBDEPLOY: infrastruttura gestita, backup cifrati, migrazione di postazioni a Linux, chioschi interattivi e consulenza tecnica.",
 		"eyebrow": "Servizi",
@@ -150,7 +153,7 @@ export const it = {
 				"title": "Consulenza open source",
 				"subtitle": "Open source, adottato bene",
 				"summary": "Consulenza su alternative open source, sviluppo su misura, contributi ai progetti e conformità delle licenze.",
-				"cta": "Approfondisci",
+				"cta": "Scopri la consulenza",
 				"toolsLabel": "Strumenti open source che usiamo ogni giorno"
 			}
 		},

@@ -1,5 +1,6 @@
 export const en = {
 	"nav": {
+		"allServicesSummary": "All services summary",
 		"home": "Home",
 		"products": "Products",
 		"kiosk": "inWD™ Kiosk",
@@ -112,6 +113,8 @@ export const en = {
 		}
 	},
 	"services": {
+		"enquiry": "Discuss your project",
+		"enquiryTitle": "Which service fits your project?",
 		"title": "Services",
 		"metaDescription": "Open source services from WEBDEPLOY: managed infrastructure, encrypted backups, Linux workstation migration, interactive kiosks, and technical consulting.",
 		"eyebrow": "Services",
@@ -150,7 +153,7 @@ export const en = {
 				"title": "Open Source Consulting",
 				"subtitle": "Open source, adopted properly",
 				"summary": "Advice on open source alternatives, custom development, contributing back, and licence compliance.",
-				"cta": "Read more",
+				"cta": "Explore consulting",
 				"toolsLabel": "Open source tools we run every day"
 			}
 		},

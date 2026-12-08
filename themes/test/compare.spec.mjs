@@ -91,6 +91,11 @@ test('services lead the daylight desktop and mobile navigation', async ({ page }
 	await expect(desktopPanel).toBeVisible();
 	await expect(desktopServices).toHaveAttribute('aria-label', 'Services');
 	await expect(desktopServices.locator('a').first()).toContainText('Managed Infrastructure');
+	await expect(desktopServices.locator('a').last()).toHaveAttribute('href', '/services');
+	await expect(desktopServices.locator('a').last().locator('.home-navigation__link-title')).toHaveText('All services summary');
+	await desktopServices.locator('a').first().focus();
+	await page.keyboard.press('ArrowUp');
+	await expect(desktopServices.locator('a').last()).toBeFocused();
 	await page.keyboard.press('Escape');
 	await expect(servicesTrigger).toHaveAttribute('aria-expanded', 'false');
 
@@ -104,6 +109,7 @@ test('services lead the daylight desktop and mobile navigation', async ({ page }
 	await expect(mobilePanel).toBeVisible();
 	await expect(mobilePanel.locator('.home-navigation__group').first().getByRole('heading')).toHaveText('Services');
 	await expect(mobilePanel.locator('.home-navigation__directory-link').first()).toContainText('Managed Infrastructure');
+	await expect(mobilePanel.locator('.home-navigation__group').first().locator('a').last()).toHaveAttribute('href', '/services');
 	expectNoSubmissions(page);
 });
 
@@ -121,6 +127,26 @@ test('the night navigation keeps its Services menu usable', async ({ page }) => 
 	const servicesMenu = night.locator('#services-menu');
 	await expect(servicesMenu).toBeVisible();
 	await expect(servicesMenu).toContainText('Linux Workstation Migration');
+	await expect(servicesMenu.locator('a').last()).toHaveAttribute('href', '/services');
+	await expect(servicesMenu.locator('a').last()).toHaveText('All services summary');
+	expectNoSubmissions(page);
+});
+
+test('the night mobile navigation puts the services summary last', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/?compare=1');
+	await expectPanesReady(page);
+	await page.getByRole('slider', { name: 'Day and night split' }).press('Home');
+
+	const night = pane(page, 'night');
+	const menuButton = night.getByRole('button', { name: 'Open menu' });
+	await menuButton.click();
+	const mobileMenu = night.locator('#mobile-menu');
+	const servicesTrigger = mobileMenu.getByRole('button', { name: 'Services' });
+	await servicesTrigger.click();
+	const servicesLinks = mobileMenu.locator('#mobile-services-menu a[href]');
+	await expect(servicesLinks.last()).toHaveAttribute('href', '/services');
+	await expect(servicesLinks.last()).toHaveText('All services summary');
 	expectNoSubmissions(page);
 });
 

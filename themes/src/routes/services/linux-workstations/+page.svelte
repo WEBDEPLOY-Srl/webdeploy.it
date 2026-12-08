@@ -4,18 +4,12 @@
 	import '$lib/linux-workstations.css';
 	import '../../../../../src/assets/css/components/linux-section-nav.css';
 	import Seo from '$lib/components/Seo.svelte';
-	import WorkstationDemo from '$lib/components/WorkstationDemo.svelte';
-	import pilotPeripherals from '../../../../../src/static/images/linux-pilot-peripherals.webp?url';
-	import workstationPreview from '../../../../../src/static/images/workstation-screen-preview.webp?url';
 
 	type Example = { item: string; result: string };
 	type Step = { title: string; body: string };
 	type PilotDetail = { item: string; result: string };
 </script>
 
-<svelte:head>
-	<link rel="preload" as="image" href={workstationPreview} fetchpriority="high" />
-</svelte:head>
 
 <Seo
 	title={t('services.linux.title')}
@@ -41,7 +35,6 @@
 					{t('services.allServices')}
 				</a>
 				<div class="linux-nameplate">
-					<img src="/design-art/linux.webp" width="700" height="700" alt="" />
 					<span>{t('services.linux.title')}</span>
 				</div>
 				<h1 id="linux-title" class="section-title"><span>{t('services.linux.heroHeadline.first')}</span> <span class="linux-title__invitation">{t('services.linux.heroHeadline.second')}</span></h1>
@@ -60,11 +53,7 @@
 				</div>
 			</div>
 			<figure class="home-service__art linux-intro__art">
-				<WorkstationDemo priority />
-				<figcaption class="linux-demo-caption">
-					<p>{t('services.linux.testMachine.demo.note')}</p>
-					<p class="home-service__credit">{t('services.linux.testMachine.imageCaption')}</p>
-				</figcaption>
+				<img class="linux-tux" src="/design-art/linux.webp" width="700" height="700" alt="Tux" fetchpriority="high" decoding="async" />
 			</figure>
 		</div>
 	</section>
@@ -86,15 +75,6 @@
 				<p class="section-lead">{t('services.linux.testMachine.body')}</p>
 			</div>
 			<div class="linux-pilot__sheet">
-				<img
-					class="linux-pilot__illustration"
-					src={pilotPeripherals}
-					width="900"
-					height="360"
-					loading="lazy"
-					decoding="async"
-					alt=""
-				/>
 				<dl class="linux-pilot__details" aria-label={t('services.linux.testMachine.planLabel')}>
 					{#each tObj<PilotDetail[]>('services.linux.testMachine.plan') ?? [] as detail (detail.item)}
 						<div>
@@ -136,14 +116,14 @@
 				<p class="home-service__subtitle">{t('services.linux.testing.subtitle')}</p>
 				<p class="section-lead">{t('services.linux.testing.body')}</p>
 			</div>
-			<ol class="linux-steps">
+			<ul class="linux-steps">
 				{#each tObj<Step[]>('services.linux.testing.steps') ?? [] as step (step.title)}
 					<li>
 						<h3>{step.title}</h3>
 						<p>{step.body}</p>
 					</li>
 				{/each}
-			</ol>
+			</ul>
 		</div>
 	</section>
 

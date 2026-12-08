@@ -79,9 +79,6 @@
         .map(s=>sectionY(d,s));
       if (list.every(y=>y !== null)) return [0,...list,maxY(d)];
     }
-    if (!light && address.pathname === '/services') {
-      return [sectionY(d,'#services') ?? 0,sectionY(d,'.home-about') ?? maxY(d)];
-    }
     return [0,maxY(d)];
   }
   function align(source) {
