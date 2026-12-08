@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.3] - 2026-12-08
+
+### Changed
+
+- Render the WEBDEPLOY homepage’s Linux and encrypted backup icons in their original colors, with one artwork pixel per background grid cell.
+
 ## [2.2.2] - 2026-12-08
 
 ### Changed

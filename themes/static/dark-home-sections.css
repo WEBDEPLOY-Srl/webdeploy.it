@@ -80,7 +80,8 @@
   overflow: hidden;
   aspect-ratio: 3 / 2;
   background-color: #08121d;
-  background-image: linear-gradient(rgb(0 240 255 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(0 240 255 / 0.045) 1px, transparent 1px);
+  --service-grid: linear-gradient(rgb(0 240 255 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(0 240 255 / 0.045) 1px, transparent 1px);
+  background-image: var(--service-grid);
   background-size: 12px 12px;
   border-bottom: 1px solid color-mix(in srgb, var(--card-accent) 55%, var(--services-edge));
 }
@@ -100,26 +101,23 @@
   object-fit: cover;
 }
 
-.home-services-spread__filters {
+.home-service-card__art--pixel {
+  container-type: size;
+}
+
+.home-service-card__art--pixel img {
+  /* The 32 × 32 sprite and its grid share one square, cropped together. */
   position: absolute;
-}
-
-.home-service-card--linux .home-service-card__art img,
-.home-service-card--backup .home-service-card__art img {
-  filter: url(#wd-service-ink);
-}
-
-/* Compensate for the transparent margins around these two illustrations. */
-.home-service-card--linux .home-service-card__art img {
-  object-position: center 18%;
-  transform: scale(1.28);
-  transform-origin: 66% 18%;
-}
-
-.home-service-card--backup .home-service-card__art img {
-  object-position: center 14%;
-  transform: scale(1.16);
-  transform-origin: center 14%;
+  width: max(100cqw, 100cqh);
+  height: max(100cqw, 100cqh);
+  max-width: none;
+  left: 50%;
+  top: 12%;
+  transform: translate(-50%, -12%);
+  image-rendering: pixelated;
+  background-color: inherit;
+  background-image: var(--service-grid);
+  background-size: calc(100% / 32) calc(100% / 32);
 }
 
 .home-service-card--inwd .home-service-card__art img {
