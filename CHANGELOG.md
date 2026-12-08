@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.5] - 2026-12-08
+
+### Changed
+
+- Extend the WEBDEPLOY theme’s pixel art to service illustrations, newsroom and newsletter images, tool logos, and demo frames. Preserve the company logo, homepage hero background and original article artwork for sharing.
+
 ## [2.2.4] - 2026-12-08
 
 ### Changed

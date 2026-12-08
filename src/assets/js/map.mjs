@@ -25,6 +25,8 @@ async function initialize() {
 		const point = [44.794906009886205, 10.339969612796434];
 		const map = leaflet.map(canvas).setView(point, 13);
 		const tiles = leaflet.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+			// In the pixel theme a 256px tile fills 512px. The zoom offset keeps its geographic bounds.
+			...(frame.hasAttribute('data-pixel-tiles') ? { tileSize: 512, zoomOffset: -1, minZoom: 1 } : {}),
 			maxZoom: 19,
 			attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 		});

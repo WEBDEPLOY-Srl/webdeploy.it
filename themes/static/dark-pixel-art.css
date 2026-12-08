@@ -1,0 +1,14 @@
+.night-pixel-art,
+[data-pixel-tiles] img.leaflet-tile {
+  image-rendering: pixelated;
+}
+
+/* Let the same grid show through the transparent parts of standalone illustrations. */
+.backup-hero-art .night-pixel-art,
+.home-service__art .home-service__image.night-pixel-art {
+  background-image: linear-gradient(rgb(0 240 255 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(0 240 255 / 5%) 1px, transparent 1px);
+  background-size: 12px 12px;
+  background-size: calc(100% / attr(data-pixel-width type(<number>), 32))
+    calc(100% / attr(data-pixel-height type(<number>), 32));
+}

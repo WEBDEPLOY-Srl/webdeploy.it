@@ -49,8 +49,36 @@ test('prepares a dark snapshot from the current vanilla build with resolvable as
 
 	const htmlPages = filesBelow(outputDirectory).filter((path) => path.endsWith('.html'));
 	assert.ok(htmlPages.length >= 15);
+	const sprites = new Set();
 	for (const path of htmlPages) {
-		assert.match(readFileSync(path, 'utf8'), /href="\/paragraphs\.css"/);
+		const html = readFileSync(path, 'utf8');
+		assert.match(html, /href="\/paragraphs\.css"/);
+		assert.match(html, /href="\/dark-pixel-art\.css"/);
+		for (const [img] of html.matchAll(/<img\b[^>]*>/gi)) {
+			const src = img.match(/\ssrc="([^"]+)"/)?.[1] ?? '';
+			if (img.includes('site-logo__image')) {
+				assert.match(src, /^\/assets\/media\/webdeploy-icon-96\.[a-f0-9]+\.png$/);
+			} else if (path === join(outputDirectory, 'index.html') && !img.includes('night-pixel-art')) {
+				assert.match(src, /\bneon-cafe-workshop\.|^\/images\/dark-services\/(linux|archive|managed-host)-pixel\.png$/);
+			} else {
+				assert.match(img, /\bnight-pixel-art\b/);
+				assert.match(src, /^\/assets\/pixel\/[a-f0-9]+\.png$/);
+				sprites.add(src);
+			}
+		}
 	}
+	assert.equal([...home.matchAll(/<img class="night-pixel-art"/g)].length, 51);
+	assert.match(home, /<picture\b[^>]*>[\s\S]*?data:image\/avif;base64,[\s\S]*?neon-cafe-workshop/);
+	const news = readFileSync(join(outputDirectory, 'news.html'), 'utf8');
+	assert.doesNotMatch(news, /\b(?:srcset|imagesrcset)="[^"]*\/assets\/media\//);
+	const story = readFileSync(join(outputDirectory, 'news/fosdem-2026.html'), 'utf8');
+	const original = story.match(/data-share-source="(\/assets\/media\/[^"]+\.jpg)"/)?.[1];
+	assert.ok(original && existsSync(join(outputDirectory, original)));
+	for (const src of sprites) {
+		const png = readFileSync(join(outputDirectory, src));
+		assert.equal(png.toString('hex', 0, 8), '89504e470d0a1a0a');
+		assert.ok(Math.max(png.readUInt32BE(16), png.readUInt32BE(20)) <= 128, src);
+	}
+
 	assert.equal(filesBelow(outputDirectory).some((path) => path.endsWith('.gz')), false);
 });

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { pixelateNightPages } from './pixel-art.mjs';
 import {
 	cp,
 	mkdtemp,
@@ -294,7 +295,6 @@ async function prepareOutput(nativeBuild, stage) {
 	await writeFile(directoryScriptPath, directoryBytes);
 	home = await replaceSharedNavigation(home, fragments);
 	home = updateHomePage(home, fragments, assetBase, directoryScriptName);
-	home = insertHeadStylesheet(home, '/paragraphs.css', 'paragraphs stylesheet');
 	await writeFile(homePath, home);
 
 	const kioskCss = await readFile(join(nightSourceRoot, 'assets/kiosk-switch.css'));
@@ -307,7 +307,6 @@ async function prepareOutput(nativeBuild, stage) {
 	let totem = await readFile(totemPath, 'utf8');
 	totem = await replaceSharedNavigation(totem, fragments);
 	totem = updateTotemPage(totem, metadata.totem, fragments.totemMain);
-	totem = insertHeadStylesheet(totem, '/paragraphs.css', 'paragraphs stylesheet');
 	totem = insertHeadStylesheet(totem, '/kiosk-landing.css', 'kiosk landing stylesheet');
 	totem = insertHeadStylesheet(totem, `${assetBase}/css/${kioskCssName}`, 'kiosk switch stylesheet');
 	await writeFile(totemPath, totem);
@@ -316,14 +315,12 @@ async function prepareOutput(nativeBuild, stage) {
 	let manifesto = await readFile(manifestoPath, 'utf8');
 	manifesto = await replaceSharedNavigation(manifesto, fragments);
 	manifesto = updateManifestoPage(manifesto, metadata.manifesto, fragments.manifestoMain);
-	manifesto = insertHeadStylesheet(manifesto, '/paragraphs.css', 'paragraphs stylesheet');
 	await writeFile(manifestoPath, manifesto);
 
 	for (const page of pages) {
 		if (['index.html', 'totem.html', 'developer-manifesto.html'].includes(relative(stage, page))) continue;
 		let html = await readFile(page, 'utf8');
 		html = await replaceSharedNavigation(html, fragments);
-		html = insertHeadStylesheet(html, '/paragraphs.css', 'paragraphs stylesheet');
 		await writeFile(page, html);
 	}
 
@@ -334,8 +331,16 @@ async function prepareOutput(nativeBuild, stage) {
 		await readFile(join(staticRoot, 'paragraphs.css'), 'utf8'),
 		await readFile(join(staticRoot, 'kiosk-landing.css'), 'utf8')
 	];
-	const pageContents = await Promise.all(pages.map(async (path) => ({ contents: await readFile(path, 'utf8') })));
+	const pageContents = await Promise.all(pages.map(async (path) => {
+		let contents = await readFile(path, 'utf8');
+		contents = contents.replace('<div class="contact-map"', '<div class="contact-map" data-pixel-tiles');
+		contents = insertHeadStylesheet(contents, '/paragraphs.css', 'paragraphs stylesheet');
+		contents = insertHeadStylesheet(contents, '/dark-pixel-art.css', 'pixel art stylesheet');
+		await writeFile(path, contents);
+		return { contents };
+	}));
 	await resolveReferencedAssets(stage, pageContents, extraTexts);
+	await pixelateNightPages(stage, pages, staticRoot);
 	await validatePreparedPages(stage, pages, assetBase);
 }
 

@@ -72,7 +72,7 @@ if (mobile && typeof navigator.canShare === 'function') {
 			const file = await createStoryImage({
 				title,
 				date,
-				image: image.currentSrc || image.src,
+				image: image.dataset.shareSource || image.currentSrc || image.src,
 				url
 			});
 			if (navigator.canShare({ files: [file] })) story = file;
