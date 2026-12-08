@@ -106,8 +106,20 @@
 
 .home-service-card--linux .home-service-card__art img,
 .home-service-card--backup .home-service-card__art img {
-  object-fit: contain;
   filter: url(#wd-service-ink);
+}
+
+/* Compensate for the transparent margins around these two illustrations. */
+.home-service-card--linux .home-service-card__art img {
+  object-position: center 18%;
+  transform: scale(1.28);
+  transform-origin: 66% 18%;
+}
+
+.home-service-card--backup .home-service-card__art img {
+  object-position: center 14%;
+  transform: scale(1.16);
+  transform-origin: center 14%;
 }
 
 .home-service-card--inwd .home-service-card__art img {

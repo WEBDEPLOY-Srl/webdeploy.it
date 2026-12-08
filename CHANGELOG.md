@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.2] - 2026-12-08
+
+### Changed
+
+- Frame the Linux Workstations and Encrypted Backups homepage illustrations as close-ups to match Managed Infrastructure.
+
 ## [2.2.1] - 2026-12-08
 
 ### Changed
