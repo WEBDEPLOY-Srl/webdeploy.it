@@ -255,7 +255,7 @@ export const it = {
 			"description": "BorgBackup cifra i dati sul tuo server prima che lascino la macchina. Decidi tu chi può leggere un backup o avviare un ripristino.",
 			"detailsLabel": "Backup cifrati, software open source, accessi concordati e ripristini mensili",
 			"emailSubject": "Backup%20cifrati%20e%20ripristino",
-			"heroImageAlt": "Illustrazione di uno schedario aperto e di una fattura recuperata con un segno di spunta",
+			"heroImageAlt": "Un archivio dati blu con un germoglio sulla sommità",
 			"imageAlt": "Logo di BorgBackup",
 			"imageCredit": "Logo BorgBackup © The Borg Collective, licenza BSD 3-Clause, ricolorato da WEBDEPLOY™. WEBDEPLOY™ non è affiliata né approvata dal progetto BorgBackup.",
 			"licenceLink": "Licenza",
@@ -311,14 +311,24 @@ export const it = {
 			}
 		},
 		"consulting": {
+			"headline": "Scegli il tuo prossimo strumento open source.",
+			"lead": "Raccontaci quale attività vuoi migliorare. Ti aiutiamo a confrontare le alternative open source, a verificarne la compatibilità con i sistemi che usi e a decidere da dove iniziare.",
+			"cta": "Parliamo del tuo progetto",
+			"toolsTitle": "Open source nel lavoro di ogni giorno.",
+			"toolsIntro": "Scopri nove strumenti che usiamo, raggruppati per attività.",
+			"outcomesTitle": "Come possiamo aiutarti",
+			"closing": "Quale strumento o attività vorresti cambiare?",
+			"platform": "Sistemi e desktop",
+			"workplace": "Lavoro quotidiano",
+			"infrastructure": "Codice e connessioni",
 			"title": "Consulenza open source",
 			"metaDescription": "Consulenza open source di WEBDEPLOY: valutazione tecnologica, sviluppo su misura, coinvolgimento nelle comunità e conformità delle licenze.",
 			"subtitle": "Consulenza per adottare tecnologie open source e contribuire ai relativi progetti",
 			"items": [
-				"Valutazione tecnologica — valuta alternative open source a soluzioni proprietarie",
-				"Sviluppo personalizzato — costruisci soluzioni usando framework e strumenti open source",
-				"Coinvolgimento della comunità — aiuta la tua organizzazione a contribuire ai progetti open source",
-				"Conformità delle licenze — assicura una corretta gestione delle licenze open source"
+				{ "title": "Scegliere un’alternativa", "body": "Confronta gli strumenti open source con i tuoi file, i tuoi flussi di lavoro e le integrazioni necessarie." },
+				{ "title": "Collegare i sistemi", "body": "Adatta uno strumento esistente o sviluppa l’integrazione mancante con framework open source." },
+				{ "title": "Collaborare con i maintainer", "body": "Trasforma una correzione locale in una segnalazione utile o in un contributo al progetto originale." },
+				{ "title": "Capire le licenze", "body": "Individua le licenze dei tuoi componenti e gli obblighi legati al loro utilizzo o alla loro distribuzione." }
 			]
 		}
 	},

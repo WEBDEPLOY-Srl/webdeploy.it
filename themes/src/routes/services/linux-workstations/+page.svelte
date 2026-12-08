@@ -63,6 +63,24 @@
 		</div>
 	</section>
 
+	<section class="home-service linux-pilot" aria-labelledby="linux-test-machine">
+		<div class="page-container linux-pilot__layout">
+			<div class="home-service__copy">
+				<h2 id="linux-test-machine">{t('services.linux.testMachine.title')}</h2>
+				<p class="home-service__subtitle">{t('services.linux.testMachine.subtitle')}</p>
+				<p class="section-lead">{t('services.linux.testMachine.body')}</p>
+			</div>
+			<dl class="linux-pilot__details" aria-label={t('services.linux.testMachine.planLabel')}>
+				{#each tObj<PilotDetail[]>('services.linux.testMachine.plan') ?? [] as detail (detail.item)}
+					<div>
+						<dt>{detail.item}</dt>
+						<dd>{detail.result}</dd>
+					</div>
+				{/each}
+			</dl>
+		</div>
+	</section>
+
 	<section class="home-service linux-checks" aria-labelledby="linux-inventory">
 		<div class="page-container home-service__layout linux-checks__layout">
 			<div class="home-service__copy">
@@ -70,7 +88,7 @@
 				<p class="home-service__subtitle">{t('services.linux.inventory.subtitle')}</p>
 				<p class="section-lead">{t('services.linux.inventory.body')}</p>
 			</div>
-			<figure class="home-service__art inventory">
+			<figure class="inventory">
 				<figcaption class="inventory__label">{t('services.linux.inventory.examplesLabel')}</figcaption>
 				<dl class="inventory__list">
 					{#each tObj<Example[]>('services.linux.inventory.examples') ?? [] as row (row.item)}
@@ -103,25 +121,7 @@
 		</div>
 	</section>
 
-	<section class="home-service linux-pilot" aria-labelledby="linux-test-machine">
-		<div class="page-container linux-pilot__layout">
-			<div class="home-service__copy">
-				<h2 id="linux-test-machine">{t('services.linux.testMachine.title')}</h2>
-				<p class="home-service__subtitle">{t('services.linux.testMachine.subtitle')}</p>
-				<p class="section-lead">{t('services.linux.testMachine.body')}</p>
-			</div>
-			<dl class="linux-pilot__details" aria-label={t('services.linux.testMachine.planLabel')}>
-				{#each tObj<PilotDetail[]>('services.linux.testMachine.plan') ?? [] as detail (detail.item)}
-					<div>
-						<dt>{detail.item}</dt>
-						<dd>{detail.result}</dd>
-					</div>
-				{/each}
-			</dl>
-		</div>
-	</section>
-
-	<section class="home-service home-service--art-left linux-support" aria-labelledby="linux-support">
+	<section class="home-service linux-support" aria-labelledby="linux-support">
 		<div class="page-container home-service__layout">
 			<div class="home-service__copy">
 				<h2 id="linux-support">{t('services.linux.support.title')}</h2>

@@ -269,6 +269,15 @@ async function resolveReferencedAssets(output, htmlPages, extraFiles) {
 	if (unresolved.length) throw new Error(`Unresolved static assets: ${unresolved.join(', ')}`);
 }
 
+async function useDirectoryLogos(html) {
+	const brands = JSON.parse(await readFile(join(themesRoot, 'src/lib/assets/toolBrands.json'), 'utf8'));
+	return html.replace(/<a\b[^>]*\bdata-consulting-tool="([^"]+)"[^>]*>[\s\S]*?<\/a>/g, (link, name) => {
+		const brand = brands[name];
+		if (!brand?.src) throw new Error('Missing homepage tool logo: ' + name);
+		return link.replace(/(<img\b[^>]*?\ssrc=")[^"]+"/, (_, prefix) => prefix + escapeAttribute(brand.src) + '"');
+	});
+}
+
 async function prepareOutput(nativeBuild, stage) {
 	await cp(nativeBuild, stage, {
 		recursive: true,
@@ -321,6 +330,7 @@ async function prepareOutput(nativeBuild, stage) {
 		if (['index.html', 'totem.html', 'developer-manifesto.html'].includes(relative(stage, page))) continue;
 		let html = await readFile(page, 'utf8');
 		html = await replaceSharedNavigation(html, fragments);
+		if (page === join(stage, 'services/consulting.html')) html = await useDirectoryLogos(html);
 		await writeFile(page, html);
 	}
 

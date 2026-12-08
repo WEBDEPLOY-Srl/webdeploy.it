@@ -2,7 +2,6 @@
 	import { t } from '$lib/i18n';
 	import '$lib/service-editorial.css';
 	import Seo from '$lib/components/Seo.svelte';
-	import backupRestoreImage from '../../../../../src/static/images/backup-restore.webp';
 
 	const sections = ['encrypted', 'open', 'access', 'restore'] as const;
 	const steps = ['archive', 'restore', 'check'] as const;
@@ -50,10 +49,10 @@
 			</div>
 			<figure class="home-service__art backup-hero-art">
 				<img
-					src={backupRestoreImage}
+					src="/design-art/data-archive.webp"
 					alt={t('services.backup.heroImageAlt')}
-					width="800"
-					height="533"
+					width="700"
+					height="700"
 					fetchpriority="high"
 					decoding="async"
 				/>

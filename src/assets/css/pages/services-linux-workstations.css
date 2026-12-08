@@ -129,18 +129,24 @@
 }
 
 .linux-checks .home-service__layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-areas: 'copy' 'inventory';
 	gap: clamp(2rem, 5vw, 4rem);
 	align-items: start;
 }
 
 .linux-checks .home-service__copy {
+	grid-area: copy;
 	max-width: 37rem;
 }
 
 .inventory {
+	display: block;
+	grid-area: inventory;
 	width: 100%;
-	max-width: 39rem;
-	margin-inline: auto;
+	max-width: none;
+	margin: 0;
 }
 
 .inventory__label,
@@ -194,10 +200,13 @@
 
 .linux-band__layout {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-areas: 'intro' 'steps';
 	gap: 2.5rem;
 }
 
 .linux-band__intro {
+	grid-area: intro;
 	max-width: 48rem;
 }
 
@@ -210,6 +219,7 @@
 }
 
 .linux-steps {
+	grid-area: steps;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	gap: 1.5rem 2rem;
@@ -245,7 +255,7 @@
 }
 
 .linux-steps p {
-	max-width: 29ch;
+	max-width: 38ch;
 	margin: 0.55rem 0 0;
 	color: var(--color-text-body);
 	font-size: 0.9rem;
@@ -258,22 +268,31 @@
 
 .linux-pilot__layout {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-areas: 'copy' 'details';
 	gap: 2rem 4rem;
-	align-items: center;
+	align-items: start;
 }
 
 .linux-pilot__layout .home-service__copy {
+	grid-area: copy;
 	max-width: 40rem;
 }
 
 .linux-pilot__details {
+	grid-area: details;
 	display: grid;
-	gap: 1.25rem 2rem;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
 	margin: 0;
 }
 
 .linux-pilot__details > div {
-	padding-top: 0.85rem;
+	display: grid;
+	grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+	gap: 1rem;
+	align-items: baseline;
+	padding-block: 0.85rem;
 	border-top: 1px solid var(--color-border-primary);
 }
 
@@ -285,7 +304,7 @@
 }
 
 .linux-pilot__details dd {
-	margin: 0.35rem 0 0;
+	margin: 0;
 	color: var(--color-text-body);
 	font-size: 0.9375rem;
 	line-height: 1.5;
@@ -295,6 +314,26 @@
 	min-height: 3rem;
 	margin-top: 1.25rem;
 	padding: 0.8rem 1rem;
+}
+
+.linux-support .home-service__layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-areas: 'copy' 'art';
+	gap: clamp(2rem, 5vw, 4rem);
+	align-items: center;
+}
+
+.linux-support .home-service__copy {
+	grid-area: copy;
+	max-width: 43rem;
+}
+
+.linux-support .home-service__art {
+	grid-area: art;
+	width: min(100%, 22rem);
+	max-width: 22rem;
+	justify-self: center;
 }
 
 .linux-contact {
@@ -339,10 +378,6 @@
 	.linux-steps {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
-
-	.linux-pilot__details {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
 }
 
 @media (min-width: 64rem) {
@@ -360,12 +395,13 @@
 	}
 
 	.linux-checks .home-service__layout {
-		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+		grid-template-areas: 'copy inventory';
 	}
 
 	.linux-band__layout {
-		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-		gap: 3rem 5rem;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2.5rem;
 		align-items: start;
 	}
 
@@ -374,11 +410,23 @@
 	}
 
 	.linux-pilot__layout {
-		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+		grid-template-areas: 'copy details';
+	}
+
+	.linux-support .home-service__layout {
+		grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.8fr);
+		grid-template-areas: 'copy art';
+		gap: clamp(2.5rem, 6vw, 5rem);
 	}
 }
 
 @media (max-width: 39.99rem) {
+	.linux-pilot__details > div {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.35rem;
+	}
+
 	.linux-intro .section-title {
 		font-size: clamp(2.45rem, 11vw, 3.25rem);
 	}

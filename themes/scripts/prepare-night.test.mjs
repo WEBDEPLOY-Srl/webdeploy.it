@@ -58,6 +58,9 @@ test('prepares a dark snapshot from the current vanilla build with resolvable as
 			const src = img.match(/\ssrc="([^"]+)"/)?.[1] ?? '';
 			if (img.includes('site-logo__image')) {
 				assert.match(src, /^\/assets\/media\/webdeploy-icon-96\.[a-f0-9]+\.png$/);
+			} else if (/\b(?:article-image|news-card__image|newsletter-story__image)\b/.test(img)) {
+				assert.match(src, /^\/assets\/media\//);
+				assert.doesNotMatch(img, /night-pixel-art/);
 			} else if (/^\/(?:tool-marks\/|assets\/media\/tools\/)|\/borgbackup-logo\./.test(src)) {
 				assert.doesNotMatch(img, /night-pixel-art/);
 				assert.ok(existsSync(join(outputDirectory, src)));
@@ -72,15 +75,15 @@ test('prepares a dark snapshot from the current vanilla build with resolvable as
 	}
 	assert.equal([...home.matchAll(/<img\b[^>]*\ssrc="\/tool-marks\//g)].length, 51);
 	const consulting = readFileSync(join(outputDirectory, 'services/consulting.html'), 'utf8');
-	assert.match(consulting, /<img\b[^>]*src="\/assets\/media\/tools\//);
+	assert.equal([...consulting.matchAll(/<img\b[^>]*src="\/tool-marks\//g)].length, 9);
 	const backup = readFileSync(join(outputDirectory, 'services/backup.html'), 'utf8');
 	assert.match(backup, /<img\b[^>]*src="[^"]*\/borgbackup-logo\.[a-f0-9]+\.svg"/);
 	assert.match(home, /<picture\b[^>]*>[\s\S]*?data:image\/avif;base64,[\s\S]*?neon-cafe-workshop/);
-	const news = readFileSync(join(outputDirectory, 'news.html'), 'utf8');
-	assert.doesNotMatch(news, /\b(?:srcset|imagesrcset)="[^"]*\/assets\/media\//);
-	const story = readFileSync(join(outputDirectory, 'news/fosdem-2026.html'), 'utf8');
-	const original = story.match(/data-share-source="(\/assets\/media\/[^"]+\.jpg)"/)?.[1];
-	assert.ok(original && existsSync(join(outputDirectory, original)));
+	for (const file of ['news.html', 'news/fosdem-2026.html', 'news/php2shell-cve-2026-109618-109619.html', 'newsletter.html']) {
+		const page = readFileSync(join(outputDirectory, file), 'utf8');
+		assert.doesNotMatch(page, /\/assets\/pixel\//);
+		assert.match(page, /(?:srcset|imagesrcset)="[^"]*\/assets\/media\//);
+	}
 	for (const src of sprites) {
 		const png = readFileSync(join(outputDirectory, src));
 		assert.equal(png.toString('hex', 0, 8), '89504e470d0a1a0a');

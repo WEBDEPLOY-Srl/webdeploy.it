@@ -255,7 +255,7 @@ export const en = {
 			"description": "BorgBackup encrypts your data on your server before it leaves. You decide who can read a backup or start a restore.",
 			"detailsLabel": "Encrypted backups, open software, agreed access and monthly restore checks",
 			"emailSubject": "Encrypted%20backup%20and%20restore",
-			"heroImageAlt": "Illustration of an open archive drawer and a recovered invoice with a check mark",
+			"heroImageAlt": "A blue data archive with a sprout growing from the top",
 			"imageAlt": "BorgBackup logo",
 			"imageCredit": "BorgBackup logo © The Borg Collective, BSD 3-Clause licence, recoloured by WEBDEPLOY™. WEBDEPLOY™ is not affiliated with or endorsed by the BorgBackup project.",
 			"licenceLink": "Licence",
@@ -311,14 +311,24 @@ export const en = {
 			}
 		},
 		"consulting": {
+			"headline": "Choose your next open source tool.",
+			"lead": "Bring us the workflow you want to improve. We’ll help you compare open source options, check how they fit the systems you already run, and decide what to try first.",
+			"cta": "Discuss your project",
+			"toolsTitle": "Open source in daily use.",
+			"toolsIntro": "Explore nine tools we work with, grouped by the job they do.",
+			"outcomesTitle": "Where we can help",
+			"closing": "Which tool or workflow are you looking to change?",
+			"platform": "Systems & desktops",
+			"workplace": "Everyday work",
+			"infrastructure": "Code & connectivity",
 			"title": "Open Source Consulting",
 			"metaDescription": "Open source consulting from WEBDEPLOY: technology assessment, custom development, community engagement and licence compliance.",
 			"subtitle": "Expert guidance for adopting and contributing to open source technologies",
 			"items": [
-				"Technology Assessment - Evaluate open source alternatives to proprietary solutions",
-				"Custom Development - Build solutions using open source frameworks and tools",
-				"Community Engagement - Help your organization contribute back to open source projects",
-				"License Compliance - Ensure proper open source license management"
+				{ "title": "Choose a replacement", "body": "Compare open source candidates against your files, workflows and integration needs." },
+				{ "title": "Connect the pieces", "body": "Adapt an existing tool or build the missing integration with open source frameworks." },
+				{ "title": "Work with maintainers", "body": "Turn a local fix into a useful issue or contribution to the upstream project." },
+				{ "title": "Understand the licences", "body": "Identify the licences in your stack and the obligations that come with using or distributing it." }
 			]
 		}
 	},

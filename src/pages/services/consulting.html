@@ -1,116 +1,120 @@
 <!-- SPDX-FileCopyrightText: 2026 WEBDEPLOY S.R.L. -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-<div class="services-page">
-	<section class="home-service home-service--art-right" aria-labelledby="consulting-title">
+<div class="services-page consulting-page">
+	<section class="home-service home-service--art-right consulting-hero" aria-labelledby="consulting-title">
 		<div class="page-container home-service__layout">
-			<div class="home-service__copy">
-				<h1 id="consulting-title">{{services.consulting.title}}</h1>
-				<p class="home-service__subtitle">{{services.consulting.subtitle}}</p>
-				<ul class="section-points">
-					<li>{{services.consulting.items.0}}</li>
-					<li>{{services.consulting.items.1}}</li>
-					<li>{{services.consulting.items.2}}</li>
-					<li>{{services.consulting.items.3}}</li>
-				</ul>
+			<div class="home-service__copy consulting-hero__copy">
+				<h1 id="consulting-title" class="consulting-title">{{services.consulting.headline}}</h1>
+				<p class="section-lead consulting-lead">{{services.consulting.lead}}</p>
+				<a
+					class="btn-action consulting-cta"
+					href="mailto:{{@email}}?subject=Open%20source%20consulting"
+					>{{services.consulting.cta}}</a
+				>
 			</div>
-			<figure class="home-service__art">
-				<div class="home-tools tool-tiles">
-					<p class="tool-tiles__label" id="s1-label">{{services.cards.consulting.toolsLabel}}</p>
-					<ul class="home-tools__grid" aria-labelledby="s1-label">
-						<li>
-							<a
-								class="home-tools__tile"
-								href="https://www.debian.org"
-								target="_blank"
-								rel="noopener noreferrer"
-								><svg viewBox="0 0 24 24" aria-hidden="true">{{>marks/debian-org}}</svg>
-								<span>Debian</span></a
-							>
-						</li>
-						<li>
-							<a
-								class="home-tools__tile"
-								href="https://archlinux.org"
-								target="_blank"
-								rel="noopener noreferrer"
-								><svg viewBox="0 0 24 24" aria-hidden="true">{{>marks/archlinux-org}}</svg>
-								<span>Arch Linux</span></a
-							>
-						</li>
-						<li>
-							<a
-								class="home-tools__tile"
-								href="https://kde.org/plasma-desktop/"
-								target="_blank"
-								rel="noopener noreferrer"
-								><svg viewBox="0 0 24 24" aria-hidden="true">{{>marks/kde-org-plasma-desktop}}</svg>
-								<span>KDE Plasma</span></a
-							>
-						</li>
-						<li>
-							<a
-								class="home-tools__tile"
-								href="https://www.libreoffice.org"
-								target="_blank"
-								rel="noopener noreferrer"
-								><svg viewBox="0 0 24 24" aria-hidden="true">{{>marks/libreoffice-org}}</svg>
-								<span>LibreOffice</span></a
-							>
-						</li>
-						<li>
-							<a
-								class="home-tools__tile"
-								href="https://www.firefox.com"
-								target="_blank"
-								rel="noopener noreferrer"
-								><svg viewBox="0 0 24 24" aria-hidden="true">{{>marks/firefox-com}}</svg>
-								<span>Firefox</span></a
-							>
-						</li>
-						<li>
-							<a
-								class="home-tools__tile"
-								href="https://www.thunderbird.net"
-								target="_blank"
-								rel="noopener noreferrer"
-								><svg viewBox="0 0 24 24" aria-hidden="true">{{>marks/thunderbird-net}}</svg>
-								<span>Thunderbird</span></a
-							>
-						</li>
-						<li>
-							<a
-								class="home-tools__tile"
-								href="https://nextcloud.com"
-								target="_blank"
-								rel="noopener noreferrer"
-								><svg viewBox="0 0 24 24" aria-hidden="true">{{>marks/nextcloud-com}}</svg>
-								<span>Nextcloud</span></a
-							>
-						</li>
-						<li>
-							<a
-								class="home-tools__tile"
-								href="https://forgejo.org"
-								target="_blank"
-								rel="noopener noreferrer"
-								><svg viewBox="0 0 24 24" aria-hidden="true">{{>marks/forgejo-org}}</svg>
-								<span>Forgejo</span></a
-							>
-						</li>
-						<li>
-							<a
-								class="home-tools__tile"
-								href="https://www.wireguard.com"
-								target="_blank"
-								rel="noopener noreferrer"
-								><svg viewBox="0 0 24 24" aria-hidden="true">{{>marks/wireguard-com}}</svg>
-								<span>WireGuard</span></a
-							>
-						</li>
-					</ul>
+
+			<figure class="home-service__art consulting-tools">
+				<figcaption class="consulting-tools__caption">
+					<h2 id="consulting-tools-title">{{services.consulting.toolsTitle}}</h2>
+					<p>{{services.consulting.toolsIntro}}</p>
+				</figcaption>
+				<div class="consulting-tools__groups">
+					<div class="consulting-tools__group">
+						<h3 id="consulting-platform">{{services.consulting.platform}}</h3>
+						<ul class="home-tools__grid" aria-labelledby="consulting-platform">
+							<li>
+								<a class="home-tools__tile" href="https://www.debian.org" target="_blank" rel="noopener noreferrer" data-consulting-tool="Debian">
+									<svg viewBox="0 0 24 24" aria-hidden="true">{{>marks/debian-org}}</svg>
+									<span>Debian</span>
+								</a>
+							</li>
+							<li>
+								<a class="home-tools__tile" href="https://archlinux.org" target="_blank" rel="noopener noreferrer" data-consulting-tool="Arch Linux">
+									<svg viewBox="0 0 24 24" aria-hidden="true">{{>marks/archlinux-org}}</svg>
+									<span>Arch Linux</span>
+								</a>
+							</li>
+							<li>
+								<a class="home-tools__tile" href="https://kde.org/plasma-desktop/" target="_blank" rel="noopener noreferrer" data-consulting-tool="KDE Plasma">
+									<svg viewBox="0 0 24 24" aria-hidden="true">{{>marks/kde-org-plasma-desktop}}</svg>
+									<span>KDE Plasma</span>
+								</a>
+							</li>
+						</ul>
+					</div>
+
+					<div class="consulting-tools__group">
+						<h3 id="consulting-workplace">{{services.consulting.workplace}}</h3>
+						<ul class="home-tools__grid" aria-labelledby="consulting-workplace">
+							<li>
+								<a class="home-tools__tile" href="https://www.libreoffice.org" target="_blank" rel="noopener noreferrer" data-consulting-tool="LibreOffice">
+									<svg viewBox="0 0 24 24" aria-hidden="true">{{>marks/libreoffice-org}}</svg>
+									<span>LibreOffice</span>
+								</a>
+							</li>
+							<li>
+								<a class="home-tools__tile" href="https://www.firefox.com" target="_blank" rel="noopener noreferrer" data-consulting-tool="Firefox">
+									<svg viewBox="0 0 24 24" aria-hidden="true">{{>marks/firefox-com}}</svg>
+									<span>Firefox</span>
+								</a>
+							</li>
+							<li>
+								<a class="home-tools__tile" href="https://www.thunderbird.net" target="_blank" rel="noopener noreferrer" data-consulting-tool="Thunderbird">
+									<svg viewBox="0 0 24 24" aria-hidden="true">{{>marks/thunderbird-net}}</svg>
+									<span>Thunderbird</span>
+								</a>
+							</li>
+						</ul>
+					</div>
+
+					<div class="consulting-tools__group">
+						<h3 id="consulting-infrastructure">{{services.consulting.infrastructure}}</h3>
+						<ul class="home-tools__grid" aria-labelledby="consulting-infrastructure">
+							<li>
+								<a class="home-tools__tile" href="https://nextcloud.com" target="_blank" rel="noopener noreferrer" data-consulting-tool="Nextcloud">
+									<svg viewBox="0 0 24 24" aria-hidden="true">{{>marks/nextcloud-com}}</svg>
+									<span>Nextcloud</span>
+								</a>
+							</li>
+							<li>
+								<a class="home-tools__tile" href="https://forgejo.org" target="_blank" rel="noopener noreferrer" data-consulting-tool="Forgejo">
+									<svg viewBox="0 0 24 24" aria-hidden="true">{{>marks/forgejo-org}}</svg>
+									<span>Forgejo</span>
+								</a>
+							</li>
+							<li>
+								<a class="home-tools__tile" href="https://www.wireguard.com" target="_blank" rel="noopener noreferrer" data-consulting-tool="WireGuard">
+									<svg viewBox="0 0 24 24" aria-hidden="true">{{>marks/wireguard-com}}</svg>
+									<span>WireGuard</span>
+								</a>
+							</li>
+						</ul>
+					</div>
 				</div>
 			</figure>
 		</div>
 	</section>
-	{{>contact-band}}
+
+	<section class="consulting-outcomes" aria-labelledby="consulting-outcomes-title">
+		<div class="page-container">
+			<h2 id="consulting-outcomes-title">{{services.consulting.outcomesTitle}}</h2>
+			<ul class="consulting-outcomes__list">
+				<li><strong>{{services.consulting.items.0.title}}</strong> {{services.consulting.items.0.body}}</li>
+				<li><strong>{{services.consulting.items.1.title}}</strong> {{services.consulting.items.1.body}}</li>
+				<li><strong>{{services.consulting.items.2.title}}</strong> {{services.consulting.items.2.body}}</li>
+				<li><strong>{{services.consulting.items.3.title}}</strong> {{services.consulting.items.3.body}}</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="consulting-closing" aria-labelledby="consulting-closing-title">
+		<div class="page-container consulting-closing__inner">
+			<h2 id="consulting-closing-title">{{services.consulting.closing}}</h2>
+			<a
+				class="btn-action consulting-cta"
+				href="mailto:{{@email}}?subject=Open%20source%20consulting"
+				>{{services.consulting.cta}}</a
+			>
+		</div>
+	</section>
 </div>

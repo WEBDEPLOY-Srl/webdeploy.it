@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-08
+
+### Changed
+
+- Reorder and reflow the Linux workstation pilot, workflow checks, rollout steps and support sections across desktop and mobile.
+- Build the open-source consulting landing page around a grouped tool directory and a direct project enquiry.
+- Use the original responsive artwork on the WEBDEPLOY news and newsletter pages.
+- Match the inWD encrypted backups hero illustration to the archive icon on its homepage.
+
 ## [2.2.6] - 2026-12-08
 
 ### Changed

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { join, resolve, sep } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
 import sharp from 'sharp';
 
 const spriteDirectory = '/assets/pixel/';
@@ -23,8 +23,6 @@ function candidates(tag, name) {
 
 function gridSize(tag) {
 	if (/ws-demo__(?:frame|preview)|kiosk-demo__frame/.test(tag)) return 128;
-	if (tag.includes('article-image') || tag.includes('newsletter-story__image')) return 96;
-	if (tag.includes('news-card__image')) return 64;
 	return 32;
 }
 
@@ -58,6 +56,8 @@ export async function pixelateNightPages(stage, pages, staticRoot) {
 	await mkdir(join(stage, spriteDirectory), {recursive: true});
 	const sprites = new Map();
 	for (const path of pages) {
+		const route = relative(stage, path).split(sep)[0];
+		if (['news', 'news.html', 'newsletter', 'newsletter.html'].includes(route)) continue;
 		const html = await readFile(path, 'utf8');
 		const replaced = new Set();
 		const chunks = [];
@@ -68,21 +68,18 @@ export async function pixelateNightPages(stage, pages, staticRoot) {
 			const src = img && attr(img, 'src');
 			if (!src || !src.startsWith('/') || src.startsWith('//') || keepOriginal(src, img)) continue;
 
-			// A news card's fallback points to the full article image. Use its 16:9 crop.
 			const sources = block.match(/<source\b[^>]*>/gi) ?? [];
 			const variants = [...sources, img].flatMap((tag) => candidates(tag, 'srcset'));
-			const selected = img.includes('news-card__image') && variants.length ? variants[0] : src;
 			const size = gridSize(img);
-			const key = selected + ':' + size;
-			if (!sprites.has(key)) sprites.set(key, await generateSprite(stage, staticRoot, selected, size));
+			const key = src + ':' + size;
+			if (!sprites.has(key)) sprites.set(key, await generateSprite(stage, staticRoot, src, size));
 			const {url, w, h} = sprites.get(key);
 			for (const original of [src, ...variants]) replaced.add(original);
 
 			const classes = [attr(img, 'class'), 'night-pixel-art'].filter(Boolean).join(' ');
-			let attributes = ' class="' + classes + '" src="' + url + '" data-pixel-width="' + w + '" data-pixel-height="' + h + '"';
-			if (/\barticle-image\b/.test(classes)) attributes += ' data-share-source="' + src + '"';
+			const attributes = ' class="' + classes + '" src="' + url + '" data-pixel-width="' + w + '" data-pixel-height="' + h + '"';
 			const tag = img.replace(/\s(?:class|src|srcset|sizes)="[^"]*"/gi, '').replace(/^<img\b/i, '<img' + attributes);
-			// Keep picture wrappers used to position the live kiosk and newsletter artwork.
+			// Keep picture wrappers used to position the live kiosk.
 			chunks.push(html.slice(end, match.index), block.replace(/<source\b[^>]*>/gi, '').replace(img, () => tag));
 			end = match.index + block.length;
 		}

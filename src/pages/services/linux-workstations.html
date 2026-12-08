@@ -28,6 +28,30 @@
 		</div>
 	</section>
 
+	<section class="home-service linux-pilot" aria-labelledby="linux-test-machine">
+		<div class="page-container linux-pilot__layout">
+			<div class="home-service__copy">
+				<h2 id="linux-test-machine">{{services.linux.testMachine.title}}</h2>
+				<p class="home-service__subtitle">{{services.linux.testMachine.subtitle}}</p>
+				<p class="section-lead">{{services.linux.testMachine.body}}</p>
+			</div>
+			<dl class="linux-pilot__details" aria-label="{{services.linux.testMachine.planLabel}}">
+				<div>
+					<dt>{{services.linux.testMachine.plan.0.item}}</dt>
+					<dd>{{services.linux.testMachine.plan.0.result}}</dd>
+				</div>
+				<div>
+					<dt>{{services.linux.testMachine.plan.1.item}}</dt>
+					<dd>{{services.linux.testMachine.plan.1.result}}</dd>
+				</div>
+				<div>
+					<dt>{{services.linux.testMachine.plan.2.item}}</dt>
+					<dd>{{services.linux.testMachine.plan.2.result}}</dd>
+				</div>
+			</dl>
+		</div>
+	</section>
+
 	<section class="home-service linux-checks" aria-labelledby="linux-inventory">
 		<div class="page-container home-service__layout linux-checks__layout">
 			<div class="home-service__copy">
@@ -35,7 +59,7 @@
 				<p class="home-service__subtitle">{{services.linux.inventory.subtitle}}</p>
 				<p class="section-lead">{{services.linux.inventory.body}}</p>
 			</div>
-			<figure class="home-service__art inventory">
+			<figure class="inventory">
 				<figcaption class="inventory__label">{{services.linux.inventory.examplesLabel}}</figcaption>
 				<dl class="inventory__list">
 					<div class="inventory__row">
@@ -96,31 +120,7 @@
 		</div>
 	</section>
 
-	<section class="home-service linux-pilot" aria-labelledby="linux-test-machine">
-		<div class="page-container linux-pilot__layout">
-			<div class="home-service__copy">
-				<h2 id="linux-test-machine">{{services.linux.testMachine.title}}</h2>
-				<p class="home-service__subtitle">{{services.linux.testMachine.subtitle}}</p>
-				<p class="section-lead">{{services.linux.testMachine.body}}</p>
-			</div>
-			<dl class="linux-pilot__details" aria-label="{{services.linux.testMachine.planLabel}}">
-				<div>
-					<dt>{{services.linux.testMachine.plan.0.item}}</dt>
-					<dd>{{services.linux.testMachine.plan.0.result}}</dd>
-				</div>
-				<div>
-					<dt>{{services.linux.testMachine.plan.1.item}}</dt>
-					<dd>{{services.linux.testMachine.plan.1.result}}</dd>
-				</div>
-				<div>
-					<dt>{{services.linux.testMachine.plan.2.item}}</dt>
-					<dd>{{services.linux.testMachine.plan.2.result}}</dd>
-				</div>
-			</dl>
-		</div>
-	</section>
-
-	<section class="home-service home-service--art-left linux-support" aria-labelledby="linux-support">
+	<section class="home-service linux-support" aria-labelledby="linux-support">
 		<div class="page-container home-service__layout">
 			<div class="home-service__copy">
 				<h2 id="linux-support">{{services.linux.support.title}}</h2>

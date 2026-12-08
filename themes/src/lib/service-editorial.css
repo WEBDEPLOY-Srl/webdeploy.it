@@ -255,14 +255,8 @@
   max-width: 35rem;
 }
 
-.service-catalog .service-catalog__service--consulting .design-art-stage,
-.service-detail--consulting .consulting-visual .design-art-stage {
+.service-catalog .service-catalog__service--consulting .design-art-stage {
   width: min(100%, 18rem);
-}
-
-.service-detail--consulting .consulting-visual {
-  align-content: center;
-  gap: 1.25rem;
 }
 
 .backup-band,
@@ -376,7 +370,7 @@
 .service-detail--backup .backup-hero-art {
 	order: 0;
 	width: 100%;
-	max-width: 42rem;
+	max-width: 29rem;
 	margin: 0 auto;
 }
 
