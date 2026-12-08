@@ -1,7 +1,7 @@
 {
 	"name": "webdeploy-it",
 	"private": true,
-	"version": "2.2.5",
+	"version": "2.2.6",
 	"type": "module",
 	"license": "AGPL-3.0-only",
 	"repository": {

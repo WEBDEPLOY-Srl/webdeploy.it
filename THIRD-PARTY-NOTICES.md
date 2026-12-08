@@ -73,7 +73,7 @@ licence, and their use implies no affiliation or endorsement.
 The theme prototype has 51 local marks under `themes/static/tool-marks/`. The source map
 [`themes/src/lib/assets/toolBrands.json`](./themes/src/lib/assets/toolBrands.json) maps each
 asset path to its upstream source URL and, when supplied, its trademark policy and notice.
-The dark theme displays reduced-resolution PNG renditions of these marks. Keep the source map with the files. These marks identify the products only; they remain the property
+The dark theme displays the original tool logo assets. Keep the source map with the files. These marks identify the products only; they remain the property
 of their owners, and their appearance does not imply affiliation or endorsement.
 
 The inventory covers Actual Budget, AFFiNE, Alpine Linux, Ansible, Arch Linux, BorgBackup,

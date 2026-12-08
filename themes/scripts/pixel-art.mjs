@@ -3,7 +3,6 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve, sep } from 'node:path';
-import decodeIco from 'decode-ico';
 import sharp from 'sharp';
 
 const spriteDirectory = '/assets/pixel/';
@@ -22,29 +21,17 @@ function candidates(tag, name) {
 	return value ? value.split(',').map((part) => part.trim().split(/\s+/)[0]) : [];
 }
 
-function gridSize(src, tag) {
-	if (src.startsWith('/tool-marks/') || src.includes('/media/tools/')) return 16;
+function gridSize(tag) {
 	if (/ws-demo__(?:frame|preview)|kiosk-demo__frame/.test(tag)) return 128;
 	if (tag.includes('article-image') || tag.includes('newsletter-story__image')) return 96;
-	if (tag.includes('news-card__image') || src.includes('borgbackup-logo')) return 64;
+	if (tag.includes('news-card__image')) return 64;
 	return 32;
-}
-
-async function openImage(path) {
-	if (!path.endsWith('.ico')) return sharp(path);
-	const entries = decodeIco(await readFile(path));
-	const icon = entries.sort((a, b) => b.width * b.height - a.width * a.height)[0];
-	if (!icon) throw new Error('Empty icon: ' + path);
-	const bytes = Buffer.from(icon.data);
-	return icon.type === 'png' ? sharp(bytes) : sharp(bytes, {
-		raw: { width: icon.width, height: icon.height, channels: 4 }
-	});
 }
 
 async function generateSprite(stage, staticRoot, src, size) {
 	const path = resolve(stage, '.' + src);
 	if (!path.startsWith(stage + sep)) throw new Error('Image outside night build: ' + src);
-	const original = await openImage(path);
+	const original = sharp(path);
 	const {width, height} = await original.metadata();
 	const scale = Math.min(1, size / Math.max(width, height));
 	const w = Math.max(1, Math.round(width * scale));
@@ -63,7 +50,8 @@ async function generateSprite(stage, staticRoot, src, size) {
 function keepOriginal(src, tag) {
 	return /\bsite-logo__image\b/.test(tag) || /\/(?:webdeploy-icon|wd-wordmark|webdeploy-logo)[.-]/.test(src)
 		|| src.includes('/neon-cafe-workshop.') || src.startsWith('/images/dark-services/')
-		|| src.startsWith(spriteDirectory);
+		|| src.startsWith('/tool-marks/') || src.startsWith('/assets/media/tools/')
+		|| src.includes('/borgbackup-logo.') || src.startsWith(spriteDirectory);
 }
 
 export async function pixelateNightPages(stage, pages, staticRoot) {
@@ -84,7 +72,7 @@ export async function pixelateNightPages(stage, pages, staticRoot) {
 			const sources = block.match(/<source\b[^>]*>/gi) ?? [];
 			const variants = [...sources, img].flatMap((tag) => candidates(tag, 'srcset'));
 			const selected = img.includes('news-card__image') && variants.length ? variants[0] : src;
-			const size = gridSize(src, img);
+			const size = gridSize(img);
 			const key = selected + ':' + size;
 			if (!sprites.has(key)) sprites.set(key, await generateSprite(stage, staticRoot, selected, size));
 			const {url, w, h} = sprites.get(key);

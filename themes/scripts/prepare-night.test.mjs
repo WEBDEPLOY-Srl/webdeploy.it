@@ -58,6 +58,9 @@ test('prepares a dark snapshot from the current vanilla build with resolvable as
 			const src = img.match(/\ssrc="([^"]+)"/)?.[1] ?? '';
 			if (img.includes('site-logo__image')) {
 				assert.match(src, /^\/assets\/media\/webdeploy-icon-96\.[a-f0-9]+\.png$/);
+			} else if (/^\/(?:tool-marks\/|assets\/media\/tools\/)|\/borgbackup-logo\./.test(src)) {
+				assert.doesNotMatch(img, /night-pixel-art/);
+				assert.ok(existsSync(join(outputDirectory, src)));
 			} else if (path === join(outputDirectory, 'index.html') && !img.includes('night-pixel-art')) {
 				assert.match(src, /\bneon-cafe-workshop\.|^\/images\/dark-services\/(linux|archive|managed-host)-pixel\.png$/);
 			} else {
@@ -67,7 +70,11 @@ test('prepares a dark snapshot from the current vanilla build with resolvable as
 			}
 		}
 	}
-	assert.equal([...home.matchAll(/<img class="night-pixel-art"/g)].length, 51);
+	assert.equal([...home.matchAll(/<img\b[^>]*\ssrc="\/tool-marks\//g)].length, 51);
+	const consulting = readFileSync(join(outputDirectory, 'services/consulting.html'), 'utf8');
+	assert.match(consulting, /<img\b[^>]*src="\/assets\/media\/tools\//);
+	const backup = readFileSync(join(outputDirectory, 'services/backup.html'), 'utf8');
+	assert.match(backup, /<img\b[^>]*src="[^"]*\/borgbackup-logo\.[a-f0-9]+\.svg"/);
 	assert.match(home, /<picture\b[^>]*>[\s\S]*?data:image\/avif;base64,[\s\S]*?neon-cafe-workshop/);
 	const news = readFileSync(join(outputDirectory, 'news.html'), 'utf8');
 	assert.doesNotMatch(news, /\b(?:srcset|imagesrcset)="[^"]*\/assets\/media\//);
