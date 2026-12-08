@@ -224,7 +224,8 @@
 		grid-area: heading;
 		position: relative;
 		z-index: 1;
-		margin: 0;
+		/* Bring the feathered photo edge up to the headline’s baseline. */
+		margin: 0 0 -.3em;
 		font: 500 clamp(5rem, 10.9vw, 10.9rem)/.93 'Cormorant Garamond', Georgia, serif;
 		letter-spacing: -.055em;
 		color: #172d40;

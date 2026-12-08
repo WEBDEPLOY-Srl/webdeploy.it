@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.4] - 2026-12-08
+
+### Changed
+
+- Bring the masked Lago Santo photograph closer to the inWD homepage headline.
+
 ## [2.5.3] - 2026-12-08
 
 ### Fixed
