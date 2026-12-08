@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.5] - 2026-12-08
+
+### Changed
+
+- Tighten the inWD homepage headline-to-photo spacing by another 4px.
+
 ## [2.5.4] - 2026-12-08
 
 ### Changed
