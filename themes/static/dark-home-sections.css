@@ -79,7 +79,9 @@
   display: block;
   overflow: hidden;
   aspect-ratio: 3 / 2;
-  background-color: #07111b;
+  background-color: #08121d;
+  background-image: linear-gradient(rgb(0 240 255 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(0 240 255 / 0.045) 1px, transparent 1px);
+  background-size: 12px 12px;
   border-bottom: 1px solid color-mix(in srgb, var(--card-accent) 55%, var(--services-edge));
 }
 
@@ -98,10 +100,14 @@
   object-fit: cover;
 }
 
-.home-service-card--inwd .home-service-card__art {
-  background-color: #08121d;
-  background-image: linear-gradient(rgb(0 240 255 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(0 240 255 / 0.045) 1px, transparent 1px);
-  background-size: 12px 12px;
+.home-services-spread__filters {
+  position: absolute;
+}
+
+.home-service-card--linux .home-service-card__art img,
+.home-service-card--backup .home-service-card__art img {
+  object-fit: contain;
+  filter: url(#wd-service-ink);
 }
 
 .home-service-card--inwd .home-service-card__art img {

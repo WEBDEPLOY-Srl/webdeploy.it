@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-12-08
+
+### Changed
+
+- Use the Linux and encrypted backup illustrations from the light homepage on the WEBDEPLOY homepage, with its cyan and magenta service-card treatment.
+
 ## [2.2.0] - 2026-12-06
 
 ### Changed
