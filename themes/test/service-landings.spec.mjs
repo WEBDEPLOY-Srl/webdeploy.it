@@ -50,3 +50,18 @@ test('workday checks sit beside their introduction on desktop and below it on a 
 		}
 	}
 });
+
+test('Linux section navigation reaches each stage of the pilot without JavaScript', async ({ page }) => {
+	for (const query of ['', '?__wd_pane=night']) {
+		await page.goto('/services/linux-workstations' + query);
+		const navigation = page.getByRole('navigation', { name: 'On this page' });
+		for (const id of ['linux-test-machine', 'linux-inventory', 'linux-testing', 'linux-support']) {
+			await navigation.locator('a[href="#' + id + '"]').click();
+			expect(new URL(page.url()).hash).toBe('#' + id);
+			await expect(page.locator('h2#' + id)).toBeInViewport();
+		}
+		const art = page.locator('img.linux-pilot__illustration');
+		await art.scrollIntoViewIfNeeded();
+		await expect.poll(() => art.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+	}
+});

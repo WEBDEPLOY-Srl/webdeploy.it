@@ -115,7 +115,14 @@ export const it = {
 				'Come WEBDEPLOY porta le postazioni da Windows a Linux: elenchi di software e dispositivi concordati con te, test concordati, una postazione di prova, poi gestione inWD.',
 			imageAlt:
 				'Emblema inWD Host gestito: un rack di tre server con spie di stato, ricoperto di foglie e vegetazione',
-			heroHeadline: 'Passa a Linux. Parti da una postazione.',
+			sectionNav: {
+				label: 'In questa pagina',
+				scope: 'Ambito del progetto pilota',
+				checks: 'Verifiche operative',
+				rollout: 'Migrazione',
+				support: 'Assistenza'
+			},
+			heroHeadline: { first: 'Passa a Linux.', second: 'Parti da una postazione.' },
 			subtitle: 'Verifica una giornata reale su una postazione Linux prima che cambi il team.',
 			description:
 				'Raccogliamo software, account e dispositivi da cui dipende il tuo team, concordiamo come testarli e li proviamo su una postazione pilota prima del passaggio.',

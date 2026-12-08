@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-08
+
+### Changed
+
+- Restyle Linux workstation migration in both themes with a framed interactive demo, an illustrated pilot brief, and a connected rollout sequence.
+
 ## [2.3.0] - 2026-12-08
 
 ### Changed

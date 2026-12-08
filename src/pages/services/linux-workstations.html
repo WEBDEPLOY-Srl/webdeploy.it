@@ -4,7 +4,11 @@
 	<section class="home-service linux-intro" aria-labelledby="linux-title">
 		<div class="page-container home-service__layout linux-intro__layout">
 			<div class="home-service__copy linux-intro__copy">
-				<h1 id="linux-title" class="section-title">{{services.linux.heroHeadline}}</h1>
+				<div class="linux-nameplate">
+					<svg viewBox="0 0 24 24" aria-hidden="true">{{>marks/kernel-org}}</svg>
+					<span>{{services.linux.title}}</span>
+				</div>
+				<h1 id="linux-title" class="section-title"><span>{{services.linux.heroHeadline.first}}</span> <span class="linux-title__invitation">{{services.linux.heroHeadline.second}}</span></h1>
 				<p class="home-service__subtitle linux-intro__subtitle">{{services.linux.subtitle}}</p>
 				<p class="section-lead">{{services.linux.description}}</p>
 				<div class="linux-intro__actions">
@@ -28,6 +32,15 @@
 		</div>
 	</section>
 
+	<nav class="linux-section-nav" aria-label="{{services.linux.sectionNav.label}}">
+		<div class="linux-section-nav__inner">
+			<a href="#linux-test-machine">{{services.linux.sectionNav.scope}} <span aria-hidden="true">↓</span></a>
+			<a href="#linux-inventory">{{services.linux.sectionNav.checks}} <span aria-hidden="true">↓</span></a>
+			<a href="#linux-testing">{{services.linux.sectionNav.rollout}} <span aria-hidden="true">↓</span></a>
+			<a href="#linux-support">{{services.linux.sectionNav.support}} <span aria-hidden="true">↓</span></a>
+		</div>
+	</nav>
+
 	<section class="home-service linux-pilot" aria-labelledby="linux-test-machine">
 		<div class="page-container linux-pilot__layout">
 			<div class="home-service__copy">
@@ -35,20 +48,31 @@
 				<p class="home-service__subtitle">{{services.linux.testMachine.subtitle}}</p>
 				<p class="section-lead">{{services.linux.testMachine.body}}</p>
 			</div>
-			<dl class="linux-pilot__details" aria-label="{{services.linux.testMachine.planLabel}}">
-				<div>
-					<dt>{{services.linux.testMachine.plan.0.item}}</dt>
-					<dd>{{services.linux.testMachine.plan.0.result}}</dd>
-				</div>
-				<div>
-					<dt>{{services.linux.testMachine.plan.1.item}}</dt>
-					<dd>{{services.linux.testMachine.plan.1.result}}</dd>
-				</div>
-				<div>
-					<dt>{{services.linux.testMachine.plan.2.item}}</dt>
-					<dd>{{services.linux.testMachine.plan.2.result}}</dd>
-				</div>
-			</dl>
+			<div class="linux-pilot__sheet">
+				<img
+					class="linux-pilot__illustration"
+					src="/images/linux-pilot-peripherals.webp"
+					width="900"
+					height="360"
+					loading="lazy"
+					decoding="async"
+					alt=""
+				/>
+				<dl class="linux-pilot__details" aria-label="{{services.linux.testMachine.planLabel}}">
+					<div>
+						<dt>{{services.linux.testMachine.plan.0.item}}</dt>
+						<dd>{{services.linux.testMachine.plan.0.result}}</dd>
+					</div>
+					<div>
+						<dt>{{services.linux.testMachine.plan.1.item}}</dt>
+						<dd>{{services.linux.testMachine.plan.1.result}}</dd>
+					</div>
+					<div>
+						<dt>{{services.linux.testMachine.plan.2.item}}</dt>
+						<dd>{{services.linux.testMachine.plan.2.result}}</dd>
+					</div>
+				</dl>
+			</div>
 		</div>
 	</section>
 

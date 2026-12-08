@@ -1,16 +1,24 @@
 /* SPDX-FileCopyrightText: 2026 WEBDEPLOY S.R.L.
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-.service-detail--linux .linux-intro {
-	padding-block: clamp(2.5rem, 5vw, 4.5rem);
-	border-bottom: 1px solid var(--editorial-rule);
-	background: var(--editorial-paper);
+.service-detail--linux {
+	--linux-exhibit: #172d40;
+	--linux-exhibit-muted: #d1dbe1;
+	--linux-exhibit-rail: rgba(255, 255, 255, 0.52);
+	--linux-sheet-art: #e7edeb;
 }
 
-.service-detail--linux .linux-intro .home-service__layout {
+.service-detail--linux .home-service.linux-intro {
+	padding-block: clamp(2.75rem, 5vw, 4.75rem) clamp(3.5rem, 7vw, 6rem);
+	border-bottom: 1px solid var(--editorial-rule);
+	background: #f7f5ef;
+}
+
+.service-detail--linux .linux-intro .linux-intro__layout {
+	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	grid-template-areas: 'copy' 'art';
-	gap: clamp(1.75rem, 4vw, 3.5rem);
+	gap: clamp(2rem, 4.5vw, 4rem);
 	align-items: start;
 }
 
@@ -21,24 +29,26 @@
 
 .service-detail--linux .linux-intro .section-title {
 	max-width: 16ch;
-	font-size: clamp(3rem, 6vw, 5.5rem);
-	line-height: 0.94;
+	font-size: clamp(3rem, 6.2vw, 5.7rem);
+	line-height: 0.92;
 	text-wrap: balance;
 }
 
 .service-detail--linux .linux-intro__subtitle {
 	max-width: 36rem;
-	margin-top: 1.05rem;
-	font-family: var(--editorial-sans);
-	font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+	margin-top: 1.1rem;
+	color: var(--editorial-accent);
+	font-family: var(--editorial-mono);
+	font-size: clamp(1.05rem, 1.7vw, 1.3rem);
 	font-weight: 600;
 	line-height: 1.45;
 }
 
 .service-detail--linux .linux-intro .section-lead {
 	max-width: 39rem;
-	margin-top: 0.85rem;
-	font-size: clamp(1rem, 1.35vw, 1.1rem);
+	margin-top: 0.95rem;
+	font-size: clamp(1rem, 1.3vw, 1.1rem);
+	line-height: 1.7;
 }
 
 .service-detail--linux .linux-intro__actions {
@@ -46,7 +56,7 @@
 	flex-wrap: wrap;
 	gap: 0.65rem 1rem;
 	align-items: center;
-	margin-top: 1.35rem;
+	margin-top: 1.5rem;
 }
 
 .service-detail--linux .linux-action {
@@ -93,25 +103,104 @@
 	outline-offset: 3px;
 }
 
-.service-detail--linux .linux-intro__art {
+.service-detail--linux .linux-intro .linux-intro__art {
+	position: relative;
+	isolation: isolate;
 	grid-area: art;
-	width: min(100%, 28rem);
-	max-width: 28rem;
-	justify-self: center;
+	width: min(100%, 35rem);
+	max-width: 35rem;
 	margin: 0 auto;
+	padding: clamp(1rem, 2.5vw, 1.65rem);
+	border: 1px solid var(--editorial-ink);
+	background-color: var(--linux-exhibit);
+	background-image: radial-gradient(circle, rgb(234 242 226 / 15%) 1px, transparent 1.2px),
+		radial-gradient(ellipse at 50% 40%, #335862, var(--linux-exhibit) 75%);
+	background-size: 18px 18px, 100% 100%;
+	box-shadow: 8px 8px 0 var(--editorial-rule);
 }
 
-.service-detail--linux .linux-intro__art .ws-demo__frame {
-	filter: drop-shadow(0 1rem 1.5rem rgba(23, 45, 64, 0.15));
+.service-detail--linux .linux-intro .linux-intro__art::before,
+.service-detail--linux .linux-intro .linux-intro__art::after {
+	position: absolute;
+	z-index: 2;
+	width: 1rem;
+	height: 1rem;
+	border-color: var(--editorial-accent);
+	border-style: solid;
+	content: '';
+	pointer-events: none;
+}
+
+.service-detail--linux .linux-intro .linux-intro__art::before {
+	top: -0.35rem;
+	left: -0.35rem;
+	border-width: 2px 0 0 2px;
+}
+
+.service-detail--linux .linux-intro .linux-intro__art::after {
+	right: -0.35rem;
+	bottom: -0.35rem;
+	border-width: 0 2px 2px 0;
+}
+
+.service-detail--linux .linux-intro .linux-intro__art .ws-demo {
+	position: relative;
+	z-index: 1;
+	gap: 0.9rem;
+	width: 100%;
+	max-width: none;
+}
+
+.service-detail--linux .linux-intro .linux-intro__art .ws-demo__device {
+	width: min(100%, 24rem);
+	justify-self: center;
+}
+
+.service-detail--linux .linux-intro .linux-intro__art .ws-demo__frame {
+	filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.45)) drop-shadow(0 0.8rem 1.3rem rgba(0, 0, 0, 0.45));
+}
+
+.service-detail--linux .linux-intro .linux-intro__art .ws-demo__controls {
+	justify-content: center;
+	gap: 0.5rem;
+	width: 100%;
+}
+
+.service-detail--linux .linux-intro .linux-intro__art .ws-demo__controls button {
+	min-height: 2.75rem;
+	padding: 0.6rem 0.8rem;
+	border: 1px solid #90a5b0;
+	background: #fff;
+	color: var(--editorial-ink);
+	font-family: var(--editorial-mono);
+	font-size: 0.78rem;
+	font-weight: 500;
+	line-height: 1.25;
+	transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.service-detail--linux .linux-intro .linux-intro__art .ws-demo__controls button:hover,
+.service-detail--linux .linux-intro .linux-intro__art .ws-demo__controls button[aria-pressed='true'] {
+	border-color: var(--editorial-accent);
+	background: var(--editorial-accent);
+	color: #fff;
+}
+
+.service-detail--linux .linux-intro .linux-intro__art .ws-demo__controls button:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 3px;
 }
 
 .service-detail--linux .linux-demo-caption {
-	max-width: 33rem;
-	margin: 0.85rem auto 0;
-	color: var(--editorial-muted);
-	font-size: 0.8rem;
-	line-height: 1.55;
-	text-align: center;
+	max-width: 36rem;
+	margin: 0.1rem auto 0;
+	padding-top: 0.8rem;
+	border-top: 1px solid var(--linux-exhibit-rail);
+	color: var(--linux-exhibit-muted);
+	font-family: var(--editorial-sans);
+	font-size: 0.78rem;
+	line-height: 1.6;
+	text-align: left;
 }
 
 .service-detail--linux .linux-demo-caption p {
@@ -124,11 +213,103 @@
 
 .service-detail--linux .linux-demo-caption .home-service__credit {
 	margin-top: 0;
+	color: inherit;
 	font-size: inherit;
 }
 
-.service-detail--linux .linux-checks {
+.service-detail--linux .linux-pilot,
+.service-detail--linux .home-service.linux-checks {
 	background: var(--editorial-paper);
+}
+
+.service-detail--linux .linux-pilot__layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-areas: 'copy' 'details';
+	gap: clamp(2rem, 5vw, 4rem);
+	align-items: start;
+}
+
+.service-detail--linux .linux-pilot__layout .home-service__copy {
+	grid-area: copy;
+	max-width: 42rem;
+}
+
+.service-detail--linux .linux-pilot__layout h2 {
+	max-width: 19ch;
+	font-size: clamp(2.75rem, 5vw, 4rem);
+	line-height: 0.96;
+}
+
+.service-detail--linux .linux-pilot__layout .home-service__subtitle {
+	margin-top: 1.15rem;
+	font-family: var(--editorial-mono);
+	font-size: clamp(1rem, 1.5vw, 1.2rem);
+	line-height: 1.45;
+}
+
+.service-detail--linux .linux-pilot__layout .section-lead {
+	margin-top: 1rem;
+	font-size: 1rem;
+	line-height: 1.7;
+}
+
+.service-detail--linux .linux-pilot__sheet {
+	grid-area: details;
+	min-width: 0;
+	padding: clamp(1rem, 2.5vw, 1.5rem);
+	border: 1px solid var(--editorial-rule);
+	border-top: 3px solid var(--editorial-accent);
+	background: var(--editorial-soft);
+	box-shadow: 5px 5px 0 var(--editorial-rule);
+}
+
+.service-detail--linux .linux-pilot__illustration {
+	display: block;
+	width: 100%;
+	max-height: 14rem;
+	box-sizing: border-box;
+	object-fit: contain;
+	padding: 0.8rem 1rem;
+	border-bottom: 1px solid var(--editorial-rule);
+	background: var(--linux-sheet-art);
+}
+
+.service-detail--linux .linux-pilot__details {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	margin: 0;
+}
+
+.service-detail--linux .linux-pilot__details > div {
+	display: grid;
+	grid-template-columns: minmax(8.75rem, 0.72fr) minmax(0, 1.28fr);
+	gap: 1rem;
+	align-items: baseline;
+	padding-block: 1rem;
+	border-top: 1px solid var(--editorial-rule);
+}
+
+.service-detail--linux .linux-pilot__details > div:first-child {
+	border-top: 0;
+}
+
+.service-detail--linux .linux-pilot__details dt {
+	color: var(--editorial-accent);
+	font-family: var(--editorial-mono);
+	font-size: 0.82rem;
+	font-weight: 600;
+	line-height: 1.45;
+}
+
+.service-detail--linux .linux-pilot__details dd {
+	margin: 0;
+	color: var(--editorial-ink);
+	font-family: var(--editorial-sans);
+	font-size: 1rem;
+	font-weight: 500;
+	line-height: 1.55;
 }
 
 .service-detail--linux .linux-checks .home-service__layout {
@@ -142,6 +323,10 @@
 .service-detail--linux .linux-checks .home-service__copy {
 	grid-area: copy;
 	max-width: 38rem;
+}
+
+.service-detail--linux .linux-checks .home-service__copy h2 {
+	max-width: 18ch;
 }
 
 .service-detail--linux .inventory {
@@ -159,18 +344,21 @@
 	font-family: var(--editorial-sans);
 	font-size: 0.875rem;
 	letter-spacing: 0;
-	line-height: 1.55;
+	line-height: 1.6;
 }
 
 .service-detail--linux .inventory__label {
-	margin-bottom: 0.7rem;
+	margin-bottom: 0.9rem;
 	color: var(--editorial-accent);
+	font-family: var(--editorial-mono);
 	font-weight: 600;
 	text-transform: none;
 }
 
 .service-detail--linux .inventory__note {
-	margin-top: 0.75rem;
+	margin-top: 1rem;
+	padding-left: 0.85rem;
+	border-left: 2px solid var(--editorial-accent);
 }
 
 .service-detail--linux .inventory__list {
@@ -178,23 +366,24 @@
 }
 
 .service-detail--linux .inventory__row {
-	gap: 0.3rem 1.25rem;
-	padding-block: 0.85rem;
+	gap: 0.35rem 1.5rem;
+	padding-block: 1.05rem;
 	border-bottom-color: var(--editorial-rule);
 }
 
 .service-detail--linux .inventory__row dt {
 	color: var(--editorial-ink);
 	font-family: var(--editorial-display);
-	font-size: 1.4rem;
+	font-size: clamp(1.45rem, 2vw, 1.8rem);
 	font-weight: 500;
-	line-height: 1.12;
+	line-height: 1.08;
 }
 
 .service-detail--linux .inventory__row dd {
 	color: var(--editorial-muted);
-	font-size: 0.95rem;
-	line-height: 1.55;
+	font-family: var(--editorial-sans);
+	font-size: 0.96rem;
+	line-height: 1.6;
 }
 
 .service-detail--linux .linux-band {
@@ -207,7 +396,7 @@
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	grid-template-areas: 'intro' 'steps';
-	gap: 2rem;
+	gap: clamp(2rem, 5vw, 3rem);
 }
 
 .service-detail--linux .linux-band__intro {
@@ -224,101 +413,76 @@
 }
 
 .service-detail--linux .linux-steps {
+	position: relative;
 	grid-area: steps;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
-	gap: 1.4rem 2rem;
+	gap: 0;
 	margin: 0;
 	padding: 0;
 	list-style: none;
 	counter-reset: linux-step;
 }
 
+.service-detail--linux .linux-steps::before {
+	position: absolute;
+	z-index: 0;
+	top: 1rem;
+	bottom: 1.5rem;
+	left: 1rem;
+	border-left: 1px solid var(--editorial-accent);
+	content: '';
+}
+
 .service-detail--linux .linux-steps li {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	grid-template-columns: 2rem minmax(0, 1fr);
+	gap: 0.15rem 1rem;
 	min-width: 0;
-	padding-top: 0.9rem;
-	border-top: 1px solid var(--editorial-rule);
+	padding: 1.2rem 0;
+	border-bottom: 1px solid var(--editorial-rule);
 	counter-increment: linux-step;
 }
 
 .service-detail--linux .linux-steps li::before {
+	grid-column: 1;
+	grid-row: 1;
+	display: grid;
+	width: 2rem;
+	min-height: 1.75rem;
+	place-items: center;
+	border: 1px solid var(--editorial-accent);
+	background: var(--editorial-soft);
 	color: var(--editorial-accent);
 	font-family: var(--editorial-mono);
-	font-size: 0.8rem;
+	font-size: 0.82rem;
 	font-variant-numeric: tabular-nums;
 	font-weight: 600;
 	content: counter(linux-step, decimal-leading-zero);
 }
 
 .service-detail--linux .linux-steps h3 {
-	margin: 0.55rem 0 0;
+	grid-column: 2;
+	grid-row: 1;
+	align-self: center;
+	margin: 0;
 	color: var(--editorial-ink);
 	font-family: var(--editorial-display);
-	font-size: clamp(1.45rem, 2vw, 1.75rem);
+	font-size: clamp(1.5rem, 2vw, 1.9rem);
 	font-weight: 500;
-	line-height: 1.1;
+	line-height: 1.12;
 }
 
 .service-detail--linux .linux-steps p {
+	grid-column: 2;
+	grid-row: 2;
 	max-width: 38ch;
 	margin: 0.5rem 0 0;
 	color: var(--editorial-muted);
 	font-size: 0.95rem;
-	line-height: 1.55;
-}
-
-.service-detail--linux .linux-pilot {
-	background: var(--editorial-paper);
-}
-
-.service-detail--linux .linux-pilot__layout {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	grid-template-areas: 'copy' 'details';
-	gap: 2rem 4rem;
-	align-items: start;
-}
-
-.service-detail--linux .linux-pilot__layout .home-service__copy {
-	grid-area: copy;
-	max-width: 40rem;
-}
-
-.service-detail--linux .linux-pilot__details {
-	grid-area: details;
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: 0;
-	margin: 0;
-}
-
-.service-detail--linux .linux-pilot__details > div {
-	display: grid;
-	grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
-	gap: 1rem;
-	align-items: baseline;
-	padding-block: 0.85rem;
-	border-top: 1px solid var(--editorial-rule);
-}
-
-.service-detail--linux .linux-pilot__details dt {
-	color: var(--editorial-accent);
-	font-family: var(--editorial-sans);
-	font-size: 0.85rem;
-	font-weight: 600;
-}
-
-.service-detail--linux .linux-pilot__details dd {
-	margin: 0;
-	color: var(--editorial-muted);
-	font-size: 0.95rem;
-	line-height: 1.5;
-}
-
-.service-detail--linux .linux-support .btn-action {
-	min-height: 3rem;
-	margin-top: 1.25rem;
-	padding: 0.8rem 1rem;
+	line-height: 1.6;
 }
 
 .service-detail--linux .linux-support .home-service__layout {
@@ -341,10 +505,17 @@
 	justify-self: center;
 }
 
+.service-detail--linux .linux-support .btn-action {
+	min-height: 3rem;
+	margin-top: 1.25rem;
+	padding: 0.8rem 1rem;
+}
+
 .service-detail--linux .linux-contact {
-	padding-block: clamp(2.5rem, 6vw, 4.5rem);
-	border-top: 1px solid var(--editorial-rule);
-	background: var(--editorial-soft);
+	padding-block: clamp(3rem, 6vw, 5rem);
+	border-top: 1px solid var(--editorial-ink);
+	background: var(--editorial-ink);
+	color: #fff;
 }
 
 .service-detail--linux .linux-contact__layout {
@@ -358,20 +529,31 @@
 .service-detail--linux .linux-contact h2 {
 	max-width: 23ch;
 	margin: 0;
-	color: var(--editorial-ink);
+	color: #fff;
 	font-family: var(--editorial-display);
-	font-size: clamp(2rem, 3.5vw, 3rem);
+	font-size: clamp(2.25rem, 4vw, 3.6rem);
 	font-weight: 500;
-	line-height: 1.02;
+	line-height: 0.98;
 	text-wrap: balance;
 }
 
 .service-detail--linux .linux-contact p {
 	max-width: 48ch;
-	margin: 0.75rem 0 0;
-	color: var(--editorial-muted);
+	margin: 0.85rem 0 0;
+	color: #e5ecef;
 	font-size: 0.95rem;
-	line-height: 1.55;
+	line-height: 1.6;
+}
+
+.service-detail--linux .linux-contact .linux-action--primary {
+	background: var(--editorial-accent);
+	color: #fff;
+}
+
+.service-detail--linux .linux-contact .linux-action--primary:hover {
+	border-color: #fff;
+	background: #fff;
+	color: var(--editorial-ink);
 }
 
 @media (min-width: 40rem) {
@@ -379,44 +561,73 @@
 		grid-template-columns: minmax(10rem, 0.8fr) minmax(0, 1.2fr);
 		align-items: baseline;
 	}
-
-	.service-detail--linux .linux-steps {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
 }
 
-@media (min-width: 64rem) {
-	.service-detail--linux .linux-intro {
-		padding-block: clamp(2rem, 4vw, 3.5rem);
+@media (min-width: 70rem) {
+	.service-detail--linux .home-service.linux-intro {
+		padding-block: clamp(2rem, 4vw, 3.75rem) clamp(3.5rem, 6vw, 5.5rem);
 	}
 
-	.service-detail--linux .linux-intro .home-service__layout {
-		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+	.service-detail--linux .linux-intro .linux-intro__layout {
+		grid-template-columns: minmax(0, 1.03fr) minmax(0, 0.97fr);
 		grid-template-areas: 'copy art';
 		gap: clamp(2.5rem, 5vw, 5rem);
 	}
 
 	.service-detail--linux .linux-intro__copy {
-		padding-top: clamp(1rem, 4vh, 2.5rem);
+		padding-top: clamp(0.75rem, 1.5vh, 1.25rem);
 	}
 
-	.service-detail--linux .linux-intro__art {
-		width: min(100%, 27rem);
-		max-width: 27rem;
+	.service-detail--linux .linux-intro .linux-intro__art {
+		width: min(100%, 35rem);
+	}
+
+	.service-detail--linux .linux-pilot__layout {
+		grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+		grid-template-areas: 'copy details';
+		gap: clamp(2.5rem, 5vw, 5rem);
 	}
 
 	.service-detail--linux .linux-checks .home-service__layout {
-		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+		grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
 		grid-template-areas: 'copy inventory';
 	}
 
 	.service-detail--linux .linux-steps {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: clamp(1rem, 2vw, 1.75rem);
 	}
 
-	.service-detail--linux .linux-pilot__layout {
-		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-		grid-template-areas: 'copy details';
+	.service-detail--linux .linux-steps::before {
+		top: 0.9rem;
+		right: 0;
+		bottom: auto;
+		left: 0;
+		border-top: 1px solid var(--editorial-accent);
+		border-left: 0;
+	}
+
+	.service-detail--linux .linux-steps li {
+		display: block;
+		padding: 0;
+		border: 0;
+	}
+
+	.service-detail--linux .linux-steps li::before {
+		margin-bottom: 0.9rem;
+	}
+
+	.service-detail--linux .linux-steps h3,
+	.service-detail--linux .linux-steps p {
+		display: block;
+	}
+
+	.service-detail--linux .linux-steps h3 {
+		min-height: 2.25em;
+	}
+
+	.service-detail--linux .linux-steps p {
+		margin-top: 0.55rem;
 	}
 
 	.service-detail--linux .linux-support .home-service__layout {
@@ -427,17 +638,17 @@
 }
 
 @media (max-width: 39.99rem) {
-	.service-detail--linux .linux-pilot__details > div {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 0.35rem;
-	}
-
 	.service-detail--linux .linux-intro__copy {
 		padding-inline-end: clamp(3.5rem, 16vw, 4.25rem);
 	}
 
 	.service-detail--linux .linux-intro .section-title {
-		font-size: clamp(2.55rem, 11.5vw, 3.35rem);
+		font-size: clamp(2.55rem, 11vw, 3.35rem);
+	}
+
+	.service-detail--linux .linux-pilot__details > div {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.35rem;
 	}
 
 	.service-detail--linux .linux-contact__layout {
@@ -446,7 +657,31 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.service-detail--linux .linux-action {
+	.service-detail--linux .linux-action,
+	.service-detail--linux .linux-intro .linux-intro__art .ws-demo__controls button {
 		transition: none;
 	}
 }
+
+/* A printed work order: the desk invitation, then a contrasting evidence sheet. */
+.service-detail--linux #linux-title { max-width: none; font-size: clamp(2.65rem, 5.25vw, 5rem); }
+.service-detail--linux #linux-title span { display: block; }
+.service-detail--linux .linux-title__invitation { font-style: italic; }
+
+.service-detail--linux .home-service.linux-checks {
+	background: #173c3b;
+	color: #f8f6ed;
+}
+.service-detail--linux .home-service.linux-checks h2 { color: #f8f6ed; }
+.service-detail--linux .home-service.linux-checks .home-service__subtitle { color: #d2dfbc; }
+.service-detail--linux .home-service.linux-checks .section-lead { color: #e0e8de; }
+.service-detail--linux .linux-checks .inventory {
+	box-sizing: border-box;
+	padding: clamp(1rem, 2.6vw, 2.3rem);
+	border-block-start: .35rem solid #aa603f;
+	background: #faf7ed;
+	color: #172d40;
+	box-shadow: .4rem .4rem 0 #0d2d2b;
+}
+.service-detail--linux .inventory__row:nth-child(even) { background: #efefe4; }
+.service-detail--linux .inventory__row { padding-inline: .5rem; }

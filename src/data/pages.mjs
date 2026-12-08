@@ -161,7 +161,7 @@ export const pages = [
 		file: 'services/linux-workstations.html',
 		title: 'services.linux.title',
 		description: 'services.linux.metaDescription',
-		styles: ['components/workstation', 'pages/services-linux-workstations'],
+		styles: ['components/workstation', 'components/linux-section-nav', 'pages/services-linux-workstations'],
 		kind: 'service',
 		serviceType: 'Linux workstation migration',
 		image: '/images/og/linux.jpg'

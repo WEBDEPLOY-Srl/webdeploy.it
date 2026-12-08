@@ -115,7 +115,14 @@ export const en = {
 				'How WEBDEPLOY moves workstations from Windows to Linux: software and device lists agreed with you, agreed tests, a test workstation, then inWD management.',
 			imageAlt:
 				'inWD Managed Host emblem: a three-unit server rack with status lights, overgrown with leaves and foliage',
-			heroHeadline: 'Move to Linux. Start with one desk.',
+			sectionNav: {
+				label: 'On this page',
+				scope: 'Pilot scope',
+				checks: 'Workday checks',
+				rollout: 'Rollout',
+				support: 'Ongoing support'
+			},
+			heroHeadline: { first: 'Move to Linux.', second: 'Start with one desk.' },
 			subtitle: 'Check a real workday on one Linux workstation before your team switches.',
 			description:
 				'We map the software, accounts and devices your team depends on, agree how to test each one, then use a pilot workstation to find gaps before rollout.',

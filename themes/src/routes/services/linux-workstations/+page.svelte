@@ -2,8 +2,10 @@
 	import { t, tObj } from '$lib/i18n';
 	import '$lib/service-editorial.css';
 	import '$lib/linux-workstations.css';
+	import '../../../../../src/assets/css/components/linux-section-nav.css';
 	import Seo from '$lib/components/Seo.svelte';
 	import WorkstationDemo from '$lib/components/WorkstationDemo.svelte';
+	import pilotPeripherals from '../../../../../src/static/images/linux-pilot-peripherals.webp?url';
 	import workstationPreview from '../../../../../src/static/images/workstation-screen-preview.webp?url';
 
 	type Example = { item: string; result: string };
@@ -38,7 +40,11 @@
 					<span aria-hidden="true">←</span>
 					{t('services.allServices')}
 				</a>
-				<h1 id="linux-title" class="section-title">{t('services.linux.heroHeadline')}</h1>
+				<div class="linux-nameplate">
+					<img src="/design-art/linux.webp" width="700" height="700" alt="" />
+					<span>{t('services.linux.title')}</span>
+				</div>
+				<h1 id="linux-title" class="section-title"><span>{t('services.linux.heroHeadline.first')}</span> <span class="linux-title__invitation">{t('services.linux.heroHeadline.second')}</span></h1>
 				<p class="home-service__subtitle linux-intro__subtitle">{t('services.linux.subtitle')}</p>
 				<p class="section-lead">{t('services.linux.description')}</p>
 				<div class="linux-intro__actions">
@@ -63,6 +69,15 @@
 		</div>
 	</section>
 
+	<nav class="linux-section-nav" aria-label={t('services.linux.sectionNav.label')}>
+		<div class="linux-section-nav__inner">
+			<a href="#linux-test-machine">{t('services.linux.sectionNav.scope')} <span aria-hidden="true">↓</span></a>
+			<a href="#linux-inventory">{t('services.linux.sectionNav.checks')} <span aria-hidden="true">↓</span></a>
+			<a href="#linux-testing">{t('services.linux.sectionNav.rollout')} <span aria-hidden="true">↓</span></a>
+			<a href="#linux-support">{t('services.linux.sectionNav.support')} <span aria-hidden="true">↓</span></a>
+		</div>
+	</nav>
+
 	<section class="home-service linux-pilot" aria-labelledby="linux-test-machine">
 		<div class="page-container linux-pilot__layout">
 			<div class="home-service__copy">
@@ -70,14 +85,25 @@
 				<p class="home-service__subtitle">{t('services.linux.testMachine.subtitle')}</p>
 				<p class="section-lead">{t('services.linux.testMachine.body')}</p>
 			</div>
-			<dl class="linux-pilot__details" aria-label={t('services.linux.testMachine.planLabel')}>
-				{#each tObj<PilotDetail[]>('services.linux.testMachine.plan') ?? [] as detail (detail.item)}
-					<div>
-						<dt>{detail.item}</dt>
-						<dd>{detail.result}</dd>
-					</div>
-				{/each}
-			</dl>
+			<div class="linux-pilot__sheet">
+				<img
+					class="linux-pilot__illustration"
+					src={pilotPeripherals}
+					width="900"
+					height="360"
+					loading="lazy"
+					decoding="async"
+					alt=""
+				/>
+				<dl class="linux-pilot__details" aria-label={t('services.linux.testMachine.planLabel')}>
+					{#each tObj<PilotDetail[]>('services.linux.testMachine.plan') ?? [] as detail (detail.item)}
+						<div>
+							<dt>{detail.item}</dt>
+							<dd>{detail.result}</dd>
+						</div>
+					{/each}
+				</dl>
+			</div>
 		</div>
 	</section>
 
