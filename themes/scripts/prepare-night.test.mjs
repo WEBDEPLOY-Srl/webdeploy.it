@@ -61,6 +61,11 @@ test('prepares a dark snapshot from the current vanilla build with resolvable as
 			} else if (/\b(?:article-image|news-card__image|newsletter-story__image)\b/.test(img)) {
 				assert.match(src, /^\/assets\/media\//);
 				assert.doesNotMatch(img, /night-pixel-art/);
+			} else if (img.includes('linux-section-photo__image')) {
+				assert.match(src, /^\/assets\/media\/images\/linux-field\//);
+				assert.doesNotMatch(img, /night-pixel-art/);
+				assert.match(img, /srcset="[^"]*480w,/);
+				assert.ok(existsSync(join(outputDirectory, src)));
 			} else if (/^\/(?:tool-marks\/|assets\/media\/tools\/)|\/borgbackup-logo\./.test(src)) {
 				assert.doesNotMatch(img, /night-pixel-art/);
 				assert.ok(existsSync(join(outputDirectory, src)));

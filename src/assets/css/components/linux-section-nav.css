@@ -50,6 +50,12 @@
 .linux-section-nav a:hover { background: rgb(203 231 236 / 12%); }
 .linux-section-nav a:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
 
+/* Concise section headings share a scale across the pilot, checks and closing CTA. */
+:is(.linux-page, .service-detail--linux) section[aria-labelledby] h2[id] {
+	max-width: none;
+	font-size: clamp(2rem, 3.8vw, 3.5rem);
+}
+
 .linux-page h2[id] { scroll-margin-block-start: 6rem; }
 
 @media (max-width: 40rem) {

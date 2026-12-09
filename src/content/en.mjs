@@ -145,6 +145,10 @@ export const en = {
 				'How WEBDEPLOY moves workstations from Windows to Linux: software and device lists agreed with you, agreed tests, a test workstation, then inWD management.',
 			imageAlt:
 				'inWD Managed Host emblem: a three-unit server rack with status lights, overgrown with leaves and foliage',
+			photos: {
+				lakeshoreAlt: 'Weathered wood beside a still lake.',
+				bridgeAlt: 'Tower Bridge illuminated above the Thames at night.'
+			},
 			sectionNav: {
 				label: 'On this page',
 				scope: 'Pilot scope',
@@ -160,7 +164,7 @@ export const en = {
 			seeChecks: 'See what we test',
 			emailSubject: 'Linux%20workstation%20pilot',
 			inventory: {
-				title: 'Tasks to prove on the pilot',
+				title: 'Workday checks',
 				subtitle: 'Each everyday job becomes a check with a visible result',
 				body: 'We list the software and peripherals your team uses, then agree the pass condition for each. If something lacks a Linux version, we find a replacement or a way to keep it running.',
 				examplesLabel: 'What a pass can look like',
@@ -175,7 +179,7 @@ export const en = {
 				examplesNote: 'Your team sets the exact list and acceptance criteria.'
 			},
 			testing: {
-				title: 'A decision path before rollout',
+				title: 'Before rollout',
 				subtitle: 'Ready means the agreed test passed',
 				body: 'Review the results with the people who will use Linux. For anything that does not pass, agree a Linux version, replacement or workable way to keep using it.',
 				steps: [
@@ -186,7 +190,7 @@ export const en = {
 				]
 			},
 			testMachine: {
-				title: 'One workstation before the team moves',
+				title: 'Pilot scope',
 				subtitle: 'The pilot is scoped with the people who will use it',
 				body: 'Before the wider switch, one Linux workstation is set up for testing. You agree with us who uses it, for how long and which tasks they cover, so the people who will use Linux every day can spot problems early.',
 				planLabel: 'What the pilot covers',
@@ -216,14 +220,14 @@ export const en = {
 					'Black desk with four monitors, one on a raised arm, a keyboard and mouse, and a tower PC glowing red underneath'
 			},
 			support: {
-				title: 'Maintained after the switch',
+				title: 'Ongoing support',
 				subtitle: 'Enrolled in inWD',
 				body: 'After the switch each workstation is enrolled in inWD, our managed service, the same way a server is. Once enrolled, we keep it updated and fix problems remotely from the inWD panel at console.inwd.org, so nobody has to bring machines to us.',
 				link: 'About inWD',
 				imageAlt:
 					'inWD Trunk / Rack emblem: a broken tree trunk with three server rack units, leafy sprigs at its roots'
 			},
-			contactTitle: 'Planning a Linux pilot?',
+			contactTitle: 'Plan your pilot',
 			contactBody: 'Tell us which programs, accounts and devices you need to check on a pilot workstation.'
 		},
 		backup: {

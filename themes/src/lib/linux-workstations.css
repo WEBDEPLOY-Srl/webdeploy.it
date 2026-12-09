@@ -122,7 +122,7 @@
 .service-detail--linux .linux-pilot__layout {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
-	grid-template-areas: 'copy' 'details';
+	grid-template-areas: 'copy' 'photo';
 	gap: clamp(2rem, 5vw, 4rem);
 	align-items: start;
 }
@@ -151,21 +151,33 @@
 	line-height: 1.7;
 }
 
-.service-detail--linux .linux-pilot__sheet {
-	grid-area: details;
-	min-width: 0;
-	padding: clamp(1rem, 2.5vw, 1.5rem);
-	border: 1px solid var(--editorial-rule);
-	border-top: 3px solid var(--editorial-accent);
-	background: var(--editorial-soft);
-	box-shadow: 5px 5px 0 var(--editorial-rule);
+.service-detail--linux .linux-section-photo {
+	width: 100%;
+	margin: 0;
+	overflow: hidden;
+}
+
+.service-detail--linux .linux-section-photo img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.service-detail--linux .linux-pilot .linux-section-photo {
+	grid-area: photo;
+	aspect-ratio: 1;
+}
+
+.service-detail--linux .linux-pilot .linux-section-photo img {
+	object-position: 60% 50%;
 }
 
 .service-detail--linux .linux-pilot__details {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	gap: 0;
-	margin: 0;
+	margin: clamp(1.75rem, 3.5vw, 2.5rem) 0 0;
 }
 
 .service-detail--linux .linux-pilot__details > div {
@@ -206,6 +218,15 @@
 	align-items: start;
 }
 
+.service-detail--linux .linux-checks .linux-section-photo {
+	margin-block-start: clamp(1.75rem, 3.5vw, 2.5rem);
+	aspect-ratio: 3 / 2;
+}
+
+.service-detail--linux .linux-checks .linux-section-photo img {
+	object-position: 50% 56%;
+}
+
 .service-detail--linux .linux-checks .home-service__copy {
 	grid-area: copy;
 	max-width: 38rem;
@@ -243,12 +264,6 @@
 
 .service-detail--linux .inventory__note {
 	margin-top: 1rem;
-	padding-left: 0.85rem;
-	border-left: 2px solid var(--editorial-accent);
-}
-
-.service-detail--linux .inventory__list {
-	border-top-color: var(--editorial-rule);
 }
 
 .service-detail--linux .inventory__row {
@@ -402,6 +417,20 @@
 	}
 }
 
+@media (min-width: 64rem) {
+	.service-detail--linux .linux-pilot__layout {
+		grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+		grid-template-areas: 'copy photo';
+		gap: clamp(2.5rem, 5vw, 5rem);
+	}
+
+	.service-detail--linux .linux-checks .home-service__layout {
+		grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+		grid-template-areas: 'copy inventory';
+		align-items: start;
+	}
+}
+
 @media (min-width: 70rem) {
 	.service-detail--linux .home-service.linux-intro {
 		padding-block: clamp(2rem, 4vw, 3.75rem) clamp(3.5rem, 6vw, 5.5rem);
@@ -415,17 +444,6 @@
 
 	.service-detail--linux .linux-intro__copy {
 		padding-top: clamp(0.75rem, 1.5vh, 1.25rem);
-	}
-
-	.service-detail--linux .linux-pilot__layout {
-		grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-		grid-template-areas: 'copy details';
-		gap: clamp(2.5rem, 5vw, 5rem);
-	}
-
-	.service-detail--linux .linux-checks .home-service__layout {
-		grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-		grid-template-areas: 'copy inventory';
 	}
 
 	.service-detail--linux .linux-steps {
@@ -479,11 +497,18 @@
 .service-detail--linux .home-service.linux-checks .section-lead { color: #e0e8de; }
 .service-detail--linux .linux-checks .inventory {
 	box-sizing: border-box;
-	padding: clamp(1rem, 2.6vw, 2.3rem);
-	border-block-start: .35rem solid #aa603f;
-	background: #faf7ed;
-	color: #172d40;
-	box-shadow: .4rem .4rem 0 #0d2d2b;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: #f8f6ed;
+	box-shadow: none;
 }
-.service-detail--linux .inventory__row:nth-child(even) { background: #efefe4; }
-.service-detail--linux .inventory__row { padding-inline: .5rem; }
+.service-detail--linux .linux-checks .inventory__label { color: #d2dfbc; }
+.service-detail--linux .linux-checks .inventory__row dt { color: #f8f6ed; }
+.service-detail--linux .linux-checks .inventory__row dd,
+.service-detail--linux .linux-checks .inventory__note { color: #e0e8de; }
+.service-detail--linux .linux-checks .inventory__list { border: 0; }
+.service-detail--linux .linux-checks .inventory__row {
+	padding-inline: 0;
+	border-bottom-color: rgba(248, 246, 237, 0.28);
+}

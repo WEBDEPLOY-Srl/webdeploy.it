@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.8] - 2026-12-09
+
+### Changed
+
+- Replace boxed panels on the Linux workstation page with lakeshore and Tower Bridge photographs, retaining the pilot details and acceptance checklist in both themes. Shorten section headings to fit on one line.
+
 ### Changed
 
 - Punctuate the homepage lake caption with a single hyphen and a final period.

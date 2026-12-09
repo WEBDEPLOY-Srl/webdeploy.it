@@ -4,6 +4,10 @@
 	import '$lib/linux-workstations.css';
 	import '../../../../../src/assets/css/components/linux-section-nav.css';
 	import Seo from '$lib/components/Seo.svelte';
+	import lake480 from '../../../../../src/static/images/linux-field/lakeshore-post-480.webp?url';
+	import lake960 from '../../../../../src/static/images/linux-field/lakeshore-post-960.webp?url';
+	import bridge480 from '../../../../../src/static/images/linux-field/tower-bridge-480.webp?url';
+	import bridge1080 from '../../../../../src/static/images/linux-field/tower-bridge-1080.webp?url';
 
 	type Example = { item: string; result: string };
 	type Step = { title: string; body: string };
@@ -73,8 +77,6 @@
 				<h2 id="linux-test-machine">{t('services.linux.testMachine.title')}</h2>
 				<p class="home-service__subtitle">{t('services.linux.testMachine.subtitle')}</p>
 				<p class="section-lead">{t('services.linux.testMachine.body')}</p>
-			</div>
-			<div class="linux-pilot__sheet">
 				<dl class="linux-pilot__details" aria-label={t('services.linux.testMachine.planLabel')}>
 					{#each tObj<PilotDetail[]>('services.linux.testMachine.plan') ?? [] as detail (detail.item)}
 						<div>
@@ -84,6 +86,19 @@
 					{/each}
 				</dl>
 			</div>
+			<figure class="linux-section-photo">
+				<img
+					class="linux-section-photo__image"
+					src={lake960}
+					srcset={`${lake480} 480w, ${lake960} 960w`}
+					sizes="(min-width: 80rem) 37rem, (min-width: 64rem) 46vw, (min-width: 48rem) 42rem, 92vw"
+					width="960"
+					height="960"
+					alt={t('services.linux.photos.lakeshoreAlt')}
+					loading="lazy"
+					decoding="async"
+				/>
+			</figure>
 		</div>
 	</section>
 
@@ -93,6 +108,19 @@
 				<h2 id="linux-inventory">{t('services.linux.inventory.title')}</h2>
 				<p class="home-service__subtitle">{t('services.linux.inventory.subtitle')}</p>
 				<p class="section-lead">{t('services.linux.inventory.body')}</p>
+				<figure class="linux-section-photo">
+					<img
+						class="linux-section-photo__image"
+						src={bridge1080}
+						srcset={`${bridge480} 480w, ${bridge1080} 1080w`}
+						sizes="(min-width: 80rem) 30rem, (min-width: 64rem) 37vw, (min-width: 48rem) 38rem, 92vw"
+						width="1080"
+						height="720"
+						alt={t('services.linux.photos.bridgeAlt')}
+						loading="lazy"
+						decoding="async"
+					/>
+				</figure>
 			</div>
 			<figure class="inventory">
 				<figcaption class="inventory__label">{t('services.linux.inventory.examplesLabel')}</figcaption>

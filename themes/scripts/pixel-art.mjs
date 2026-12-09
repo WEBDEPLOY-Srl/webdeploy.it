@@ -47,6 +47,7 @@ async function generateSprite(stage, staticRoot, src, size) {
 
 function keepOriginal(src, tag) {
 	return /\bsite-logo__image\b/.test(tag) || /\/(?:webdeploy-icon|wd-wordmark|webdeploy-logo)[.-]/.test(src)
+		|| /\blinux-section-photo__image\b/.test(tag)
 		|| src.includes('/neon-cafe-workshop.') || src.startsWith('/images/dark-services/')
 		|| src.startsWith('/tool-marks/') || src.startsWith('/assets/media/tools/')
 		|| src.includes('/borgbackup-logo.') || src.startsWith(spriteDirectory);

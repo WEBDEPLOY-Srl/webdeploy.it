@@ -83,3 +83,39 @@ test('services summary links to each offering without JavaScript in either theme
 		await expect(page.locator('main .ws-demo, main ol')).toHaveCount(0);
 	}
 });
+
+test('Linux pilot and workday sections display responsive photographs without JavaScript', async ({ page }) => {
+	for (const query of ['', '?__wd_pane=night']) {
+		await page.goto('/services/linux-workstations' + query);
+		for (const section of ['.linux-pilot', '.linux-checks']) {
+			const photo = page.locator(section + ' .linux-section-photo img');
+			await photo.scrollIntoViewIfNeeded();
+			await expect(photo).toBeVisible();
+			await expect(photo).toHaveAttribute('srcset', /480w,/);
+			await expect.poll(() => photo.evaluate(image => image.naturalWidth)).toBeGreaterThan(128);
+			await expect(photo).not.toHaveCSS('image-rendering', 'pixelated');
+		}
+	}
+});
+
+test('Linux section titles fit on one line without horizontal clipping', async ({ page }) => {
+	for (const query of ['', '?__wd_pane=night']) {
+		await page.goto('/services/linux-workstations' + query);
+		await expect.poll(() => page.evaluate(() => document.fonts.status)).toBe('loaded');
+		for (const width of [320, 1024]) {
+			await page.setViewportSize({ width, height: 844 });
+			const headings = page.locator('main section h2[id]');
+			await expect(headings).toHaveCount(5);
+			for (const heading of await headings.all()) {
+				const fits = await heading.evaluate(element => {
+					const range = document.createRange();
+					range.selectNodeContents(element);
+					const lines = [...range.getClientRects()].filter(rect => rect.width > 0);
+					return new Set(lines.map(rect => Math.round(rect.top))).size === 1
+						&& element.scrollWidth <= element.clientWidth + 1;
+				});
+				expect(fits, await heading.innerText()).toBe(true);
+			}
+		}
+	}
+});

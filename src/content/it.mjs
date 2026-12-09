@@ -145,6 +145,10 @@ export const it = {
 				'Come WEBDEPLOY porta le postazioni da Windows a Linux: elenchi di software e dispositivi concordati con te, test concordati, una postazione di prova, poi gestione inWD.',
 			imageAlt:
 				'Emblema inWD Host gestito: un rack di tre server con spie di stato, ricoperto di foglie e vegetazione',
+			photos: {
+				lakeshoreAlt: 'Legno segnato dal tempo sulla riva di un lago.',
+				bridgeAlt: 'Il Tower Bridge illuminato sul Tamigi di notte.'
+			},
 			sectionNav: {
 				label: 'In questa pagina',
 				scope: 'Ambito del progetto pilota',
@@ -160,7 +164,7 @@ export const it = {
 			seeChecks: 'Vedi cosa testiamo',
 			emailSubject: 'Postazione%20pilota%20Linux',
 			inventory: {
-				title: 'Attività da verificare sulla postazione pilota',
+				title: 'Prove sul campo',
 				subtitle: 'Ogni attività quotidiana diventa una verifica con un risultato visibile',
 				body: 'Elenchiamo il software e le periferiche che il tuo team usa, poi concordiamo il criterio di superamento per ciascuno. Se manca una versione Linux, troviamo un sostituto o un modo per continuare a usarla.',
 				examplesLabel: 'Esempi di esito positivo',
@@ -175,7 +179,7 @@ export const it = {
 				examplesNote: 'L’elenco e i criteri di superamento si definiscono con te.'
 			},
 			testing: {
-				title: 'Un percorso di verifica prima del passaggio',
+				title: 'Prima del lancio',
 				subtitle: 'Pronto significa che il test concordato è superato',
 				body: 'Rivedi i risultati con le persone che useranno Linux. Per ciò che non supera il test, concordate una versione Linux, un sostituto o un modo praticabile per continuare a usarlo.',
 				steps: [
@@ -186,7 +190,7 @@ export const it = {
 				]
 			},
 			testMachine: {
-				title: 'Una postazione prima del passaggio del team',
+				title: 'Il progetto pilota',
 				subtitle: 'Il test si definisce con le persone che useranno Linux',
 				body: 'Prima del passaggio generale, prepariamo una postazione Linux per il test. Concordiamo con te chi la usa, per quanto tempo e quali attività svolge, così chi userà Linux ogni giorno può trovare i problemi in anticipo.',
 				planLabel: 'Cosa comprende il test pilota',
@@ -216,14 +220,14 @@ export const it = {
 					'Scrivania nera con quattro monitor, uno su un braccio rialzato, tastiera e mouse, e un PC tower con luci rosse sotto'
 			},
 			support: {
-				title: 'Manutenzione dopo il passaggio',
+				title: 'Assistenza',
 				subtitle: 'Registrata in inWD',
 				body: 'Dopo il passaggio ogni postazione viene registrata in inWD, il nostro servizio gestito, come avviene per un server. Una volta registrata, la aggiorniamo e risolviamo i problemi da remoto dal pannello inWD su console.inwd.org, senza che nessuno debba portarci le macchine.',
 				link: 'Scopri inWD',
 				imageAlt:
 					'Emblema inWD Tronco / Rack: un tronco spezzato con tre unità rack, rametti con foglie alle radici'
 			},
-			contactTitle: 'Stai pianificando un test con Linux?',
+			contactTitle: 'Pianifica il pilota',
 			contactBody: 'Scrivici quali programmi, account e dispositivi vuoi verificare su una postazione pilota.'
 		},
 		backup: {
