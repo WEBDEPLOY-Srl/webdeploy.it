@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.9] - 2026-12-09
+
+### Changed
+
+- Simplify the Linux migration sections and display the lakeshore and Tower Bridge photographs in wider layouts.
+
 ## [2.5.8] - 2026-12-09
 
 ### Changed

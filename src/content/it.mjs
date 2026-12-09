@@ -167,38 +167,16 @@ export const it = {
 				title: 'Prove sul campo',
 				subtitle: 'Ogni attività quotidiana diventa una verifica con un risultato visibile',
 				body: 'Elenchiamo il software e le periferiche che il tuo team usa, poi concordiamo il criterio di superamento per ciascuno. Se manca una versione Linux, troviamo un sostituto o un modo per continuare a usarla.',
-				examplesLabel: 'Esempi di esito positivo',
-				examples: [
-					{ item: 'File e modelli d’ufficio', result: "Aprire in LibreOffice i file e i modelli dell'anno scorso." },
-					{ item: 'Posta e calendario', result: 'Accedere agli account esistenti con Thunderbird.' },
-					{ item: 'Applicazioni web', result: 'Accedere ai servizi web usati dal team ogni giorno.' },
-					{ item: 'Stampa', result: 'Stampare una fattura e un’etichetta di prova sulle stampanti del team.' },
-					{ item: 'Scansione', result: 'Salvare una scansione di prova nella cartella condivisa.' },
-					{ item: 'Lettori di tessere e tavolette di firma', result: 'Testare ogni dispositivo con il servizio che lo usa.' }
-				],
-				examplesNote: 'L’elenco e i criteri di superamento si definiscono con te.'
 			},
 			testing: {
 				title: 'Prima del lancio',
 				subtitle: 'Pronto significa che il test concordato è superato',
 				body: 'Rivedi i risultati con le persone che useranno Linux. Per ciò che non supera il test, concordate una versione Linux, un sostituto o un modo praticabile per continuare a usarlo.',
-				steps: [
-					{ title: 'Elenca il lavoro', body: 'Programmi, account, file e dispositivi collegati.' },
-					{ title: 'Concorda ogni test', body: 'Scrivi il risultato che dimostra che una voce funziona.' },
-					{ title: 'Prova una postazione', body: 'Svolgi quelle attività con una persona del team.' },
-					{ title: 'Rivedi i risultati', body: 'Decidi cosa è pronto e cosa richiede un’alternativa.' }
-				]
 			},
 			testMachine: {
 				title: 'Il progetto pilota',
 				subtitle: 'Il test si definisce con le persone che useranno Linux',
 				body: 'Prima del passaggio generale, prepariamo una postazione Linux per il test. Concordiamo con te chi la usa, per quanto tempo e quali attività svolge, così chi userà Linux ogni giorno può trovare i problemi in anticipo.',
-				planLabel: 'Cosa comprende il test pilota',
-				plan: [
-					{ item: 'Chi la prova', result: 'Le persone che useranno Linux ogni giorno' },
-					{ item: 'Per quanto tempo', result: 'Si concorda con il team in base ai test' },
-					{ item: 'Quali attività', result: 'Il lavoro quotidiano e i dispositivi elencati' }
-				],
 				demo: {
 					label: 'Demo interattiva di una postazione KDE Plasma',
 					controls: 'Prova la postazione',

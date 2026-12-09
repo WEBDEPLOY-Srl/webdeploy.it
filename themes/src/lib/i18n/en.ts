@@ -182,56 +182,16 @@ export const en = {
 				"title": "Workday checks",
 				"subtitle": "Each everyday job becomes a check with a visible result",
 				"body": "We list the software and peripherals your team uses, then agree the pass condition for each. If something lacks a Linux version, we find a replacement or a way to keep it running.",
-				"examplesLabel": "What a pass can look like",
-				"examples": [
-					{
-						"item": "Office files and templates",
-						"result": "Open last year's files and templates in LibreOffice."
-					},
-					{
-						"item": "Email and calendar",
-						"result": "Sign in to existing accounts in Thunderbird."
-					},
-					{
-						"item": "Web apps",
-						"result": "Sign in to the services your team uses every day."
-					},
-					{
-						"item": "Printing",
-						"result": "Print an invoice and a test label on the team's printers."
-					},
-					{
-						"item": "Scanning",
-						"result": "Save a test scan to the shared folder."
-					},
-					{
-						"item": "Card readers and signature pads",
-						"result": "Test each device with the service that needs it."
-					}
-				],
-				"examplesNote": "Your team sets the exact list and acceptance criteria."
 			},
 			"testing": {
 				"title": "Before rollout",
 				"subtitle": "Ready means the agreed test passed",
 				"body": "Review the results with the people who will use Linux. For anything that does not pass, agree a Linux version, replacement or workable way to keep using it.",
-				"steps": [
-					{ "title": "List the work", "body": "Programs, accounts, files and connected equipment." },
-					{ "title": "Agree each check", "body": "Write down the result that means an item works." },
-					{ "title": "Try one workstation", "body": "Run those tasks with someone from the team." },
-					{ "title": "Review the results", "body": "Decide what is ready and what needs an alternative." }
-				]
 			},
 			"testMachine": {
 				"title": "Pilot scope",
 				"subtitle": "The pilot is scoped with the people who will use it",
 				"body": "Before the wider switch, one Linux workstation is set up for testing. You agree with us who uses it, for how long and which tasks they cover, so the people who will use Linux every day can spot problems early.",
-				"planLabel": "What the pilot covers",
-				"plan": [
-					{ "item": "Who tests it", "result": "The people who will use Linux day to day" },
-					{ "item": "How long", "result": "Agreed with your team around the tests" },
-					{ "item": "Which tasks", "result": "The everyday work and devices on your list" }
-				],
 				"demo": {
 					"label": "Interactive KDE Plasma workstation demo",
 					"controls": "Try the workstation",

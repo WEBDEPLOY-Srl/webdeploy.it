@@ -42,27 +42,13 @@
 				<h2 id="linux-test-machine">{{services.linux.testMachine.title}}</h2>
 				<p class="home-service__subtitle">{{services.linux.testMachine.subtitle}}</p>
 				<p class="section-lead">{{services.linux.testMachine.body}}</p>
-				<dl class="linux-pilot__details" aria-label="{{services.linux.testMachine.planLabel}}">
-					<div>
-						<dt>{{services.linux.testMachine.plan.0.item}}</dt>
-						<dd>{{services.linux.testMachine.plan.0.result}}</dd>
-					</div>
-					<div>
-						<dt>{{services.linux.testMachine.plan.1.item}}</dt>
-						<dd>{{services.linux.testMachine.plan.1.result}}</dd>
-					</div>
-					<div>
-						<dt>{{services.linux.testMachine.plan.2.item}}</dt>
-						<dd>{{services.linux.testMachine.plan.2.result}}</dd>
-					</div>
-				</dl>
 			</div>
 			<figure class="linux-section-photo">
 				<img
 					class="linux-section-photo__image"
 					src="/images/linux-field/lakeshore-post-960.webp"
-					srcset="/images/linux-field/lakeshore-post-480.webp 480w, /images/linux-field/lakeshore-post-960.webp 960w"
-					sizes="(min-width: 80rem) 37rem, (min-width: 64rem) 46vw, (min-width: 48rem) 42rem, 92vw"
+					srcset="/images/linux-field/lakeshore-post-480.webp 480w, /images/linux-field/lakeshore-post-960.webp 960w, /images/linux-field/lakeshore-post-1440.webp 1440w"
+					sizes="(min-width: 100rem) 62rem, (min-width: 64rem) 62vw, 92vw"
 					width="960"
 					height="960"
 					alt="{{services.linux.photos.lakeshoreAlt}}"
@@ -74,83 +60,33 @@
 	</section>
 
 	<section class="home-service linux-checks" aria-labelledby="linux-inventory">
-		<div class="page-container home-service__layout linux-checks__layout">
+		<div class="page-container linux-checks__layout">
 			<div class="home-service__copy">
 				<h2 id="linux-inventory">{{services.linux.inventory.title}}</h2>
 				<p class="home-service__subtitle">{{services.linux.inventory.subtitle}}</p>
-				<p class="section-lead">{{services.linux.inventory.body}}</p>
-				<figure class="linux-section-photo">
-					<img
-						class="linux-section-photo__image"
-						src="/images/linux-field/tower-bridge-1080.webp"
-						srcset="/images/linux-field/tower-bridge-480.webp 480w, /images/linux-field/tower-bridge-1080.webp 1080w"
-						sizes="(min-width: 80rem) 30rem, (min-width: 64rem) 37vw, (min-width: 48rem) 38rem, 92vw"
-						width="1080"
-						height="720"
-						alt="{{services.linux.photos.bridgeAlt}}"
-						loading="lazy"
-						decoding="async"
-					/>
-				</figure>
 			</div>
-			<figure class="inventory">
-				<figcaption class="inventory__label">{{services.linux.inventory.examplesLabel}}</figcaption>
-				<dl class="inventory__list">
-					<div class="inventory__row">
-						<dt>{{services.linux.inventory.examples.0.item}}</dt>
-						<dd>{{services.linux.inventory.examples.0.result}}</dd>
-					</div>
-					<div class="inventory__row">
-						<dt>{{services.linux.inventory.examples.1.item}}</dt>
-						<dd>{{services.linux.inventory.examples.1.result}}</dd>
-					</div>
-					<div class="inventory__row">
-						<dt>{{services.linux.inventory.examples.2.item}}</dt>
-						<dd>{{services.linux.inventory.examples.2.result}}</dd>
-					</div>
-					<div class="inventory__row">
-						<dt>{{services.linux.inventory.examples.3.item}}</dt>
-						<dd>{{services.linux.inventory.examples.3.result}}</dd>
-					</div>
-					<div class="inventory__row">
-						<dt>{{services.linux.inventory.examples.4.item}}</dt>
-						<dd>{{services.linux.inventory.examples.4.result}}</dd>
-					</div>
-					<div class="inventory__row">
-						<dt>{{services.linux.inventory.examples.5.item}}</dt>
-						<dd>{{services.linux.inventory.examples.5.result}}</dd>
-					</div>
-				</dl>
-				<p class="inventory__note">{{services.linux.inventory.examplesNote}}</p>
-			</figure>
+			<p class="section-lead">{{services.linux.inventory.body}}</p>
 		</div>
+		<figure class="linux-section-photo">
+			<img
+				class="linux-section-photo__image"
+				src="/images/linux-field/tower-bridge-1080.webp"
+				srcset="/images/linux-field/tower-bridge-480.webp 480w, /images/linux-field/tower-bridge-1080.webp 1080w, /images/linux-field/tower-bridge-1800.webp 1800w"
+				sizes="(min-width: 100rem) 100rem, 100vw"
+				width="1080"
+				height="720"
+				alt="{{services.linux.photos.bridgeAlt}}"
+				loading="lazy"
+				decoding="async"
+			/>
+		</figure>
 	</section>
 
 	<section class="home-section linux-band" aria-labelledby="linux-testing">
-		<div class="page-container linux-band__layout">
-			<div class="linux-band__intro">
-				<h2 id="linux-testing" class="section-title">{{services.linux.testing.title}}</h2>
-				<p class="home-service__subtitle">{{services.linux.testing.subtitle}}</p>
-				<p class="section-lead">{{services.linux.testing.body}}</p>
-			</div>
-			<ul class="linux-steps">
-				<li>
-					<h3>{{services.linux.testing.steps.0.title}}</h3>
-					<p>{{services.linux.testing.steps.0.body}}</p>
-				</li>
-				<li>
-					<h3>{{services.linux.testing.steps.1.title}}</h3>
-					<p>{{services.linux.testing.steps.1.body}}</p>
-				</li>
-				<li>
-					<h3>{{services.linux.testing.steps.2.title}}</h3>
-					<p>{{services.linux.testing.steps.2.body}}</p>
-				</li>
-				<li>
-					<h3>{{services.linux.testing.steps.3.title}}</h3>
-					<p>{{services.linux.testing.steps.3.body}}</p>
-				</li>
-			</ul>
+		<div class="page-container linux-band__intro">
+			<h2 id="linux-testing" class="section-title">{{services.linux.testing.title}}</h2>
+			<p class="home-service__subtitle">{{services.linux.testing.subtitle}}</p>
+			<p class="section-lead">{{services.linux.testing.body}}</p>
 		</div>
 	</section>
 

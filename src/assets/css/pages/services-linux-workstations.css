@@ -121,148 +121,14 @@
 	background: var(--color-background-dark);
 }
 
-.linux-page .linux-pilot__layout {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	grid-template-areas: 'copy' 'photo';
-	gap: clamp(2rem, 5vw, 4rem);
-	align-items: start;
-}
-
 .linux-page .linux-pilot__layout .home-service__copy {
 	grid-area: copy;
 	max-width: 42rem;
 }
 
-.linux-page .linux-section-photo {
-	width: 100%;
-	margin: 0;
-	overflow: hidden;
-}
-
-.linux-page .linux-section-photo img {
-	display: block;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-}
-
-.linux-page .linux-pilot .linux-section-photo {
-	grid-area: photo;
-	aspect-ratio: 1;
-}
-
-.linux-page .linux-pilot .linux-section-photo img {
-	object-position: 60% 50%;
-}
-
-.linux-page .linux-pilot__details {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: 0;
-	margin: clamp(1.75rem, 3.5vw, 2.5rem) 0 0;
-}
-
-.linux-page .linux-pilot__details > div {
-	display: grid;
-	grid-template-columns: minmax(8.5rem, 0.72fr) minmax(0, 1.28fr);
-	gap: 1rem;
-	align-items: baseline;
-	padding-block: 1rem;
-	border-top: 1px solid var(--color-border-primary);
-}
-
-.linux-page .linux-pilot__details > div:first-child {
-	border-top: 0;
-}
-
-.linux-page .linux-pilot__details dt {
-	color: var(--color-primary);
-	font-family: var(--font-mono, monospace);
-	font-size: 0.8125rem;
-	font-weight: 700;
-	line-height: 1.45;
-}
-
-.linux-page .linux-pilot__details dd {
-	margin: 0;
-	color: var(--color-text-heading);
-	font-size: 1rem;
-	line-height: 1.55;
-}
-
-.linux-page .linux-checks .home-service__layout {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	grid-template-areas: 'copy' 'inventory';
-	gap: clamp(2rem, 5vw, 4rem);
-	align-items: start;
-}
-
-.linux-page .linux-checks .linux-section-photo {
-	margin-block-start: clamp(1.75rem, 3.5vw, 2.5rem);
-	aspect-ratio: 3 / 2;
-}
-
-.linux-page .linux-checks .linux-section-photo img {
-	object-position: 50% 56%;
-}
-
 .linux-page .linux-checks .home-service__copy {
 	grid-area: copy;
 	max-width: 38rem;
-}
-
-.linux-page .inventory {
-	display: block;
-	grid-area: inventory;
-	width: 100%;
-	max-width: none;
-	margin: 0;
-}
-
-.linux-page .inventory__label,
-.linux-page .inventory__note {
-	color: var(--color-text-body);
-	font-size: 0.8125rem;
-	line-height: 1.6;
-}
-
-.linux-page .inventory__label {
-	margin-bottom: 0.85rem;
-	color: var(--color-primary);
-	font-family: var(--font-mono, monospace);
-	font-size: 0.875rem;
-	font-weight: 700;
-}
-
-.linux-page .inventory__note {
-	margin-top: 1rem;
-}
-
-.linux-page .inventory__list {
-	margin: 0;
-}
-
-.linux-page .inventory__row {
-	display: grid;
-	gap: 0.35rem 1.5rem;
-	padding: 1.1rem 0;
-	border-bottom: 1px solid var(--color-border-default);
-}
-
-.linux-page .inventory__row dt {
-	color: var(--color-text-heading);
-	font-family: var(--font-display);
-	font-size: clamp(1.5rem, 2vw, 1.8rem);
-	line-height: 1.05;
-}
-
-.linux-page .inventory__row dd {
-	margin: 0;
-	color: var(--color-text-body);
-	font-size: 0.9375rem;
-	line-height: 1.6;
 }
 
 .linux-page .linux-band {
@@ -271,17 +137,6 @@
 	background: var(--color-surface-dark);
 }
 
-.linux-page .linux-band__layout {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	grid-template-areas: 'intro' 'steps';
-	gap: clamp(2rem, 5vw, 3rem);
-}
-
-.linux-page .linux-band__intro {
-	grid-area: intro;
-	max-width: 48rem;
-}
 
 .linux-page .linux-band__intro .section-title {
 	max-width: 18ch;
@@ -289,33 +144,6 @@
 
 .linux-page .linux-band__intro .section-lead {
 	max-width: 42rem;
-}
-
-.linux-page .linux-steps {
-	grid-area: steps;
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: 1rem;
-	margin: 0;
-	padding-inline-start: 1.25rem;
-}
-
-.linux-page .linux-steps h3 {
-	margin: 0;
-	color: var(--color-text-heading);
-	font-family: var(--font-display);
-	font-size: clamp(1.45rem, 2vw, 1.8rem);
-	font-weight: 400;
-	line-height: 1.12;
-	text-transform: none;
-}
-
-.linux-page .linux-steps p {
-	max-width: 38ch;
-	margin: 0.45rem 0 0;
-	color: var(--color-text-body);
-	font-size: 0.9rem;
-	line-height: 1.6;
 }
 
 .linux-page .linux-support .btn-action {
@@ -379,27 +207,6 @@
 	line-height: 1.6;
 }
 
-@media (min-width: 40rem) {
-	.linux-page .inventory__row {
-		grid-template-columns: minmax(10rem, 0.8fr) minmax(0, 1.2fr);
-		align-items: baseline;
-	}
-}
-
-@media (min-width: 64rem) {
-	.linux-page .linux-pilot__layout {
-		grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-		grid-template-areas: 'copy photo';
-		gap: clamp(2.5rem, 5vw, 5rem);
-	}
-
-	.linux-page .linux-checks .home-service__layout {
-		grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-		grid-template-areas: 'copy inventory';
-		align-items: start;
-	}
-}
-
 @media (min-width: 70rem) {
 	.linux-page .linux-intro__layout {
 		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -411,11 +218,6 @@
 		padding-top: clamp(0.75rem, 1.5vh, 1.25rem);
 	}
 
-	.linux-page .linux-steps {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		column-gap: clamp(1rem, 2vw, 1.75rem);
-	}
-
 	.linux-page .linux-support .home-service__layout {
 		grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.8fr);
 		grid-template-areas: 'copy art';
@@ -424,10 +226,6 @@
 }
 
 @media (max-width: 39.99rem) {
-	.linux-page .linux-pilot__details > div {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 0.35rem;
-	}
 
 	.linux-page .linux-intro {
 		padding-block-start: 1.75rem;
@@ -458,20 +256,4 @@
 .linux-page .linux-checks {
 	border-block: 1px solid var(--color-border-primary-soft);
 	background: #0c252b;
-}
-.linux-page .linux-checks .inventory {
-	box-sizing: border-box;
-	padding: 0;
-	border: 0;
-	background: transparent;
-	box-shadow: none;
-}
-.linux-page .linux-checks .inventory__label { color: #9de9e5; }
-.linux-page .linux-checks .inventory__row dt { color: #f8f8f5; }
-.linux-page .linux-checks .inventory__row dd,
-.linux-page .linux-checks .inventory__note { color: #d8e3e4; }
-.linux-page .linux-checks .inventory__list { border: 0; }
-.linux-page .linux-checks .inventory__row {
-	padding-inline: 0;
-	border-bottom-color: rgba(248, 248, 245, 0.24);
 }

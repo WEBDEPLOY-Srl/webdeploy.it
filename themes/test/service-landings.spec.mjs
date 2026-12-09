@@ -29,24 +29,17 @@ for (const { service, subject } of [
 	});
 }
 
-test('workday checks sit beside their introduction on desktop and below it on a phone', async ({ page }) => {
+test('Linux section photos have room on desktop and phones after removing the detailed lists', async ({ page }) => {
 	for (const query of ['', '?__wd_pane=night']) {
 		await page.goto('/services/linux-workstations' + query);
-		const introduction = page.locator('.linux-checks .home-service__copy');
-		const inventory = page.locator('.linux-checks .inventory');
+		await expect(page.locator('.linux-pilot__details, .inventory, .linux-steps')).toHaveCount(0);
 		for (const width of [1280, 390]) {
 			await page.setViewportSize({ width, height: 900 });
-			const text = await introduction.boundingBox();
-			const list = await inventory.boundingBox();
-			expect(text && list).toBeTruthy();
-			if (!text || !list) throw new Error('Checklist section is missing');
-			expect(text.width).toBeGreaterThan(250);
-			if (width === 1280) {
-				expect(Math.abs(text.y - list.y)).toBeLessThan(5);
-				expect(list.x).toBeGreaterThanOrEqual(text.x + text.width);
-			} else {
-				expect(list.y).toBeGreaterThanOrEqual(text.y + text.height);
-			}
+			const lake = await page.locator('.linux-pilot .linux-section-photo').boundingBox();
+			const bridge = await page.locator('.linux-checks .linux-section-photo').boundingBox();
+			expect(lake?.width).toBeGreaterThan(width * (width > 1000 ? 0.5 : 0.8));
+			expect(bridge?.width).toBeGreaterThan(width * 0.95);
+			expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 		}
 	}
 });
@@ -64,8 +57,6 @@ test('Linux section navigation reaches each stage of the pilot without JavaScrip
 		const art = page.locator('img.linux-tux');
 		await expect(art).toHaveAttribute('alt', 'Tux');
 		if (!query) await expect(art).toHaveAttribute('src', '/design-art/linux.webp');
-		await expect(page.locator('ul.linux-steps')).toBeVisible();
-		expect(await page.locator('.linux-steps li').first().evaluate((item) => getComputedStyle(item, '::before').content)).not.toMatch(/counter|\d/);
 		await art.scrollIntoViewIfNeeded();
 		await expect.poll(() => art.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
 	}

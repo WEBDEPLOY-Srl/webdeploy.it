@@ -1,19 +1,17 @@
 <script lang="ts">
-	import { t, tObj } from '$lib/i18n';
+	import { t } from '$lib/i18n';
 	import '$lib/service-editorial.css';
 	import '$lib/linux-workstations.css';
 	import '../../../../../src/assets/css/components/linux-section-nav.css';
+	import '../../../../../src/assets/css/components/linux-field-photos.css';
 	import Seo from '$lib/components/Seo.svelte';
 	import lake480 from '../../../../../src/static/images/linux-field/lakeshore-post-480.webp?url';
 	import lake960 from '../../../../../src/static/images/linux-field/lakeshore-post-960.webp?url';
+	import lake1440 from '../../../../../src/static/images/linux-field/lakeshore-post-1440.webp?url';
 	import bridge480 from '../../../../../src/static/images/linux-field/tower-bridge-480.webp?url';
 	import bridge1080 from '../../../../../src/static/images/linux-field/tower-bridge-1080.webp?url';
-
-	type Example = { item: string; result: string };
-	type Step = { title: string; body: string };
-	type PilotDetail = { item: string; result: string };
+	import bridge1800 from '../../../../../src/static/images/linux-field/tower-bridge-1800.webp?url';
 </script>
-
 
 <Seo
 	title={t('services.linux.title')}
@@ -77,21 +75,13 @@
 				<h2 id="linux-test-machine">{t('services.linux.testMachine.title')}</h2>
 				<p class="home-service__subtitle">{t('services.linux.testMachine.subtitle')}</p>
 				<p class="section-lead">{t('services.linux.testMachine.body')}</p>
-				<dl class="linux-pilot__details" aria-label={t('services.linux.testMachine.planLabel')}>
-					{#each tObj<PilotDetail[]>('services.linux.testMachine.plan') ?? [] as detail (detail.item)}
-						<div>
-							<dt>{detail.item}</dt>
-							<dd>{detail.result}</dd>
-						</div>
-					{/each}
-				</dl>
 			</div>
 			<figure class="linux-section-photo">
 				<img
 					class="linux-section-photo__image"
 					src={lake960}
-					srcset={`${lake480} 480w, ${lake960} 960w`}
-					sizes="(min-width: 80rem) 37rem, (min-width: 64rem) 46vw, (min-width: 48rem) 42rem, 92vw"
+					srcset={`${lake480} 480w, ${lake960} 960w, ${lake1440} 1440w`}
+					sizes="(min-width: 100rem) 62rem, (min-width: 64rem) 62vw, 92vw"
 					width="960"
 					height="960"
 					alt={t('services.linux.photos.lakeshoreAlt')}
@@ -103,55 +93,33 @@
 	</section>
 
 	<section class="home-service linux-checks" aria-labelledby="linux-inventory">
-		<div class="page-container home-service__layout linux-checks__layout">
+		<div class="page-container linux-checks__layout">
 			<div class="home-service__copy">
 				<h2 id="linux-inventory">{t('services.linux.inventory.title')}</h2>
 				<p class="home-service__subtitle">{t('services.linux.inventory.subtitle')}</p>
-				<p class="section-lead">{t('services.linux.inventory.body')}</p>
-				<figure class="linux-section-photo">
-					<img
-						class="linux-section-photo__image"
-						src={bridge1080}
-						srcset={`${bridge480} 480w, ${bridge1080} 1080w`}
-						sizes="(min-width: 80rem) 30rem, (min-width: 64rem) 37vw, (min-width: 48rem) 38rem, 92vw"
-						width="1080"
-						height="720"
-						alt={t('services.linux.photos.bridgeAlt')}
-						loading="lazy"
-						decoding="async"
-					/>
-				</figure>
 			</div>
-			<figure class="inventory">
-				<figcaption class="inventory__label">{t('services.linux.inventory.examplesLabel')}</figcaption>
-				<dl class="inventory__list">
-					{#each tObj<Example[]>('services.linux.inventory.examples') ?? [] as row (row.item)}
-						<div class="inventory__row">
-							<dt>{row.item}</dt>
-							<dd>{row.result}</dd>
-						</div>
-					{/each}
-				</dl>
-				<p class="inventory__note">{t('services.linux.inventory.examplesNote')}</p>
-			</figure>
+			<p class="section-lead">{t('services.linux.inventory.body')}</p>
 		</div>
+		<figure class="linux-section-photo">
+			<img
+				class="linux-section-photo__image"
+				src={bridge1080}
+				srcset={`${bridge480} 480w, ${bridge1080} 1080w, ${bridge1800} 1800w`}
+				sizes="(min-width: 100rem) 100rem, 100vw"
+				width="1080"
+				height="720"
+				alt={t('services.linux.photos.bridgeAlt')}
+				loading="lazy"
+				decoding="async"
+			/>
+		</figure>
 	</section>
 
 	<section class="home-section linux-band" aria-labelledby="linux-testing">
-		<div class="page-container linux-band__layout">
-			<div class="linux-band__intro">
-				<h2 id="linux-testing" class="section-title">{t('services.linux.testing.title')}</h2>
-				<p class="home-service__subtitle">{t('services.linux.testing.subtitle')}</p>
-				<p class="section-lead">{t('services.linux.testing.body')}</p>
-			</div>
-			<ul class="linux-steps">
-				{#each tObj<Step[]>('services.linux.testing.steps') ?? [] as step (step.title)}
-					<li>
-						<h3>{step.title}</h3>
-						<p>{step.body}</p>
-					</li>
-				{/each}
-			</ul>
+		<div class="page-container linux-band__intro">
+			<h2 id="linux-testing" class="section-title">{t('services.linux.testing.title')}</h2>
+			<p class="home-service__subtitle">{t('services.linux.testing.subtitle')}</p>
+			<p class="section-lead">{t('services.linux.testing.body')}</p>
 		</div>
 	</section>
 
