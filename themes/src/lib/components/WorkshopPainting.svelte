@@ -169,14 +169,6 @@
 		margin: 0;
 		justify-self: end;
 	}
-	@media (max-width: 50rem) {
-		.opening__photo {
-			box-sizing: border-box;
-			padding: .45rem;
-			border: 1px solid #b8c5c2;
-			background: #fff;
-		}
-	}
 	.opening__painting {
 		position: relative;
 		aspect-ratio: 4 / 3;
