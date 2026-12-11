@@ -284,7 +284,7 @@ function resourcePath(tag: string, attribute: string): string | null {
 	}
 }
 
-function paneDocumentMarkup(source: string, view: PreviewView): string {
+export function paneDocumentMarkup(source: string, view: PreviewView): string {
 	let html = source;
 	html = html.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, (script) =>
 		resourcePath(script, 'src') === '/appearance.js' || resourcePath(script, 'src') === '/appearance-switch.js' || resourcePath(script, 'src') === '/pane-bridge.js'
@@ -403,24 +403,8 @@ function shellHtml(request: URL, title: string, favicon: string, source: string 
 	return '<!doctype html><html lang="en" data-wd-shell><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>' + escapeHtml(title) + '</title>' + sharingMetadata(source) + '<link rel="icon" href="' + escapeHtml(favicon) + '"><link rel="stylesheet" href="/always-compare.css"><script src="/live-divider.js" defer></script><script src="/always-compare.js" defer></script></head><body><main id="wd-stage" style="--wd-split:100%"><wd-live-divider></wd-live-divider><iframe id="wd-night" title="Night site" src="' + nightSrc + '" loading="eager" tabindex="-1" inert></iframe><iframe id="wd-day" title="Day site" src="' + daySrc + '" loading="eager"></iframe></main></body></html>';
 }
 
-function comparisonLocation(request: URL): string {
-	const target = new URL(request.href);
-	target.searchParams.delete('__wd_pane');
-	target.searchParams.set('compare', '1');
-	return `${target.pathname}${target.search}${target.hash}`;
-}
-
-function primaryDocumentMarkup(source: string, request: URL, view: PreviewView): string {
-	const href = escapeHtml(comparisonLocation(request));
-	const entry = '<a class="wd-open-comparison" data-sveltekit-reload href="' + href + '">';
-
-	if (view === 'day') {
-		// The prerendered layout owns this link. Include this request’s query before hydration.
-		return source.replace(/<a class="wd-open-comparison"[^>]*>/, () => entry);
-	}
-	return source
-		.replace('</head>', '<link rel="stylesheet" href="/compare-entry.css">\n</head>')
-		.replace(/<body\b[^>]*>/i, (tag) => tag + entry + 'Compare themes</a>');
+export function comparisonDocument(source: string): string {
+	return source.replace('</head>', '<link rel="stylesheet" href="/always-compare.css"><script defer src="/live-divider.js"></script><script defer src="/open-comparison.js"></script><script defer src="/always-compare.js"></script></head>');
 }
 
 function shellTitleSource(route: string | null, dayPages: Map<string, string>, nightPages: Map<string, string>): string | null {
@@ -630,14 +614,14 @@ function createMiddleware(
 
 		const daySource = readSnapshot(daySiteRoot, dayPages.get(route));
 		if (daySource !== null) {
-			sendHtml(req, res, primaryDocumentMarkup(daySource, url, 'day'));
+			sendHtml(req, res, comparisonDocument(daySource));
 			return;
 		}
 		if (viteCanServeDay && dayRoutes.has(route)) return next();
 
 		const nightSource = readSnapshot(nightSiteRoot, nightPages.get(route));
 		if (nightSource !== null) {
-			sendHtml(req, res, primaryDocumentMarkup(nightSource, url, 'night'));
+			sendHtml(req, res, comparisonDocument(nightSource));
 			return;
 		}
 		sendNotFound(req, res);

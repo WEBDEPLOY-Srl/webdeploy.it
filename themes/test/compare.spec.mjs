@@ -324,8 +324,7 @@ test('canonical home and night-only newsletter are full indexable documents with
 	expect(homeHtml).toMatch(/<h1\b[^>]*>[\s\S]*?Developing greatness/i);
 	expect(homeHtml).toContain('<link rel="canonical" href="https://webdeploy.it/"');
 	expect(homeHtml).toMatch(/<meta\s+name="robots"\s+content="index, follow"/i);
-	expect(homeHtml).toContain('class="wd-open-comparison"');
-	expect(homeHtml).toContain('href="/?compare=1"');
+	expect(homeHtml).toContain('/open-comparison.js');
 	expect(homeHtml).not.toContain('id="wd-stage"');
 	expect(homeHtml).not.toContain('id="wd-day"');
 	expect(homeHtml).not.toContain('id="wd-night"');
@@ -339,8 +338,7 @@ test('canonical home and night-only newsletter are full indexable documents with
 	expect(newsletterHtml).toMatch(/<h1\b[^>]*>[\s\S]*?Do you dream\s+of netiquette/i);
 	expect(newsletterHtml).toContain('<link rel="canonical" href="https://webdeploy.it/newsletter"');
 	expect(newsletterHtml).toMatch(/<meta\s+name="robots"\s+content="index, follow"/i);
-	expect(newsletterHtml).toContain('class="wd-open-comparison"');
-	expect(newsletterHtml).toContain('href="/newsletter?compare=1"');
+	expect(newsletterHtml).toContain('/open-comparison.js');
 	expect(newsletterHtml).not.toContain('id="wd-stage"');
 	expect(newsletterHtml).not.toContain('id="wd-day"');
 	expect(newsletterHtml).not.toContain('id="wd-night"');
@@ -365,71 +363,32 @@ test('comparison shell and individual panes stay excluded from indexing', async 
 	}
 });
 
-test('visitors can open comparison from the canonical home and preserve mode through navigation and history', async ({ page }) => {
+test('the canonical home opens the draggable comparison without an exit control', async ({ page }) => {
 	await page.goto('/');
-	await expect(page.locator('#wd-stage')).toHaveCount(0);
-	const entry = page.getByRole('link', { name: 'Compare themes' });
-	await expect(entry).toHaveAttribute('href', '/?compare=1');
-	await entry.click();
-	await expect(page).toHaveURL(/\/\?compare=1$/);
 	await expectPanesReady(page);
-	await expect(page.locator('#wd-stage')).toHaveAttribute('data-position', 'split');
-
-	const day = pane(page, 'day');
-	await page.getByRole('slider', { name: 'Day and night split' }).press('End');
-	await expect(day.locator('.wd-open-comparison')).toBeHidden();
-	await expect(pane(page, 'night').locator('.wd-open-comparison')).toBeHidden();
-	await expect.poll(() => day.locator('html').evaluate(() => location.search)).toContain('__wd_pane=day');
-	await expect.poll(() => day.locator('html').evaluate(() => location.search)).not.toContain('compare=');
-	await day.locator('.home-navigation__desktop').getByRole('link', { name: 'News', exact: true }).click();
-	await expect(page).toHaveURL(/\/news\?compare=1$/);
-	await expectPanesReady(page);
-	await expect.poll(() => pane(page, 'night').locator('html').evaluate(() => location.search)).not.toContain('compare=');
-
-	await page.reload();
-	await expect(page).toHaveURL(/\/news\?compare=1$/);
-	await expectPanesReady(page);
-	await page.goBack();
-	await expect(page).toHaveURL(/\/\?compare=1$/);
+	const divider = page.getByRole('slider', {name: 'Day and night split'});
+	await expect(divider).toHaveAttribute('aria-valuenow', '50');
+	await expect(page.getByRole('link', {name: 'Exit comparison'})).toHaveCount(0);
+	await expect(pane(page, 'day').locator('.opening__photo figcaption')).toHaveCount(0);
+	await divider.press('End');
+	await pane(page, 'day').locator('.home-navigation__desktop').getByRole('link', {name: 'News', exact: true}).click();
+	await expect(page).toHaveURL(/\/news$/);
 	await expectPanesReady(page);
 	await page.goBack();
 	await expect(page).toHaveURL(/\/$/);
-	await expect(page.locator('#wd-stage')).toHaveCount(0);
-	await expect(page.getByRole('heading', { level: 1, name: /Developing greatness/i })).toBeVisible();
-});
-
-test('nested route comparison has a clean exit back to its canonical document', async ({ page }) => {
-	await page.goto('/totem?campaign=review');
-	await expect(page.locator('#wd-stage')).toHaveCount(0);
-	const entry = page.getByRole('link', { name: 'Compare themes' });
-	await expect(entry).toHaveAttribute('href', '/totem?campaign=review&compare=1');
-	await entry.click();
-	await expect(page).toHaveURL(/\/totem\?campaign=review&compare=1$/);
 	await expectPanesReady(page);
-	await expect(page.locator('#wd-stage')).toHaveAttribute('data-position', 'split');
-	await expect.poll(() => pane(page, 'day').locator('html').evaluate(() => location.search)).toContain('campaign=review');
-	await expect.poll(() => pane(page, 'day').locator('html').evaluate(() => location.search)).not.toContain('compare=');
-
-	await page.getByRole('link', { name: 'Exit comparison' }).click();
-	await expect(page).toHaveURL(/\/totem\?campaign=review$/);
-	await expect(page.locator('#wd-stage')).toHaveCount(0);
-	await expect(page.getByRole('heading', { level: 1, name: 'A kiosk for your existing app.' })).toBeVisible();
 });
 
-test('the night-only newsletter entry opens comparison and its exit restores the full page', async ({ page }) => {
+test('the default comparison preserves campaign parameters in both panes', async ({ page }) => {
+	await page.goto('/totem?campaign=review');
+	await expectPanesReady(page);
+	for (const view of ['day', 'night']) {
+		await expect.poll(() => pane(page, view).locator('html').evaluate(() => location.search)).toContain('campaign=review');
+	}
+});
+
+test('the night-only newsletter opens on the matching pane', async ({ page }) => {
 	await page.goto('/newsletter');
-	await expect(page.locator('#wd-stage')).toHaveCount(0);
-	const entry = page.getByRole('link', { name: 'Compare themes' });
-	await expect(entry).toBeVisible();
-	await expect(entry).toHaveAttribute('href', '/newsletter?compare=1');
-	await entry.click();
-	await expect(page).toHaveURL(/\/newsletter\?compare=1$/);
 	await expectPanesReady(page);
 	await expect(page.locator('#wd-stage')).toHaveAttribute('data-position', 'night');
-	await expect(page.getByRole('slider', { name: 'Day and night split' })).toHaveAttribute('aria-valuenow', '0');
-
-	await page.getByRole('link', { name: 'Exit comparison' }).click();
-	await expect(page).toHaveURL(/\/newsletter$/);
-	await expect(page.locator('#wd-stage')).toHaveCount(0);
-	await expect(page.getByRole('heading', { level: 1, name: /Do you dream of netiquette/i })).toBeVisible();
 });

@@ -32,17 +32,6 @@
     return url;
   };
   let address = clean(location.href);
-  const exitLink = document.createElement('a');
-  exitLink.className = 'wd-exit-comparison';
-  exitLink.href = address.pathname + address.search + address.hash;
-  exitLink.textContent = 'Exit comparison';
-  stage.append(exitLink);
-
-  function updateExitLink(href) {
-    const url = clean(href);
-    exitLink.href = url.pathname + url.search + url.hash;
-  }
-
   function setPosition(value) {
     if (!Number.isFinite(value)) return;
     position = Math.max(0, Math.min(100,value));
@@ -143,7 +132,6 @@
     if(next.origin!==location.origin)return;
     const old=address;
     address=next;
-    updateExitLink(next);
     if(old.pathname===next.pathname && old.search===next.search) {
       const f=source || (position>=50 ? day : night);
       if (followAnchor(f,next.hash)) {
