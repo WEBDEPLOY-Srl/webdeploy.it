@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.7.2] - 2026-12-11
+
+### Fixed
+
+- Space the homepage photograph below the heading and give it a visible postcard border in the stacked mobile layout.
+
 ## [2.7.1] - 2026-12-11
 
 ### Changed
