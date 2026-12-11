@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.7.4] - 2026-12-11
+
+### Fixed
+
+- Show the homepage service postcards in landscape format on mobile, with their textured, perforated print mats above the captions.
+
 ## [2.7.3] - 2026-12-11
 
 ### Fixed
