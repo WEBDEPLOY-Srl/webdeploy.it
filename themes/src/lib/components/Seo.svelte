@@ -31,7 +31,7 @@
 
 	let canonicalUrl = $derived(`${siteUrl}${page.url.pathname}`);
 	let fullImageUrl = $derived(image.startsWith('http') ? image : `${siteUrl}${image}`);
-	let fullTitle = $derived(`${title} - ${siteName}`);
+	let fullTitle = $derived(`${siteName} - ${title}`);
 
 	const publisher = {
 		'@type': 'Organization',

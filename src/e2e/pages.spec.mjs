@@ -51,7 +51,7 @@ test('direct error-document URLs keep a truthful 404 status', async ({ page }) =
 });
 test('newsletter metadata title names the signup page without repeating the brand', async ({ page }) => {
 	await page.goto('/newsletter');
-	await expect(page).toHaveTitle('Newsletter signup - WEBDEPLOY');
+	await expect(page).toHaveTitle('WEBDEPLOY - Newsletter signup');
 	await expect(page.locator('h1')).toHaveText('Do you dream of netiquette?');
 });
 for (const path of paths) {

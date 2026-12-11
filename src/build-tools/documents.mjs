@@ -28,7 +28,7 @@ function preloadImage(image) {
 function head(page, site, copy, assets) {
 	const title = stringAt(copy, page.title) + (page.path === '/404' ? ' 404' : '');
 	const description = stringAt(copy, page.description);
-	const fullTitle = title + ' - ' + site.name;
+	const fullTitle = site.name + ' - ' + title;
 	const url = new URL(page.path, site.url).href;
 	const imagePath = page.image ?? site.defaultShareImage;
 	const image = new URL(imagePath, site.url).href;
