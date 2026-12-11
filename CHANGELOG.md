@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.7.1] - 2026-12-11
+
+### Changed
+
+- Lead page titles and social sharing titles with WEBDEPLOY.
+
 ## [2.7.0] - 2026-12-11
 
 ### Changed

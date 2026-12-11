@@ -59,8 +59,8 @@ test('the two list-specific consent statements stay verbatim across newsletter c
 test('newsletter metadata adds the brand once without changing its visible heading', () => {
 	const page = pages.find((item) => item.path === '/newsletter');
 	assert.ok(page);
-	assert.equal(`${stringAt(en, page.title)} - ${site.name}`, 'Newsletter signup - WEBDEPLOY');
-	assert.equal(`${stringAt(it, page.title)} - ${site.name}`, 'Iscrizione alla newsletter - WEBDEPLOY');
+	assert.equal(`${site.name} - ${stringAt(en, page.title)}`, 'WEBDEPLOY - Newsletter signup');
+	assert.equal(`${site.name} - ${stringAt(it, page.title)}`, 'WEBDEPLOY - Iscrizione alla newsletter');
 	assert.equal(stringAt(en, 'newsletter.heading'), 'Do you dream\nof netiquette?');
 });
 

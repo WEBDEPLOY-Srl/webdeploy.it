@@ -17,7 +17,7 @@
 </script>
 
 <svelte:head>
-	<title>{t('error.pageTitle')} {page.status} - WEBDEPLOY</title>
+	<title>WEBDEPLOY - {t('error.pageTitle')} {page.status}</title>
 </svelte:head>
 
 <div class="utility-page error-page">

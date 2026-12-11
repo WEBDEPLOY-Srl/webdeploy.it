@@ -5,6 +5,7 @@ import {expect, test} from '@playwright/test';
 test('the public site serves one indexable design and the original WD icon', async ({page, request}) => {
 	for (const path of ['/', '/?compare=1', '/?__wd_pane=night', '/services', '/newsletter', '/security']) {
 		await page.goto(path);
+		await expect(page).toHaveTitle(/^WEBDEPLOY - /);
 		await expect(page.locator('h1')).toBeVisible();
 		await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light');
 		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://webdeploy.it' + path.split('?')[0]);
