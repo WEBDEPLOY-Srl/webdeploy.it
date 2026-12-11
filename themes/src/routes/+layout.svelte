@@ -98,7 +98,7 @@
 
 <svelte:head>
 	<link rel="icon" type="image/png" href="/wd-wordmark.png" />
-	<link rel="stylesheet" href="/compare-entry.css" />
+	{#if import.meta.env.MODE !== 'public'}<link rel="stylesheet" href="/compare-entry.css" />{/if}
 
 	<!-- Preload critical fonts for faster LCP (self-hosted) -->
 	<link
@@ -142,7 +142,7 @@
 
 <div class="site-shell home-preview min-h-screen relative selection:bg-secondary selection:text-white">
 	<a href="#main-content" class="skip-link">{t('common.skipToContent')}</a>
-	<a class="wd-open-comparison" data-sveltekit-reload href={compareHref}>Compare themes</a>
+	{#if import.meta.env.MODE !== 'public'}<a class="wd-open-comparison" data-sveltekit-reload href={compareHref}>Compare themes</a>{/if}
 	<CrtEffects />
 	<HomeNavigation />
 	<main id="main-content" class="flex flex-col w-full relative z-10" tabindex="-1">

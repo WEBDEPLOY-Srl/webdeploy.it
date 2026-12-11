@@ -9,10 +9,11 @@ import { nightPreviewPlugin } from './night-preview.ts';
 export default defineConfig({
 	resolve: { alias: { $lib: fileURLToPath(new URL('./src/lib', import.meta.url)) } },
 	plugins: [
-		nightPreviewPlugin(),
+		process.env.INWD_PUBLIC !== '1' && nightPreviewPlugin(),
 		sveltekit({
 			preprocess: vitePreprocess(),
 			adapter: adapter({ pages: 'build', assets: 'build', strict: true }),
+			paths: { relative: false },
 			version: { pollInterval: 0 }
 		}),
 		tailwindcss()

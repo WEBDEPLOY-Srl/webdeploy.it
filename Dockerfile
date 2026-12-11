@@ -13,6 +13,12 @@ COPY src/static/ static/
 COPY src/vendor/ vendor/
 RUN node build.mjs && mkdir /public && cp -a build/. /public/
 
+WORKDIR /site/themes
+COPY themes/package*.json ./
+RUN npm ci --include=dev
+COPY themes/ ./
+RUN npm run build:public && node scripts/publish-public.mjs /public
+
 FROM nginx:1.31.8-alpine@sha256:fed7e14be83cbd2661a75cdc5b872d936cf155d46c327084d30b8df19ae88d72
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /public/ /usr/share/nginx/html/

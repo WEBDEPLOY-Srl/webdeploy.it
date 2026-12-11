@@ -34,7 +34,7 @@ npm run preview -- --host 127.0.0.1 --port 4389
 
 Open [the local site](http://127.0.0.1:4389/) or [the theme comparison](http://127.0.0.1:4389/?compare=1). For live edits to the light SvelteKit application, run `npm run dev`. The review build prepares the dark pages from the vanilla sources with the design changes in `themes/night/`. Run `npm run check` for TypeScript and Svelte diagnostics. The browser suite runs with `npm run test:e2e` after a build and installation of the configured Playwright browsers.
 
-The theme server uses Vite to serve the light build, the dark-only pages and the comparison. Deployments of this workspace need that routing and both builds to serve every URL in its sitemap. The production nginx image uses the vanilla build below.
+The theme server uses Vite to serve the light build, the dark-only pages and the comparison. Deployments of this workspace need that routing and both builds to serve every URL in its sitemap. The production nginx image publishes the prerendered inWD pages over the vanilla build, which supplies the newsletter, security and error pages. Theme comparison is available only in the review workspace.
 
 ## Build and preview
 
@@ -57,7 +57,7 @@ serves these with `gzip_static` and includes no Brotli module. To verify the off
 publishing enabled, use the repository root:
 
 ```sh
-docker build --network=none -t webdeploy-it:local .
+docker build -t webdeploy-it:local .
 docker network create webdeploy-it-preview
 docker run --rm --network webdeploy-it-preview -p 127.0.0.1:18080:80 webdeploy-it:local
 ```

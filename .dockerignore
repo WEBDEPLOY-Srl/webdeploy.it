@@ -11,4 +11,8 @@ src/.svelte-kit
 src/test-results
 src/playwright-report
 graphify-out
-themes
+themes/node_modules
+themes/build
+themes/night-site
+themes/.svelte-kit
+themes/photos

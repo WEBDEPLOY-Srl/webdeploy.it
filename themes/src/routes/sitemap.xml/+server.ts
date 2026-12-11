@@ -2,7 +2,7 @@
 const SITE = 'https://webdeploy.it';
 
 // Reached from an email link, not meant to be found through search.
-const EXCLUDED = new Set(['/early-access/confermato']);
+const EXCLUDED = new Set(['/early-access', '/early-access/confermato']);
 // These indexable pages exist only in the night snapshot, not in SvelteKit routes.
 const NIGHT_ONLY_INDEXABLE = ['/newsletter', '/security'];
 
