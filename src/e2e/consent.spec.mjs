@@ -249,7 +249,7 @@ for (const width of [390, 1280]) {
 		const size = await panel.boundingBox();
 		assert.ok(size);
 		await expect(page.locator('html')).toHaveCSS('scroll-padding-bottom', Math.ceil(size.height) + 'px');
-		const targets = ['.contact-band__action', '.site-footer__link[href="/security"]', '.site-footer__settings'];
+		const targets = ['.backup-contact a[href^="mailto:"]', '.site-footer__link[href="/security"]', '.site-footer__settings'];
 		await page.locator('main').focus();
 		for (const selector of targets) {
 			const target = page.locator(selector);

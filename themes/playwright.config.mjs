@@ -11,7 +11,7 @@ const useLocalPreview = !process.env.THEME_REVIEW_BASE_URL;
 
 export default defineConfig({
 	testDir: path.join(themeRoot, 'test'),
-	testMatch: '**/*.spec.mjs',
+	testMatch: '**/public-site.spec.mjs',
 	fullyParallel: false,
 	workers: 1,
 	retries: 0,
@@ -32,7 +32,7 @@ export default defineConfig({
 	],
 	webServer: useLocalPreview
 		? {
-				command: 'npm run preview -- --host 127.0.0.1 --port 4397',
+				command: 'PORT=4397 node ../src/build-tools/serve.mjs public-site',
 				cwd: themeRoot,
 				url: 'http://127.0.0.1:4397/',
 				reuseExistingServer: !process.env.CI,

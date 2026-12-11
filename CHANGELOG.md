@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-12-11
+
+### Changed
+
+- Serve the light inWD design directly at every public URL with the original neon WD favicon. Retire the theme comparison.
+
 ## [2.6.1] - 2026-12-11
 
 ### Changed

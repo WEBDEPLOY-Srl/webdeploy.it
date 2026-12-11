@@ -80,7 +80,7 @@ steps:
         '
         E2E_BASE_URL=http://127.0.0.1:4173 npm run test:e2e
 
-  - name: theme-review-build
+  - name: inwd-public-build
     image: *browser
     commands:
       - cd themes
@@ -88,7 +88,8 @@ steps:
       - npm audit --audit-level=high
       - npm run check
       - npm run build
-      - npm run test:unit
+      - cp -RL ../src/build public-site
+      - node scripts/publish-public.mjs public-site
       - npm run test:e2e
 
   # Finish the service explicitly so the runner records nginx's real exit code.
