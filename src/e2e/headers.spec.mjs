@@ -45,7 +45,7 @@ test('every response carries each security header exactly once', async ({ reques
 test('headers survive redirects, gone and error responses', async ({ request }) => {
 	for (const [path, status] of /** @type {const} */ ([
 		['/early-access', 302],
-		['/services', 301],
+		['/services/', 301],
 		['/uploads/nis2-cra-gap-analysis.pdf', 410],
 		['/nope', 404]
 	])) {
@@ -121,16 +121,13 @@ test('all retired paths preserve their HTTP contracts', async ({ request }) => {
 		expect(values('location')).toEqual(['/newsletter?a=one%20two&a=three']);
 		expect(values('cache-control')).toEqual(['no-store']);
 	}
-	for (const path of ['/services', '/services/']) {
-		const { response, values } = await headersOf(request, path);
-		expect(response.status()).toBe(301);
-		expect(values('location')).toEqual(['/#services']);
-	}
+
 });
 
 test('real trailing-slash pages redirect canonically and unknown pages stay 404', async ({ request }) => {
 	for (const [path, status, location] of /** @type {const} */ ([
 		['/newsletter/?a=1&b=2', 301, '/newsletter?a=1&b=2'],
+		['/services/', 301, '/services'],
 		['/services/backup/', 301, '/services/backup'],
 		['/nope/', 404, undefined]
 	])) {

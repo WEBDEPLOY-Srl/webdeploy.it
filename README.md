@@ -19,6 +19,23 @@ local Leaflet with OpenStreetMap tiles.
   [CONTRIBUTING.md](./CONTRIBUTING.md).
 - Security problems are not reported in public issues, see [Security](#security).
 
+## Review the light and dark designs
+
+The `themes/` workspace serves the light design directly at each page URL, with the dark design on routes available only in that theme. Search engines and visitors without JavaScript receive the page heading, copy and links in the HTML. Select **Compare themes** to open both designs side by side. Drag the divider or use its arrow keys to adjust the split. The comparison and its individual panes send a `noindex` directive.
+
+Run these commands from the repository root.
+
+```sh
+cd themes
+npm ci --include=dev
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4389
+```
+
+Open [the local site](http://127.0.0.1:4389/) or [the theme comparison](http://127.0.0.1:4389/?compare=1). For live edits to the light SvelteKit application, run `npm run dev`. The review build prepares the dark pages from the vanilla sources with the design changes in `themes/night/`. Run `npm run check` for TypeScript and Svelte diagnostics. The browser suite runs with `npm run test:e2e` after a build and installation of the configured Playwright browsers.
+
+The theme server uses Vite to serve the light build, the dark-only pages and the comparison. Deployments of this workspace need that routing and both builds to serve every URL in its sitemap. The production nginx image publishes the prerendered inWD pages over the vanilla build, which supplies the newsletter, security and error pages. Theme comparison is available only in the review workspace.
+
 ## Build and preview
 
 Use Node.js 24 or newer. The repository's `.nvmrc` selects Node 26. From the project root:
@@ -40,7 +57,7 @@ serves these with `gzip_static` and includes no Brotli module. To verify the off
 publishing enabled, use the repository root:
 
 ```sh
-docker build --network=none -t webdeploy-it:local .
+docker build -t webdeploy-it:local .
 docker network create webdeploy-it-preview
 docker run --rm --network webdeploy-it-preview -p 127.0.0.1:18080:80 webdeploy-it:local
 ```
@@ -71,7 +88,7 @@ syntax, `npm run typecheck` runs strict TypeScript checking of JSDoc, and `npm r
 Run `npm run test:unit`, `npm run build` and `npm audit --audit-level=high`. With the nginx image
 running, `E2E_BASE_URL=http://127.0.0.1:18080 npm run test:e2e` runs the complete browser suite.
 The [manual Lighthouse release gate](./CONTRIBUTING.md#lighthouse-production-gate) measures all
-15 designs on mobile and desktop twice. Each cell requires a quiet workstation. Runtime errors and
+16 designs on mobile and desktop twice. Each cell requires a quiet workstation. Runtime errors and
 measurements with a benchmark below 1000 are recorded under a bounded, score-blind retry policy.
 Every non-404 visit must load the Matomo script exactly once and send at least one successful
 tracking request without visitor input. On 2026-11-20 the owner accepted a mobile Performance 99

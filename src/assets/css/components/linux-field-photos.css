@@ -1,0 +1,80 @@
+/* SPDX-FileCopyrightText: 2026 WEBDEPLOY S.R.L.
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+.linux-section-photo {
+	width: 100%;
+	margin: 0;
+}
+.linux-section-photo img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.services-page .linux-pilot__layout {
+	display: grid;
+	grid-template-areas: "copy" "photo";
+	align-items: center;
+	gap: clamp(1.5rem, 4vw, 4rem);
+	width: 100%;
+	max-width: 100rem;
+}
+.linux-pilot .linux-section-photo {
+	grid-area: photo;
+	aspect-ratio: 4 / 3;
+}
+.linux-pilot .linux-section-photo img {
+	object-position: center 60%;
+}
+
+.services-page .home-service.linux-checks {
+	padding-block-end: 0;
+}
+.services-page .linux-checks__layout {
+	display: grid;
+	grid-template-areas: "copy" "prose";
+	gap: 1rem;
+	align-items: start;
+	padding-block-end: clamp(1.75rem, 4vw, 3.5rem);
+}
+.services-page .linux-checks__layout > .section-lead {
+	grid-area: prose;
+	max-width: 52ch;
+	margin: 0;
+}
+.linux-checks .linux-section-photo {
+	aspect-ratio: 3 / 2;
+	max-width: 100rem;
+	margin-inline: auto;
+}
+.linux-checks .linux-section-photo img {
+	object-position: center 42%;
+}
+
+@media (min-width: 48rem) {
+	.services-page .linux-band__intro {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		column-gap: clamp(2rem, 6vw, 6rem);
+		align-items: baseline;
+	}
+	.services-page .linux-band__intro .section-lead {
+		grid-area: 1 / 2 / 3 / 3;
+		margin-block: 0;
+	}
+	.linux-pilot .linux-section-photo { aspect-ratio: 16 / 9; }
+	.linux-checks .linux-section-photo { aspect-ratio: 2.4; }
+	.services-page .linux-checks__layout {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		grid-template-areas: "copy prose";
+		gap: clamp(2rem, 6vw, 6rem);
+		align-items: end;
+	}
+}
+
+@media (min-width: 64rem) {
+	.services-page .linux-pilot__layout {
+		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.85fr);
+		grid-template-areas: "copy photo";
+	}
+}

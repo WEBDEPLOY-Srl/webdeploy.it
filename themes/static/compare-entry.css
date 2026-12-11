@@ -1,0 +1,42 @@
+.wd-open-comparison {
+	box-sizing: border-box;
+	position: fixed;
+	inset-block-start: 50%;
+	inset-inline-end: max(0px, env(safe-area-inset-right));
+	z-index: 9998;
+	display: inline-flex;
+	inline-size: 4.25rem;
+	min-block-size: 3.5rem;
+	align-items: center;
+	justify-content: center;
+	padding: .5rem .4rem;
+	border: 1px solid rgba(255, 255, 255, .82);
+	border-inline-end: 0;
+	border-radius: 1rem 0 0 1rem;
+	background: rgba(7, 16, 27, .94);
+	color: #fff;
+	box-shadow: 0 4px 18px rgba(0, 0, 0, .38), inset 0 0 0 1px rgba(255, 255, 255, .12);
+	font: 600 .75rem/1.15 system-ui, sans-serif;
+	text-decoration: none;
+	text-align: center;
+	transform: translateY(-50%);
+	-webkit-tap-highlight-color: transparent;
+}
+
+.wd-open-comparison:hover {background: #172e3c;}
+
+.wd-open-comparison:focus-visible {
+	outline: 3px solid #49d8ef;
+	outline-offset: 3px;
+}
+
+html[data-wd-pane] .wd-open-comparison {display: none;}
+
+@media (max-width: 40rem) {
+	.wd-open-comparison {
+		inline-size: 3.75rem;
+		min-block-size: 3.25rem;
+		padding-inline: .3rem;
+		font-size: .7rem;
+	}
+}

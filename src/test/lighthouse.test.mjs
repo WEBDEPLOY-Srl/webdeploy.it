@@ -33,8 +33,9 @@ function sample(path) {
 
 test('the Lighthouse inventory covers every declared location in both presets', () => {
 	const paths = targets(sitemap(pages, site.url));
-	assert.equal(paths.length, 15);
-	assert.equal(new Set(paths).size, 15);
+	assert.equal(paths.length, 16);
+	assert.equal(new Set(paths).size, 16);
+	assert.ok(paths.includes('/services'));
 	assert.ok(paths.includes('/newsletter') && paths.includes('/newsletter/confirmed') && paths.includes(missingPath));
 	assert.throws(() => targets('<urlset/>'), /inventory/);
 	assert.deepEqual(Object.keys(expectations.pages).sort(), [missingPath, '/newsletter/confirmed']);

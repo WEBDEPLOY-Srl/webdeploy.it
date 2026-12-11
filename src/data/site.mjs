@@ -28,8 +28,6 @@ export const site = {
 		country: 'IT'
 	},
 
-	/** What the structured data says the company does. */
-	services: ['DevOps', 'Linux Migration', 'Managed Infrastructure', 'Interactive Kiosk'],
 	areaServed: 'Italy',
 
 	analytics: {

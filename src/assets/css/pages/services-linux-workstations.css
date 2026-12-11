@@ -1,99 +1,259 @@
 /* SPDX-FileCopyrightText: 2026 WEBDEPLOY S.R.L.
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-.services-page {
+.linux-page {
 	font-family: var(--font-reading, system-ui, sans-serif);
 }
 
-.linux-intro .section-title {
-	max-width: 48rem;
-	font-size: clamp(2.5rem, 6vw, 4.5rem);
+.linux-page .linux-intro {
+	padding-block: clamp(2.75rem, 5vw, 5rem) clamp(3.5rem, 7vw, 6rem);
+	border-bottom: 1px solid var(--color-border-primary-soft);
+	background: var(--color-background-dark);
 }
 
-.linux-intro__subtitle {
-	margin-top: 1.25rem;
+.linux-page .linux-intro__layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-areas: 'copy' 'art';
+	gap: clamp(2rem, 5vw, 4.5rem);
+	align-items: start;
 }
 
-.inventory {
-	width: 100%;
-	max-width: 34rem;
-	margin-inline: auto;
+.linux-page .linux-intro__copy {
+	grid-area: copy;
+	max-width: 42rem;
 }
 
-.inventory__label,
-.inventory__note {
-	color: var(--color-text-body);
-	font-family: var(--font-mono);
-	font-size: 0.75rem;
-	letter-spacing: 0.08em;
-	line-height: 1.6;
+.linux-page .linux-intro .section-title {
+	max-width: 15ch;
+	font-size: clamp(2.8rem, 6vw, 5.25rem);
+	line-height: 0.94;
+	text-wrap: balance;
 }
 
-.inventory__label {
-	margin-bottom: 0.75rem;
-	color: var(--color-secondary);
+.linux-page .linux-intro__subtitle {
+	max-width: 33rem;
+	margin-top: 1.15rem;
+	color: var(--color-primary);
+	font-family: var(--font-mono, monospace);
+	font-size: clamp(1.05rem, 1.8vw, 1.35rem);
 	font-weight: 700;
-	text-transform: uppercase;
+	line-height: 1.45;
+	text-transform: none;
 }
 
-.inventory__note {
-	margin-top: 0.75rem;
-	letter-spacing: normal;
+.linux-page .linux-intro .section-lead {
+	max-width: 38rem;
+	margin-top: 1rem;
+	font-size: clamp(1rem, 1.25vw, 1.125rem);
+	line-height: 1.7;
 }
 
-.inventory__list {
-	margin: 0;
-	border-top: 1px solid rgba(0, 240, 255, 0.35);
+.linux-page .linux-intro__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 1.25rem;
+	align-items: center;
+	margin-top: 1.6rem;
 }
 
-.inventory__row {
-	display: grid;
-	gap: 0.25rem 1.5rem;
-	padding: 1rem 0;
-	border-bottom: 1px solid var(--home-rule, rgba(148, 163, 184, 0.34));
+.linux-page .linux-action {
+	display: inline-flex;
+	min-height: 3rem;
+	align-items: center;
+	justify-content: center;
+	padding: 0.7rem 1rem;
+	border: 1px solid var(--color-primary);
+	font-family: var(--font-reading, system-ui, sans-serif);
+	font-size: 0.875rem;
+	font-weight: 700;
+	line-height: 1.3;
+	text-align: center;
+	text-decoration: none;
 }
 
-.inventory__row dt {
-	color: white;
-	font-family: var(--font-display);
-	font-size: 1.125rem;
-	text-transform: uppercase;
+.linux-page .linux-action--primary {
+	background: var(--color-primary);
+	color: #050a10;
 }
 
-.inventory__row dd {
-	margin: 0;
+.linux-page .linux-action--primary:hover {
+	border-color: white;
+	background: white;
+	color: #050a10;
+}
+
+.linux-page .linux-action--text {
+	border-color: transparent;
 	color: var(--color-text-body);
-	font-size: 0.9375rem;
-	line-height: 1.5;
+	text-decoration: underline;
+	text-decoration-color: var(--color-border-strong);
+	text-underline-offset: 0.25em;
 }
 
-.linux-band {
-	border-block: 1px solid rgba(0, 240, 255, 0.18);
-	background: rgba(14, 22, 33, 0.68);
+.linux-page .linux-action--text:hover {
+	color: white;
+	text-decoration-color: currentColor;
 }
 
-.linux-band__layout {
+.linux-page .linux-action:focus-visible {
+	outline: 2px solid var(--color-primary);
+	outline-offset: 3px;
+}
+
+.linux-page .linux-intro__art {
+	grid-area: art;
+	width: 100%;
+	max-width: 30rem;
+	margin: 0 auto;
+}
+
+.linux-page .linux-intro__art img.linux-tux {
+	display: block;
+	width: min(100%, 26rem);
+	height: auto;
+	margin-inline: auto;
+	object-fit: contain;
+}
+
+.linux-page .linux-pilot,
+.linux-page .linux-checks {
+	background: var(--color-background-dark);
+}
+
+.linux-page .linux-pilot__layout .home-service__copy {
+	grid-area: copy;
+	max-width: 42rem;
+}
+
+.linux-page .linux-checks .home-service__copy {
+	grid-area: copy;
+	max-width: 38rem;
+}
+
+.linux-page .linux-band {
+	padding-block: clamp(3.75rem, 7vw, 6rem);
+	border-block: 1px solid var(--color-border-primary-soft);
+	background: var(--color-surface-dark);
+}
+
+
+.linux-page .linux-band__intro .section-title {
+	max-width: 18ch;
+}
+
+.linux-page .linux-band__intro .section-lead {
+	max-width: 42rem;
+}
+
+.linux-page .linux-support .btn-action {
+	min-height: 3rem;
+	margin-top: 1.25rem;
+	padding: 0.8rem 1rem;
+}
+
+.linux-page .linux-support .home-service__layout {
 	display: grid;
-	gap: 2.5rem;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-areas: 'copy' 'art';
+	gap: clamp(2rem, 5vw, 4rem);
 	align-items: center;
 }
 
-/* The example list explains the copy, so on small screens it follows it instead of leading. */
-@media (max-width: 63.99rem) {
-	.inventory {
-		order: 0;
+.linux-page .linux-support .home-service__copy {
+	grid-area: copy;
+	max-width: 43rem;
+}
+
+.linux-page .linux-support .home-service__art {
+	grid-area: art;
+	width: min(100%, 22rem);
+	max-width: 22rem;
+	justify-self: center;
+}
+
+.linux-page .linux-contact {
+	padding-block: clamp(3rem, 6vw, 5rem);
+	border-top: 1px solid var(--color-border-primary);
+	background: var(--color-surface-dark);
+	background-image: linear-gradient(90deg, rgba(0, 240, 255, 0.035) 1px, transparent 1px);
+	background-size: 28px 100%;
+}
+
+.linux-page .linux-contact__layout {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.5rem 3rem;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.linux-page .linux-contact h2 {
+	max-width: 23ch;
+	margin: 0;
+	color: var(--color-text-heading);
+	font-family: var(--font-display);
+	font-size: clamp(2rem, 4.5vw, 3.5rem);
+	font-weight: 400;
+	line-height: 0.98;
+	text-transform: none;
+}
+
+.linux-page .linux-contact p {
+	max-width: 48ch;
+	margin: 0.85rem 0 0;
+	color: var(--color-text-body);
+	font-size: 0.9375rem;
+	line-height: 1.6;
+}
+
+@media (min-width: 70rem) {
+	.linux-page .linux-intro__layout {
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		grid-template-areas: 'copy art';
+		gap: clamp(2.5rem, 5vw, 5rem);
+	}
+
+	.linux-page .linux-intro__copy {
+		padding-top: clamp(0.75rem, 1.5vh, 1.25rem);
+	}
+
+	.linux-page .linux-support .home-service__layout {
+		grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.8fr);
+		grid-template-areas: 'copy art';
+		gap: clamp(2.5rem, 6vw, 5rem);
 	}
 }
 
-@media (min-width: 40rem) {
-	.inventory__row {
-		grid-template-columns: minmax(9rem, 0.8fr) minmax(0, 1.2fr);
-		align-items: baseline;
+@media (max-width: 39.99rem) {
+
+	.linux-page .linux-intro {
+		padding-block-start: 1.75rem;
+	}
+
+	.linux-page .linux-intro .section-title {
+		font-size: clamp(2.45rem, 10.5vw, 3.25rem);
+	}
+
+	.linux-page .linux-contact__layout {
+		align-items: flex-start;
 	}
 }
 
-@media (min-width: 64rem) {
-	.linux-band__layout {
-		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+@media (prefers-reduced-motion: reduce) {
+	.linux-page .linux-action {
+		transition: none;
 	}
+}
+
+.linux-page #linux-title { max-width: none; }
+.linux-page #linux-title span { display: block; }
+.linux-page .linux-title__invitation {
+	color: var(--color-primary);
+	text-shadow: 2px 2px #113c50;
+}
+
+.linux-page .linux-checks {
+	border-block: 1px solid var(--color-border-primary-soft);
+	background: #0c252b;
 }

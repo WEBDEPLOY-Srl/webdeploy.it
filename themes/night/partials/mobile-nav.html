@@ -1,0 +1,33 @@
+<template id="mobile-navigation-template"><nav id="mobile-menu" class="site-mobile-nav" aria-label="Mobile navigation">
+	<div class="mobile-nav-inner">
+		<button
+			type="button"
+			class="mobile-nav-trigger"
+			aria-controls="mobile-services-menu"
+			aria-expanded="false"
+		>
+			Services
+			<span aria-hidden="true" class="pixel-icon pixel-icon-chevron-down mobile-nav-chevron"></span>
+		</button>
+		<div
+			id="mobile-services-menu"
+			hidden
+			class="mobile-nav-sub"
+			role="group"
+			aria-label="Services submenu"
+		>
+			<a href="https://inwd.org" class="mobile-nav-link"
+				>Managed Infrastructure <span aria-hidden="true"> ↗</span></a
+			>
+			<a href="/services/linux-workstations" class="mobile-nav-link">Linux Workstation Migration</a>
+			<a href="/services/backup" class="mobile-nav-link">Encrypted Backups</a>
+			<a href="/services/consulting" class="mobile-nav-link">Open Source Consulting</a>
+			<a href="/services" class="mobile-nav-link">All services summary</a>
+		</div>
+		<a href="/totem" class="mobile-nav-link">inWD™ Kiosk</a>
+		<a href="/news" class="mobile-nav-link">News</a>
+		<a href="/developer-manifesto" class="mobile-nav-link">Developer Manifesto</a>
+		<a href="/contacts" class="mobile-nav-link">Contacts</a>
+	</div>
+</nav>
+</template>

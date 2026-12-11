@@ -1,0 +1,119 @@
+<!-- SPDX-FileCopyrightText: 2026 WEBDEPLOY S.R.L. -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<div class="services-page service-editorial services-overview">
+	<section class="services-overview__intro" aria-labelledby="services-title">
+		<div class="page-container services-overview__intro-layout">
+			<h1 id="services-title" class="section-title">{{services.heading}}</h1>
+			<p class="section-lead">{{services.intro}}</p>
+		</div>
+	</section>
+
+	<div class="page-container services-overview__list">
+		<section id="linux" class="services-overview__item" aria-labelledby="service-linux-title">
+			<figure class="services-overview__art">
+				<img
+					src="/design-art/linux.webp"
+					width="700"
+					height="700"
+					alt=""
+					loading="lazy"
+					decoding="async"
+				/>
+			</figure>
+			<div class="services-overview__copy">
+				<h2 id="service-linux-title">{{services.cards.linux.title}}</h2>
+				<p>{{services.cards.linux.summary}}</p>
+			</div>
+			<a class="services-overview__link" href="/services/linux-workstations">
+				{{services.cards.linux.cta}} <span aria-hidden="true">→</span>
+			</a>
+		</section>
+
+		<section id="inwd" class="services-overview__item" aria-labelledby="service-inwd-title">
+			<figure class="services-overview__art">
+				<img
+					src="/design-art/managed-host.webp"
+					width="700"
+					height="568"
+					alt=""
+					loading="lazy"
+					decoding="async"
+				/>
+			</figure>
+			<div class="services-overview__copy">
+				<h2 id="service-inwd-title">{{services.cards.inwd.title}}</h2>
+				<p>{{services.cards.inwd.summary}}</p>
+			</div>
+			<a class="services-overview__link" href="https://inwd.org">
+				{{services.cards.inwd.cta}} <span aria-hidden="true">↗</span>
+			</a>
+		</section>
+
+		<section id="backup" class="services-overview__item" aria-labelledby="service-backup-title">
+			<figure class="services-overview__art">
+				<img
+					src="/design-art/data-archive.webp"
+					width="700"
+					height="700"
+					alt=""
+					loading="lazy"
+					decoding="async"
+				/>
+			</figure>
+			<div class="services-overview__copy">
+				<h2 id="service-backup-title">{{services.cards.backup.title}}</h2>
+				<p>{{services.cards.backup.summary}}</p>
+			</div>
+			<a class="services-overview__link" href="/services/backup">
+				{{services.cards.backup.cta}} <span aria-hidden="true">→</span>
+			</a>
+		</section>
+
+		<section id="kiosk" class="services-overview__item" aria-labelledby="service-kiosk-title">
+			<figure class="services-overview__art">
+				<img
+					src="/design-art/application.webp"
+					width="700"
+					height="700"
+					alt=""
+					loading="lazy"
+					decoding="async"
+				/>
+			</figure>
+			<div class="services-overview__copy">
+				<h2 id="service-kiosk-title">{{services.cards.kiosk.title}}</h2>
+				<p>{{services.cards.kiosk.summary}}</p>
+			</div>
+			<a class="services-overview__link" href="/totem">
+				{{services.cards.kiosk.cta}} <span aria-hidden="true">→</span>
+			</a>
+		</section>
+
+		<section id="consulting" class="services-overview__item" aria-labelledby="service-consulting-title">
+			<figure class="services-overview__art">
+				<img
+					src="/design-art/people.webp"
+					width="700"
+					height="700"
+					alt=""
+					loading="lazy"
+					decoding="async"
+				/>
+			</figure>
+			<div class="services-overview__copy">
+				<h2 id="service-consulting-title">{{services.cards.consulting.title}}</h2>
+				<p>{{services.cards.consulting.summary}}</p>
+			</div>
+			<a class="services-overview__link" href="/services/consulting">
+				{{services.cards.consulting.cta}} <span aria-hidden="true">→</span>
+			</a>
+		</section>
+	</div>
+
+	<section class="services-overview__enquiry" aria-labelledby="services-enquiry-title">
+		<div class="page-container services-overview__enquiry-inner">
+			<h2 id="services-enquiry-title">{{services.enquiryTitle}}</h2>
+			<a class="btn-action" href="mailto:{{@email}}">{{services.enquiry}}</a>
+		</div>
+	</section>
+</div>

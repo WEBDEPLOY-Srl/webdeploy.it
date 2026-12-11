@@ -21,6 +21,15 @@ path = [
   "docs/*.webp",
   "src/static/*.svg",
   "src/static/images/*.svg",
+  "themes/static/**/*.png",
+  "themes/static/**/*.jpg",
+  "themes/static/**/*.jpeg",
+  "themes/static/**/*.webp",
+  "themes/static/**/*.avif",
+  "themes/static/*.svg",
+  "themes/static/images/*.svg",
+  "themes/src/lib/i18n/en.ts",
+  "themes/src/lib/i18n/it.ts",
   "src/content/en.mjs",
   "src/content/it.mjs",
 ]
@@ -34,33 +43,76 @@ path = [
   "src/partials/marks/borgwarehouse-com.html",
   "src/partials/marks/furilabs-com.html",
   "src/partials/marks/linkding-link.html",
+  "themes/static/tool-marks/**",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "The respective owners of the depicted marks"
 SPDX-License-Identifier = "LicenseRef-Third-Party-Marks"
 
+# Upstream artwork licences for marks with an explicit source notice.
+[[annotations]]
+path = [
+  "themes/static/tool-marks/infra/ansible.svg",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Ansible Logos contributors"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = [
+  "themes/static/tool-marks/infra/debian.svg",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "1999 Software in the Public Interest, Inc."
+SPDX-License-Identifier = "LGPL-3.0-or-later OR CC-BY-SA-3.0"
+
 # Fonts and icon font.
 [[annotations]]
-path = ["src/static/fonts/space-mono-*"]
+path = [
+  "themes/static/fonts/cormorant-garamond-*.woff2",
+  "themes/static/fonts/OFL-Cormorant-Garamond.txt",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2015 The Cormorant Project Authors (https://github.com/CatharsisFonts/Cormorant)"
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = [
+  "themes/static/fonts/ibm-plex-*.woff2",
+  "themes/static/fonts/OFL-IBM-Plex-Mono.txt",
+  "themes/static/fonts/OFL-IBM-Plex-Sans.txt",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2017 IBM Corp."
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = ["src/static/fonts/space-mono-*", "themes/static/fonts/space-mono-*"]
 precedence = "override"
 SPDX-FileCopyrightText = "2016 The Space Mono Project Authors (https://github.com/googlefonts/spacemono)"
 SPDX-License-Identifier = "OFL-1.1"
 
 [[annotations]]
-path = ["src/static/fonts/vt323-*"]
+path = ["src/static/fonts/vt323-*", "themes/static/fonts/vt323-*"]
 precedence = "override"
 SPDX-FileCopyrightText = "2011 The VT323 Project Authors (peter.hull@oikoi.com)"
 SPDX-License-Identifier = "OFL-1.1"
 
 [[annotations]]
-path = ["src/static/fonts/pixelarticons*"]
+path = ["src/static/fonts/pixelarticons*", "themes/static/fonts/pixelarticons*"]
 precedence = "override"
 SPDX-FileCopyrightText = "2019 Gerrit Halfmann"
 SPDX-License-Identifier = "MIT"
 
 # BorgBackup logo, recoloured.
 [[annotations]]
-path = ["src/static/images/borgbackup-logo.svg", "src/static/images/borgbackup-logo-LICENSE.txt"]
+path = [
+  "src/static/images/borgbackup-logo.svg",
+  "src/static/images/borgbackup-logo-LICENSE.txt",
+  "themes/static/images/borgbackup-logo.svg",
+  "themes/static/images/borgbackup-logo-LICENSE.txt",
+  "themes/static/tool-marks/ops/borgbackup.svg",
+]
 precedence = "override"
 SPDX-FileCopyrightText = [
   "2015-2026 The Borg Collective",

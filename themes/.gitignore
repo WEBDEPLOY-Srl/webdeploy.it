@@ -1,0 +1,9 @@
+/.svelte-kit/
+/build/
+/night-site/
+/.night-site-stage-*/
+/.night-site-backup-*/
+/.vanilla-build-generations/
+/vanilla-build
+/test-results/
+/playwright-report/

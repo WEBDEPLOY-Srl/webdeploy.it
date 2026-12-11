@@ -6,6 +6,7 @@
 export const it = {
 	// Navigation
 	nav: {
+		allServicesSummary: "Panoramica di tutti i servizi",
 		products: 'Prodotti',
 		kiosk: 'Totem interattivo inWD™',
 		news: 'Notizie',
@@ -104,10 +105,39 @@ export const it = {
 
 	// Service pages
 	services: {
+		title: "Servizi",
+		metaDescription: "Servizi open source di WEBDEPLOY: infrastruttura gestita, backup cifrati, migrazione di postazioni a Linux, chioschi interattivi e consulenza tecnica.",
+		heading: "Cinque modi di lavorare con te",
+		intro: "Ogni servizio usa software open source che puoi ispezionare. Scegline uno per vedere come funziona.",
+		enquiry: "Parliamo del tuo progetto",
+		enquiryTitle: "Quale servizio fa al caso tuo?",
 		cards: {
+			linux: {
+				title: "Migrazione di postazioni a Linux",
+				summary: "Portiamo le tue postazioni da Windows a Linux dopo aver verificato con te che ogni programma e ogni dispositivo usato dal tuo team continui a funzionare.",
+				cta: "Come funziona una migrazione"
+			},
+			inwd: {
+				title: "inWD™ Infrastruttura gestita",
+				summary: "Server gestiti come codice, con una cronologia Git per ogni modifica. inWD ha un sito dedicato con tutti i dettagli.",
+				cta: "Visita inwd.org"
+			},
+			backup: {
+				title: "Backup cifrati",
+				summary: "Backup con BorgBackup, cifrati sulle tue macchine prima di uscire, con un ripristino verificato ogni mese.",
+				cta: "Come funzionano i backup"
+			},
+			kiosk: {
+				title: "inWD™ Kiosk",
+				summary: "Chioschi per negozi, ambulatori, scuole e spazi pubblici, con Linux e l'interfaccia che ti serve.",
+				cta: "Scopri il chiosco"
+			},
 			consulting: {
-				toolsLabel: 'Strumenti open source che usiamo ogni giorno'
-			}
+				title: "Consulenza open source",
+				summary: "Consulenza su alternative open source, sviluppo su misura, contributi ai progetti e conformità delle licenze.",
+				cta: "Scopri la consulenza",
+				toolsLabel: "Strumenti open source che usiamo ogni giorno"
+			},
 		},
 		linux: {
 			title: 'Migrazione di postazioni a Linux',
@@ -115,41 +145,42 @@ export const it = {
 				'Come WEBDEPLOY porta le postazioni da Windows a Linux: elenchi di software e dispositivi concordati con te, test concordati, una postazione di prova, poi gestione inWD.',
 			imageAlt:
 				'Emblema inWD Host gestito: un rack di tre server con spie di stato, ricoperto di foglie e vegetazione',
-			subtitle: 'Da Windows a Linux, verificato prima che qualcuno cambi',
+			photos: {
+				lakeshoreAlt: 'Legno segnato dal tempo sulla riva di un lago.',
+				bridgeAlt: 'Il Tower Bridge illuminato sul Tamigi di notte.'
+			},
+			sectionNav: {
+				label: 'In questa pagina',
+				scope: 'Ambito del progetto pilota',
+				checks: 'Verifiche operative',
+				rollout: 'Migrazione',
+				support: 'Assistenza'
+			},
+			heroHeadline: { first: 'Passa a Linux.', second: 'Parti da una postazione.' },
+			subtitle: 'Verifica una giornata reale su una postazione Linux prima che cambi il team.',
 			description:
-				'Una migrazione funziona solo se tutto ciò che il tuo team usa funziona ancora il giorno del passaggio. Per questo, prima di cambiare qualsiasi macchina, concordiamo con te cosa deve funzionare e come lo verificheremo.',
+				'Raccogliamo software, account e dispositivi da cui dipende il tuo team, concordiamo come testarli e li proviamo su una postazione pilota prima del passaggio.',
+			pilotCta: 'Scrivici per una postazione pilota',
+			seeChecks: 'Vedi cosa testiamo',
+			emailSubject: 'Postazione%20pilota%20Linux',
 			inventory: {
-				title: 'Ogni programma e ogni dispositivo, in elenco',
-				subtitle: 'Niente da scoprire dopo',
-				body: 'Insieme a te scriviamo due elenchi: una distinta del software (SBoM) con ogni programma usato dal tuo team, e una distinta delle periferiche come stampanti, scanner, etichettatrici, lettori di tessere e tavolette di firma. Per ogni voce troviamo la versione Linux, un sostituto o un modo per continuare a usarla.',
-				examplesLabel: 'Voci di esempio',
-				examples: [
-					{ item: "Documenti d'ufficio", result: 'LibreOffice, provato sui tuoi file' },
-					{ item: 'Posta e calendario', result: 'Thunderbird, con i tuoi account' },
-					{ item: 'Applicazioni web', result: 'Firefox, ogni accesso verificato' },
-					{ item: 'Etichettatrice', result: 'Driver Linux, etichette di prova stampate' },
-					{ item: 'Lettore di tessere', result: 'Provato con i servizi che lo usano' }
-				],
-				examplesNote: 'I tuoi elenchi li scriviamo con te, voce per voce.'
+				title: 'Prove sul campo',
+				subtitle: 'Ogni attività quotidiana diventa una verifica con un risultato visibile',
+				body: 'Elenchiamo il software e le periferiche che il tuo team usa, poi concordiamo il criterio di superamento per ciascuno. Se manca una versione Linux, troviamo un sostituto o un modo per continuare a usarla.',
 			},
 			testing: {
-				title: 'Test concordati con te',
-				subtitle: 'Pronto vuol dire test superato',
-				body: 'Per ogni voce dei due elenchi definiamo con te il test da superare. Una voce è pronta quando il suo test è superato, non quando lo diciamo noi.',
-				points: [
-					'Stampare una fattura vera sulla tua stampante',
-					'Scansionare nella cartella condivisa',
-					"Aprire i file e i modelli dell'anno scorso",
-					'Accedere ai servizi web che usi ogni giorno'
-				]
+				title: 'Prima del lancio',
+				subtitle: 'Pronto significa che il test concordato è superato',
+				body: 'Rivedi i risultati con le persone che useranno Linux. Per ciò che non supera il test, concordate una versione Linux, un sostituto o un modo praticabile per continuare a usarlo.',
 			},
 			testMachine: {
-				title: 'Una postazione da provare prima',
-				subtitle: 'I problemi li trova una persona, non tutti',
-				body: 'Prima del passaggio ricevi una postazione Linux su cui lavorare. Chi la usa, per quanto tempo e per quali attività lo concordiamo con te, così chi userà Linux ogni giorno trova i problemi prima che tutti cambino.',
+				title: 'Il progetto pilota',
+				subtitle: 'Il test si definisce con le persone che useranno Linux',
+				body: 'Prima del passaggio generale, prepariamo una postazione Linux per il test. Concordiamo con te chi la usa, per quanto tempo e quali attività svolge, così chi userà Linux ogni giorno può trovare i problemi in anticipo.',
 				demo: {
 					label: 'Demo interattiva di una postazione KDE Plasma',
 					controls: 'Prova la postazione',
+					note: 'Anteprima illustrativa: finestre e coda di stampa sono simulate. La postazione pilota viene configurata per le attività e i dispositivi reali del tuo team.',
 					files: 'Apri i file',
 					browser: 'Apri il browser',
 					office: 'Scrivi un documento',
@@ -167,25 +198,56 @@ export const it = {
 					'Scrivania nera con quattro monitor, uno su un braccio rialzato, tastiera e mouse, e un PC tower con luci rosse sotto'
 			},
 			support: {
-				title: 'Manutenzione dopo il passaggio',
+				title: 'Assistenza',
 				subtitle: 'Registrata in inWD',
 				body: 'Dopo il passaggio ogni postazione viene registrata in inWD, il nostro servizio gestito, come avviene per un server. Una volta registrata, la aggiorniamo e risolviamo i problemi da remoto dal pannello inWD su console.inwd.org, senza che nessuno debba portarci le macchine.',
 				link: 'Scopri inWD',
 				imageAlt:
 					'Emblema inWD Tronco / Rack: un tronco spezzato con tre unità rack, rametti con foglie alle radici'
-			}
+			},
+			contactTitle: 'Pianifica il pilota',
+			contactBody: 'Scrivici quali programmi, account e dispositivi vuoi verificare su una postazione pilota.'
 		},
 		backup: {
 			title: 'Backup cifrati',
+			promiseTitle: 'Recupera una versione precedente',
+			promiseSubtitle: 'Backup cifrati, ripristinati e verificati ogni mese',
 			metaDescription:
 				'Backup cifrati con BorgBackup inclusi in inWD: cifrati prima di lasciare le tue macchine, open source, accessi decisi da te e un ripristino verificato ogni mese.',
 			subtitle: 'Parte di inWD',
 			description:
-				'Backup che lasciano i dati della tua azienda nelle tue mani: cifrati sulle tue macchine, conservati dove solo tu puoi leggerli e ripristinati regolarmente, così sai che funzionano.',
+				'BorgBackup cifra i dati sul tuo server prima che lascino la macchina. Decidi tu chi può leggere un backup o avviare un ripristino.',
+			detailsLabel: 'Backup cifrati, software open source, accessi concordati e ripristini mensili',
+			emailSubject: 'Backup%20cifrati%20e%20ripristino',
+			heroImageAlt: 'Illustrazione di uno schedario aperto e di una fattura recuperata con un segno di spunta',
 			imageAlt: 'Logo di BorgBackup',
 			imageCredit:
 				'Logo BorgBackup © The Borg Collective, licenza BSD 3-Clause, ricolorato da WEBDEPLOY™. WEBDEPLOY™ non è affiliata né approvata dal progetto BorgBackup.',
 			licenceLink: 'Licenza',
+			walkthrough: {
+				title: 'Esempio: recupera una fattura precedente',
+				steps: {
+					archive: {
+						title: 'Trova la copia precedente',
+						body: 'La copia precedente si trova in un archivio BorgBackup, cifrata prima che i dati lascino la tua macchina.'
+					},
+					restore: {
+						title: 'Ripristina la fattura',
+						body: "Una copia precedente viene ripristinata dall'archivio BorgBackup."
+					},
+					check: {
+						title: 'Apri e controlla il file',
+						body: 'Controlliamo il risultato del ripristino.'
+					}
+				}
+			},
+			cta: {
+				email: 'Parliamo dei backup',
+				example: 'Vedi l’esempio di ripristino',
+				closingTitle: 'Vuoi proteggere i dati della tua attività?',
+				closingBody:
+					'Raccontaci cosa vuoi proteggere. Ti spieghiamo come i backup cifrati e le verifiche mensili dei ripristini si integrano con inWD.'
+			},
 			sections: {
 				encrypted: {
 					title: 'Cifrati prima di lasciare le tue macchine',
@@ -203,9 +265,9 @@ export const it = {
 					body: 'Chi può leggere i tuoi backup e chi può avviare un ripristino lo decidiamo con te, lo mettiamo per iscritto e lo verifichiamo.'
 				},
 				restore: {
-					title: 'Un ripristino verificato ogni mese',
-					subtitle: 'Un backup conta quando si ripristina',
-					body: 'Ogni mese ripristiniamo dai tuoi backup e controlliamo il risultato, così sai che funzionano prima del giorno in cui ti servono.'
+					title: 'Un backup conta quando si ripristina',
+					subtitle: 'Controlliamo il risultato',
+					body: 'Ripristiniamo dai tuoi backup e controlliamo il risultato, così sai che funzionano prima del giorno in cui ti servono.'
 				}
 			},
 			inwd: {
@@ -215,15 +277,25 @@ export const it = {
 			}
 		},
 		consulting: {
+			headline: "Scegli il tuo prossimo strumento open source.",
+			lead: "Raccontaci quale attività vuoi migliorare. Ti aiutiamo a confrontare le alternative open source, a verificarne la compatibilità con i sistemi che usi e a decidere da dove iniziare.",
+			cta: "Parliamo del tuo progetto",
+			toolsTitle: "Open source nel lavoro di ogni giorno.",
+			toolsIntro: "Scopri nove strumenti che usiamo, raggruppati per attività.",
+			outcomesTitle: "Come possiamo aiutarti",
+			closing: "Quale strumento o attività vorresti cambiare?",
+			platform: "Sistemi e desktop",
+			workplace: "Lavoro quotidiano",
+			infrastructure: "Codice e connessioni",
 			title: 'Consulenza open source',
 			metaDescription:
 				'Consulenza open source di WEBDEPLOY: valutazione tecnologica, sviluppo su misura, coinvolgimento nelle comunità e conformità delle licenze.',
 			subtitle: 'Consulenza per adottare tecnologie open source e contribuire ai relativi progetti',
 			items: [
-				'Valutazione tecnologica — valuta alternative open source a soluzioni proprietarie',
-				'Sviluppo personalizzato — costruisci soluzioni usando framework e strumenti open source',
-				'Coinvolgimento della comunità — aiuta la tua organizzazione a contribuire ai progetti open source',
-				'Conformità delle licenze — assicura una corretta gestione delle licenze open source'
+				{ title: "Scegliere un’alternativa", body: "Confronta gli strumenti open source con i tuoi file, i tuoi flussi di lavoro e le integrazioni necessarie." },
+				{ title: "Collegare i sistemi", body: "Adatta uno strumento esistente o sviluppa l’integrazione mancante con framework open source." },
+				{ title: "Collaborare con i maintainer", body: "Trasforma una correzione locale in una segnalazione utile o in un contributo al progetto originale." },
+				{ title: "Capire le licenze", body: "Individua le licenze dei tuoi componenti e gli obblighi legati al loro utilizzo o alla loro distribuzione." }
 			]
 		}
 	},
@@ -762,7 +834,7 @@ export const it = {
 
 	// Iscrizione alla newsletter
 	newsletter: {
-		title: 'Newsletter WEBDEPLOY',
+		title: 'Iscrizione alla newsletter',
 		metaDescription:
 			'Scegli se ricevere via email notizie, avvisi o offerte sui servizi WEBDEPLOY.',
 		heading: 'Sogni la\nnetiquette?',

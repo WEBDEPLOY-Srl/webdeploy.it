@@ -80,6 +80,17 @@ steps:
         '
         E2E_BASE_URL=http://127.0.0.1:4173 npm run test:e2e
 
+  - name: theme-review-build
+    image: *browser
+    commands:
+      - cd themes
+      - npm ci --include=dev
+      - npm audit --audit-level=high
+      - npm run check
+      - npm run build
+      - npm run test:unit
+      - npm run test:e2e
+
   # Finish the service explicitly so the runner records nginx's real exit code.
   - name: stop-nginx
     image: *nginx

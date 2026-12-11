@@ -54,7 +54,6 @@ export function organization(site) {
 			{ '@type': 'ContactPoint', contactType: 'human resources', email: contact.careersEmail }
 		],
 		sameAs: [site.sourceUrl],
-		serviceType: [...site.services],
 		areaServed: { '@type': 'Country', name: site.areaServed }
 	};
 }

@@ -28,7 +28,6 @@ const site = {
 		phone: { href: '+1', display: '+1' }
 	},
 	address: { street: 'Street', postalCode: '1', locality: 'City', region: 'R', country: 'IT' },
-	services: ['Test'],
 	areaServed: 'Italy'
 };
 /** @type {import('../types.d.ts').SitePage[]} */

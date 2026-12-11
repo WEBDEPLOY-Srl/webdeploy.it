@@ -132,6 +132,14 @@ export const pages = [
 		description: 'security.metaDescription'
 	},
 	{
+		path: '/services',
+		file: 'services.html',
+		title: 'services.title',
+		description: 'services.metaDescription',
+		styles: ['pages/services'],
+		image: '/images/og/services.jpg'
+	},
+	{
 		path: '/services/backup',
 		file: 'services/backup.html',
 		title: 'services.backup.title',
@@ -154,15 +162,13 @@ export const pages = [
 	{
 		path: '/services/linux-workstations',
 		priorityImage: {
-			type: 'image/avif',
-			srcset: '/images/inwd-managed-480.avif 480w, /images/inwd-managed-672.avif 672w, /images/inwd-managed-760.avif 760w, /images/inwd-managed-1000.avif 1000w',
-			sizes: '(min-width: 30rem) 28rem, calc(100vw - 2rem)'
+			type: 'image/webp',
+			href: '/design-art/linux.webp'
 		},
-		modules: ['workstation'],
 		file: 'services/linux-workstations.html',
 		title: 'services.linux.title',
 		description: 'services.linux.metaDescription',
-		styles: ['components/workstation', 'pages/services-linux-workstations'],
+		styles: ['components/linux-section-nav', 'pages/services-linux-workstations', 'components/linux-field-photos'],
 		kind: 'service',
 		serviceType: 'Linux workstation migration',
 		image: '/images/og/linux.jpg'

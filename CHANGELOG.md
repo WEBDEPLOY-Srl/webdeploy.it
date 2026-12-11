@@ -7,6 +7,155 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-11
+
+### Changed
+
+- Publish the prerendered inWD design at canonical page URLs and keep the theme comparison in the local review workspace.
+
+## [2.5.9] - 2026-12-09
+
+### Changed
+
+- Simplify the Linux migration sections and display the lakeshore and Tower Bridge photographs in wider layouts.
+
+## [2.5.8] - 2026-12-09
+
+### Changed
+
+- Replace boxed panels on the Linux workstation page with lakeshore and Tower Bridge photographs, retaining the pilot details and acceptance checklist in both themes. Shorten section headings to fit on one line.
+
+### Changed
+
+- Punctuate the homepage lake caption with a single hyphen and a final period.
+
+## [2.5.7] - 2026-12-08
+
+### Changed
+
+- Align the Lago Santo caption beneath the photograph’s lower-right painted edge.
+
+## [2.5.6] - 2026-12-08
+
+### Changed
+
+- Move the lake photo another 10px closer to the inWD homepage title.
+
+## [2.5.5] - 2026-12-08
+
+### Changed
+
+- Tighten the inWD homepage headline-to-photo spacing by another 4px.
+
+## [2.5.4] - 2026-12-08
+
+### Changed
+
+- Bring the masked Lago Santo photograph closer to the inWD homepage headline.
+
+## [2.5.3] - 2026-12-08
+
+### Fixed
+
+- Keep Lago Santo visible behind the moving leaves and blend the photograph into the homepage with a watercolor-edge mask.
+- Remove the Centro Torri photograph and square decorations from Contacts, and reserve the Oslo bridge photograph for a future news article.
+
+## [2.5.2] - 2026-12-08
+
+### Changed
+
+- Feature Lago Santo Parmense behind the inWD homepage leaves, Elvebakken bru on the manifesto, and Centro Torri on the contacts page.
+
+## [2.5.1] - 2026-12-08
+
+### Changed
+
+- Place the inWD services summary link directly under the Services heading as a text link on desktop and mobile.
+
+## [2.5.0] - 2026-12-08
+
+### Changed
+
+- Publish a five-service overview at `/services` and link it from the Services submenu.
+- Replace the Linux migration page’s demo and pilot illustration with the inWD Tux artwork and present rollout guidance without numbering.
+
+## [2.4.0] - 2026-12-08
+
+### Changed
+
+- Restyle Linux workstation migration in both themes with a framed interactive demo, an illustrated pilot brief, and a connected rollout sequence.
+
+## [2.3.0] - 2026-12-08
+
+### Changed
+
+- Reorder and reflow the Linux workstation pilot, workflow checks, rollout steps and support sections across desktop and mobile.
+- Build the open-source consulting landing page around a grouped tool directory and a direct project enquiry.
+- Use the original responsive artwork on the WEBDEPLOY news and newsletter pages.
+- Match the inWD encrypted backups hero illustration to the archive icon on its homepage.
+
+## [2.2.6] - 2026-12-08
+
+### Changed
+
+- Display the original open-source tool logos on the WEBDEPLOY homepage, consulting page and encrypted backup page.
+
+## [2.2.5] - 2026-12-08
+
+### Changed
+
+- Extend the WEBDEPLOY theme’s pixel art to service illustrations, newsroom and newsletter images, tool logos, and demo frames. Preserve the company logo, homepage hero background and original article artwork for sharing.
+
+## [2.2.4] - 2026-12-08
+
+### Changed
+
+- Give the Managed Infrastructure homepage icon the same grid-aligned pixel treatment as the other two services.
+
+## [2.2.3] - 2026-12-08
+
+### Changed
+
+- Render the WEBDEPLOY homepage’s Linux and encrypted backup icons in their original colors, with one artwork pixel per background grid cell.
+
+## [2.2.2] - 2026-12-08
+
+### Changed
+
+- Frame the Linux Workstations and Encrypted Backups homepage illustrations as close-ups to match Managed Infrastructure.
+
+## [2.2.1] - 2026-12-08
+
+### Changed
+
+- Use the Linux and encrypted backup illustrations from the light homepage on the WEBDEPLOY homepage, with its cyan and magenta service-card treatment.
+
+## [2.2.0] - 2026-12-06
+
+### Changed
+
+- Redesign the encrypted backup and Linux workstation migration pages around a monthly restore and a one-workstation pilot. Both pages include a service-specific enquiry link in the light and dark designs.
+
+## [2.1.1] - 2026-12-06
+
+### Fixed
+
+- Serve a complete theme page at each canonical URL so visitors and search engines can read its content directly. The optional comparison and its panes remain available for review and are excluded from indexing.
+
+## [2.1.0] - 2026-12-06
+
+### Added
+
+- Add a review build with the light inWD and dark WEBDEPLOY designs, a draggable comparison on every page, and the animated workshop homepage.
+- Include the pinned Lighthouse runner manifests so contributors can reproduce the manual audit from a checkout.
+
+### Fixed
+
+- Redirect generated HTML filenames to their canonical URLs and return HTTP 404 for direct requests to the error page.
+- Keep the theme comparison and both panes out of search results when served by the review server.
+- Correct the organization and service metadata and remove the repeated brand name from the newsletter signup title.
+- Document the browser libraries used by the theme comparison and clarify the contributor preview instructions.
+
 ## [2.0.8] - 2026-11-26
 
 ### Fixed

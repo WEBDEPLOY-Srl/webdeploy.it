@@ -37,9 +37,9 @@ test('preserves the privacy and newsletter dictionaries', () => {
 		),
 		[
 			'39f8e57883879d475f92b65c1a02b9235bc14a0c2d1796209c11ce36779f58bd',
-			'4693fb0c223704a23a6e55d00c1f7db746482f18e169b5e6eec850d4c0bd80d3',
+			'1f7ef20c3e30f465361c8222e362f8923b80c2d4711e11da899055fda7989db8',
 			'42f20dfee96881845a9d8b1c349da45ceb4019d121f551a7ec135150ce82fd1e',
-		'466eae866144427e308e228a1e0d22188f4a03b16220f128975ae7d35001a8e4'
+		'f916f390eb0eb03a81ee248761c88a65f9a27a2c666c414b3aae5b49f9d18a14'
 		]
 	);
 });
@@ -56,6 +56,14 @@ test('the two list-specific consent statements stay verbatim across newsletter c
 	);
 });
 
+test('newsletter metadata adds the brand once without changing its visible heading', () => {
+	const page = pages.find((item) => item.path === '/newsletter');
+	assert.ok(page);
+	assert.equal(`${stringAt(en, page.title)} - ${site.name}`, 'Newsletter signup - WEBDEPLOY');
+	assert.equal(`${stringAt(it, page.title)} - ${site.name}`, 'Iscrizione alla newsletter - WEBDEPLOY');
+	assert.equal(stringAt(en, 'newsletter.heading'), 'Do you dream\nof netiquette?');
+});
+
 test('retains canonical sitemap coverage and the site, service and article data', () => {
 	assert.equal(site.url, new URL(site.url).origin);
 	const xml = sitemap(pages, site.url);
@@ -70,6 +78,7 @@ test('retains canonical sitemap coverage and the site, service and article data'
 		'/newsletter',
 		'/privacy',
 		'/security',
+		'/services',
 		'/services/backup',
 		'/services/consulting',
 		'/services/linux-workstations',

@@ -1,0 +1,66 @@
+/* SPDX-FileCopyrightText: 2026 WEBDEPLOY S.R.L.
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+.linux-nameplate {
+	display: flex;
+	align-items: center;
+	gap: .7rem;
+	width: fit-content;
+	margin-block: 0 .9rem;
+	color: var(--editorial-accent, var(--color-primary));
+	font: 600 .85rem/1.3 var(--font-mono, monospace);
+}
+
+.linux-nameplate span {
+	padding-block: .25rem;
+	border-block-end: 2px solid currentColor;
+}
+
+.linux-section-nav {
+	background: var(--editorial-ink, #101f2b);
+	color: #fff;
+	border-block: 1px solid rgb(130 171 190 / 38%);
+}
+
+.linux-section-nav__inner {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	max-width: 82rem;
+	margin-inline: auto;
+	padding-inline: clamp(1rem, 5vw, 4.5rem);
+}
+
+.linux-section-nav a {
+	display: flex;
+	min-height: 3.25rem;
+	align-items: center;
+	justify-content: space-between;
+	gap: .65rem;
+	padding: .65rem clamp(.6rem, 1.6vw, 1.4rem);
+	border-inline-start: 1px solid rgb(192 211 220 / 24%);
+	color: inherit;
+	text-decoration: none;
+	font-family: var(--font-mono, monospace);
+	font-size: clamp(.8rem, 1.2vw, .95rem);
+	line-height: 1.35;
+}
+
+.linux-section-nav a:last-child { border-inline-end: 1px solid rgb(192 211 220 / 24%); }
+.linux-section-nav a span { color: #b9e1dc; }
+.linux-section-nav a:hover { background: rgb(203 231 236 / 12%); }
+.linux-section-nav a:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+
+/* Concise section headings share a scale across the pilot, checks and closing CTA. */
+:is(.linux-page, .service-detail--linux) section[aria-labelledby] h2[id] {
+	max-width: none;
+	font-size: clamp(2rem, 3.8vw, 3.5rem);
+}
+
+.linux-page h2[id] { scroll-margin-block-start: 6rem; }
+
+@media (max-width: 40rem) {
+	.linux-section-nav__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.linux-section-nav a { min-height: 2.8rem; }
+	.linux-section-nav a:nth-child(-n+2) { border-bottom: 1px solid rgb(192 211 220 / 24%); }
+	.linux-section-nav a:nth-child(2) { border-inline-end: 1px solid rgb(192 211 220 / 24%); }
+}

@@ -31,27 +31,25 @@ test('kiosk views and system switching work from the keyboard', async ({ page })
 	await expect(demo.getByRole('button', { name: 'Opening hours' })).toBeVisible();
 });
 
-for (const path of ['/', '/services/linux-workstations']) {
-	test(`workstation launches apps and prints a label at ${path}`, async ({ page }) => {
-		await page.emulateMedia({ reducedMotion: 'reduce' });
-		await page.goto(path);
-		const demo = page.locator('.ws-demo');
-		for (const [app, title] of [
-			['files', 'Dolphin'],
-			['browser', 'Firefox'],
-			['office', 'LibreOffice Writer']
-		]) {
-			await demo.locator('button[data-app="' + app + '"]').click();
-			await expect(demo.locator('.desk .win__title')).toHaveText(title);
-		}
-		await demo.locator('[data-print]').click();
-		await demo.locator('[data-print]').click();
-		await expect(demo.locator('.queue [data-test-label]')).toHaveCount(1);
-		await expect(demo.getByRole('status')).not.toBeEmpty();
-		await page.setViewportSize({ width: 390, height: 844 });
-		await expect(demo.locator('.ws-demo__stage')).toBeVisible();
-	});
-}
+test('homepage workstation launches apps and prints a label', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/');
+	const demo = page.locator('.ws-demo');
+	for (const [app, title] of [
+		['files', 'Dolphin'],
+		['browser', 'Firefox'],
+		['office', 'LibreOffice Writer']
+	]) {
+		await demo.locator('button[data-app="' + app + '"]').click();
+		await expect(demo.locator('.desk .win__title')).toHaveText(title);
+	}
+	await demo.locator('[data-print]').click();
+	await demo.locator('[data-print]').click();
+	await expect(demo.locator('.queue [data-test-label]')).toHaveCount(1);
+	await expect(demo.getByRole('status')).not.toBeEmpty();
+	await page.setViewportSize({ width: 390, height: 844 });
+	await expect(demo.locator('.ws-demo__stage')).toBeVisible();
+});
 
 test('the map waits for proximity, then opens the attributed marker', async ({ page, traffic }) => {
 	await page.setViewportSize({ width: 390, height: 400 });
@@ -123,10 +121,11 @@ test.describe('HTML without JavaScript', () => {
 	test.use({ javaScriptEnabled: false });
 	test('static demos and mobile navigation work without script controls or a sticky header', async ({ page }) => {
 		await page.setViewportSize({ width: 390, height: 844 });
-		for (const path of ['/', '/services/linux-workstations', '/totem']) {
+		for (const path of ['/', '/totem']) {
 			await page.goto(path);
 			await expect(page.locator('.site-header')).toHaveCSS('position', 'relative');
 			await expect(page.locator('.fallback-nav a[href="/contacts"]')).toBeVisible();
+			await expect(page.locator('.fallback-nav a[href="/services"]')).toHaveText('All services summary');
 			const demo = page.locator(path === '/totem' ? '.kiosk-demo' : '.ws-demo');
 			await expect(demo).toBeVisible();
 			await expect(demo.locator('button:visible')).toHaveCount(0);
@@ -249,7 +248,7 @@ test('small phone demos expose readable controls and results', async ({ page }) 
 	await expect(back).toHaveCSS('min-block-size', '44px');
 	expect(box && Math.round(box.width) >= 44 && Math.round(box.height) >= 44).toBe(true);
 	await expect(back).toHaveCSS('font-size', '14px');
-	await page.goto('/services/linux-workstations');
+	await page.goto('/');
 	const demo = page.locator('.ws-demo');
 	await demo.locator('[data-app="files"]').click();
 	const status = demo.getByRole('status');

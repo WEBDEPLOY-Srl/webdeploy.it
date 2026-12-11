@@ -22,6 +22,38 @@ test('the production sitemap is well-formed XML and lists the expected canonical
 	expect(parsed.namespace).toBe('http://www.sitemaps.org/schemas/sitemap/0.9');
 	expect(parsed.locations).toEqual(sitemapPaths().map((path) => 'https://webdeploy.it' + path));
 });
+test('redirects generated HTML filenames to clean URLs and preserves query strings', async ({ request }) => {
+	for (const [source, target] of [
+		['/index.html?source=seo', '/?source=seo'],
+		['/index?source=seo', '/?source=seo'],
+		['/index/?source=seo', '/?source=seo'],
+		['/news.html?source=seo', '/news?source=seo'],
+		['/news/fosdem-2026.html?source=seo', '/news/fosdem-2026?source=seo']
+	]) {
+		const response = await request.get(source, { maxRedirects: 0 });
+		expect(response.status()).toBe(301);
+		expect(response.headers().location).toBe(target);
+	}
+	const encoded = await request.get('/%6Eews.html?source=seo', { maxRedirects: 0 });
+	expect(encoded.status()).toBe(301);
+	expect(encoded.headers().location).toBe('/news?source=seo');
+	for (const path of ['/missing.html?source=seo', '/NEWS.html?source=seo', '/%2F%2Fevil.html']) {
+		const response = await request.get(path, { maxRedirects: 0 });
+		expect(response.status()).toBe(404);
+	}
+});
+test('direct error-document URLs keep a truthful 404 status', async ({ page }) => {
+	for (const path of ['/404', '/404/', '/404.html']) {
+		const response = await page.goto(path);
+		expect(response?.status()).toBe(404);
+		await expect(page.locator('.error-message')).toHaveText("The page you're looking for doesn't exist or has been moved.");
+	}
+});
+test('newsletter metadata title names the signup page without repeating the brand', async ({ page }) => {
+	await page.goto('/newsletter');
+	await expect(page).toHaveTitle('Newsletter signup - WEBDEPLOY');
+	await expect(page.locator('h1')).toHaveText('Do you dream of netiquette?');
+});
 for (const path of paths) {
 	test.describe(path, () => {
 		test.beforeEach(async ({ page }) => {

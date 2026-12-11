@@ -6,6 +6,7 @@
 export const en = {
 	// Navigation
 	nav: {
+		allServicesSummary: "All services summary",
 		products: 'Products',
 		kiosk: 'inWD™ Kiosk',
 		news: 'News',
@@ -104,10 +105,39 @@ export const en = {
 
 	// Service pages
 	services: {
+		title: "Services",
+		metaDescription: "Open source services from WEBDEPLOY: managed infrastructure, encrypted backups, Linux workstation migration, interactive kiosks, and technical consulting.",
+		heading: "Five ways we work with you",
+		intro: "Each service runs on open source software you can inspect. Pick one to see how it works.",
+		enquiry: "Discuss your project",
+		enquiryTitle: "Which service fits your project?",
 		cards: {
+			linux: {
+				title: "Linux Workstation Migration",
+				summary: "We move your workstations from Windows to Linux after checking, with you, that every program and every device your team uses still works.",
+				cta: "How a migration works"
+			},
+			inwd: {
+				title: "inWD™ Managed Infrastructure",
+				summary: "Servers managed as code, with a Git history for every change. inWD has its own site with all the details.",
+				cta: "Visit inwd.org"
+			},
+			backup: {
+				title: "Encrypted Backups",
+				summary: "BorgBackup backups, encrypted on your machines before they leave, with a restore tested every month.",
+				cta: "How backups work"
+			},
+			kiosk: {
+				title: "inWD™ Kiosk",
+				summary: "Kiosks for shops, clinics, schools and public spaces, running Linux and the interface you need.",
+				cta: "See the kiosk"
+			},
 			consulting: {
-				toolsLabel: 'Open source tools we run every day'
-			}
+				title: "Open Source Consulting",
+				summary: "Advice on open source alternatives, custom development, contributing back, and licence compliance.",
+				cta: "Explore consulting",
+				toolsLabel: "Open source tools we run every day"
+			},
 		},
 		linux: {
 			title: 'Linux Workstation Migration',
@@ -115,41 +145,42 @@ export const en = {
 				'How WEBDEPLOY moves workstations from Windows to Linux: software and device lists agreed with you, agreed tests, a test workstation, then inWD management.',
 			imageAlt:
 				'inWD Managed Host emblem: a three-unit server rack with status lights, overgrown with leaves and foliage',
-			subtitle: 'From Windows to Linux, checked before anyone switches',
+			photos: {
+				lakeshoreAlt: 'Weathered wood beside a still lake.',
+				bridgeAlt: 'Tower Bridge illuminated above the Thames at night.'
+			},
+			sectionNav: {
+				label: 'On this page',
+				scope: 'Pilot scope',
+				checks: 'Workday checks',
+				rollout: 'Rollout',
+				support: 'Ongoing support'
+			},
+			heroHeadline: { first: 'Move to Linux.', second: 'Start with one desk.' },
+			subtitle: 'Check a real workday on one Linux workstation before your team switches.',
 			description:
-				'A migration works only if everything your team uses still works on the day they switch. So before any machine changes, we agree with you what has to work and how we will prove it.',
+				'We map the software, accounts and devices your team depends on, agree how to test each one, then use a pilot workstation to find gaps before rollout.',
+			pilotCta: 'Email us about a pilot',
+			seeChecks: 'See what we test',
+			emailSubject: 'Linux%20workstation%20pilot',
 			inventory: {
-				title: 'Every program and every device, listed',
-				subtitle: 'Nothing left to find out later',
-				body: 'Together with you we write two lists: a software bill of materials (SBoM) with every program your team uses, and a bill of materials for peripherals such as printers, scanners, label printers, card readers and signature pads. For each item we find the Linux version, a replacement, or a way to keep it running.',
-				examplesLabel: 'Example entries',
-				examples: [
-					{ item: 'Office documents', result: 'LibreOffice, tested on your own files' },
-					{ item: 'Email and calendar', result: 'Thunderbird, with your existing accounts' },
-					{ item: 'Web applications', result: 'Firefox, every login checked' },
-					{ item: 'Label printer', result: 'Linux driver, test labels printed' },
-					{ item: 'Card reader', result: 'Tested with the services that use it' }
-				],
-				examplesNote: 'Your own lists are written with you, item by item.'
+				title: 'Workday checks',
+				subtitle: 'Each everyday job becomes a check with a visible result',
+				body: 'We list the software and peripherals your team uses, then agree the pass condition for each. If something lacks a Linux version, we find a replacement or a way to keep it running.',
 			},
 			testing: {
-				title: 'Tests agreed with you',
-				subtitle: 'Ready means the test passed',
-				body: 'For every item on both lists we define with you the test it has to pass. An item is ready when its test passes, not when we say so.',
-				points: [
-					'Printing a real invoice on your printer',
-					'Scanning to the shared folder',
-					"Opening last year's files and templates",
-					'Signing in to the web services you use every day'
-				]
+				title: 'Before rollout',
+				subtitle: 'Ready means the agreed test passed',
+				body: 'Review the results with the people who will use Linux. For anything that does not pass, agree a Linux version, replacement or workable way to keep using it.',
 			},
 			testMachine: {
-				title: 'A workstation to try first',
-				subtitle: 'Problems found by one person, not by everyone',
-				body: 'Before the switch you get a Linux workstation to work on. Who uses it, for how long and for which tasks is agreed with you, so the people who will use Linux every day find problems before everyone moves.',
+				title: 'Pilot scope',
+				subtitle: 'The pilot is scoped with the people who will use it',
+				body: 'Before the wider switch, one Linux workstation is set up for testing. You agree with us who uses it, for how long and which tasks they cover, so the people who will use Linux every day can spot problems early.',
 				demo: {
 					label: 'Interactive KDE Plasma workstation demo',
 					controls: 'Try the workstation',
+					note: "Illustrative preview: app windows and the print queue are simulated. A pilot workstation is configured around your team's real devices and tasks.",
 					files: 'Open files',
 					browser: 'Open browser',
 					office: 'Write a document',
@@ -167,25 +198,56 @@ export const en = {
 					'Black desk with four monitors, one on a raised arm, a keyboard and mouse, and a tower PC glowing red underneath'
 			},
 			support: {
-				title: 'Maintained after the switch',
+				title: 'Ongoing support',
 				subtitle: 'Enrolled in inWD',
 				body: 'After the switch each workstation is enrolled in inWD, our managed service, the same way a server is. Once enrolled, we keep it updated and fix problems remotely from the inWD panel at console.inwd.org, so nobody has to bring machines to us.',
 				link: 'About inWD',
 				imageAlt:
 					'inWD Trunk / Rack emblem: a broken tree trunk with three server rack units, leafy sprigs at its roots'
-			}
+			},
+			contactTitle: 'Plan your pilot',
+			contactBody: 'Tell us which programs, accounts and devices you need to check on a pilot workstation.'
 		},
 		backup: {
 			title: 'Encrypted Backups',
+			promiseTitle: 'Get an earlier file back',
+			promiseSubtitle: 'Encrypted backups, restored and checked each month',
 			metaDescription:
 				'Encrypted BorgBackup backups as part of inWD: encrypted before they leave your machines, open source, access you decide, and a restore tested every month.',
 			subtitle: 'Part of inWD',
 			description:
-				'Backups that keep your business data in your hands: encrypted on your own machines, stored where only you can read them, and restored on schedule so you know they work.',
+				'BorgBackup encrypts your data on your server before it leaves. You decide who can read a backup or start a restore.',
+			detailsLabel: 'Encrypted backups, open software, agreed access and monthly restore checks',
+			emailSubject: 'Encrypted%20backup%20and%20restore',
+			heroImageAlt: 'Illustration of an open archive drawer and a recovered invoice with a check mark',
 			imageAlt: 'BorgBackup logo',
 			imageCredit:
 				'BorgBackup logo © The Borg Collective, BSD 3-Clause licence, recoloured by WEBDEPLOY™. WEBDEPLOY™ is not affiliated with or endorsed by the BorgBackup project.',
 			licenceLink: 'Licence',
+			walkthrough: {
+				title: 'Example: recover an earlier invoice',
+				steps: {
+					archive: {
+						title: 'Find the earlier copy',
+						body: 'The previous copy is in a BorgBackup archive, encrypted before your data leaves your machine.'
+					},
+					restore: {
+						title: 'Restore the invoice',
+						body: 'An earlier copy is restored from the BorgBackup archive.'
+					},
+					check: {
+						title: 'Open and check it',
+						body: 'We check the restored result.'
+					}
+				}
+			},
+			cta: {
+				email: 'Discuss a backup plan',
+				example: 'See the restore example',
+				closingTitle: 'Need to protect business data?',
+				closingBody:
+					'Tell us what you need to protect. We can explain how encrypted backups and monthly restore checks fit into inWD.'
+			},
 			sections: {
 				encrypted: {
 					title: 'Encrypted before it leaves your machines',
@@ -203,9 +265,9 @@ export const en = {
 					body: 'Who can read your backups and who can start a restore is decided with you, written down, and reviewed.'
 				},
 				restore: {
-					title: 'A restore tested every month',
-					subtitle: 'A backup counts once it restores',
-					body: 'Every month we restore from your backups and check the result, so you know they work before the day you need them.'
+					title: 'A backup counts once it restores',
+					subtitle: 'Check the restored result',
+					body: 'We restore from your backups and check the result, so you know they work before the day you need them.'
 				}
 			},
 			inwd: {
@@ -215,15 +277,25 @@ export const en = {
 			}
 		},
 		consulting: {
+			headline: "Choose your next open source tool.",
+			lead: "Bring us the workflow you want to improve. We’ll help you compare open source options, check how they fit the systems you already run, and decide what to try first.",
+			cta: "Discuss your project",
+			toolsTitle: "Open source in daily use.",
+			toolsIntro: "Explore nine tools we work with, grouped by the job they do.",
+			outcomesTitle: "Where we can help",
+			closing: "Which tool or workflow are you looking to change?",
+			platform: "Systems & desktops",
+			workplace: "Everyday work",
+			infrastructure: "Code & connectivity",
 			title: 'Open Source Consulting',
 			metaDescription:
 				'Open source consulting from WEBDEPLOY: technology assessment, custom development, community engagement and licence compliance.',
 			subtitle: 'Expert guidance for adopting and contributing to open source technologies',
 			items: [
-				'Technology Assessment - Evaluate open source alternatives to proprietary solutions',
-				'Custom Development - Build solutions using open source frameworks and tools',
-				'Community Engagement - Help your organization contribute back to open source projects',
-				'License Compliance - Ensure proper open source license management'
+				{ title: "Choose a replacement", body: "Compare open source candidates against your files, workflows and integration needs." },
+				{ title: "Connect the pieces", body: "Adapt an existing tool or build the missing integration with open source frameworks." },
+				{ title: "Work with maintainers", body: "Turn a local fix into a useful issue or contribution to the upstream project." },
+				{ title: "Understand the licences", body: "Identify the licences in your stack and the obligations that come with using or distributing it." }
 			]
 		}
 	},
@@ -758,7 +830,7 @@ export const en = {
 
 	// Newsletter signup
 	newsletter: {
-		title: 'WEBDEPLOY newsletter',
+		title: 'Newsletter signup',
 		metaDescription: 'Choose whether to receive news, notices or offers about WEBDEPLOY services by email.',
 		heading: 'Do you dream\nof netiquette?',
 		intro: 'Security advisories, open source event reports, and whatever else in computing catches my curiosity.\n- zbolo.',
