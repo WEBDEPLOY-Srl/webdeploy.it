@@ -91,7 +91,7 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" type="image/png" href="/wd-wordmark.png" />
+	<link rel="icon" type="image/png" href="/favicon.png" />
 
 	<!-- Preload critical fonts for faster LCP (self-hosted) -->
 	<link

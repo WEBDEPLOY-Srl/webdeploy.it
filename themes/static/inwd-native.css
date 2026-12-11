@@ -1,0 +1,12 @@
+/* SPDX-FileCopyrightText: 2026 WEBDEPLOY S.R.L.
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+@font-face { font-family: 'IBM Plex Sans'; src: url('/fonts/ibm-plex-sans-regular.woff2'); font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('/fonts/ibm-plex-mono-regular.woff2'); font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('/fonts/cormorant-garamond-roman.woff2'); font-weight: 300 700; font-display: swap; }
+html, body { color-scheme: light; background: #fff; }
+.home-preview :is(.confirmed-card, .reading-card, .consent-panel) { background: var(--home-soft); border-color: var(--home-rule); color: var(--home-ink); }
+.home-preview :is(.policy-heading, .policy-intro, .policy-item, .policy-paragraph, .policy-note, .confirmed-card h1, .confirmed-card p, .consent-copy, .newsletter-choice__body, .newsletter-lists legend, .email-field label, .email-field input, .newsletter-followup summary, .newsletter-followup ul, .newsletter-status) { color: var(--home-ink); }
+.home-preview .newsletter-submit { background: var(--home-accent); color: white; }
+.home-preview .newsletter-submit:hover:enabled { background: #743935; }
+.home-preview .form-error { color: #96352b; }

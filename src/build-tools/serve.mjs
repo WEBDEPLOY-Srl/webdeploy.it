@@ -83,15 +83,7 @@ export function previewServer({ root, upstream }) {
 				return;
 			}
 			if ((!pathname.endsWith('/') || pathname === '/') && short !== '404' && short !== '404.html') {
-				const view = url.searchParams.get('__wd_pane');
-				if (view === 'day' || view === 'night' || url.searchParams.get('compare') === '1') res.setHeader('X-Robots-Tag', 'noindex, follow');
-				if (view === 'day' && ['newsletter', 'newsletter/confirmed', 'security'].includes(short) && await isFile(within(root, '_panes/day/index.html'))) {
-					res.writeHead(302, {location: '/' + url.search});
-					res.end();
-					return;
-				}
 				const candidates = short ? [short, short + '.html'] : ['index.html'];
-				if (view === 'day' || view === 'night') candidates.unshift('_panes/' + view + '/' + (short || 'index') + '.html');
 				for (const name of candidates) {
 					const path = within(root, name);
 					if (!(await isFile(path))) continue;

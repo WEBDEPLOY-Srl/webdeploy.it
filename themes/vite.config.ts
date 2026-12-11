@@ -4,12 +4,10 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
-import { nightPreviewPlugin } from './night-preview.ts';
 
 export default defineConfig({
 	resolve: { alias: { $lib: fileURLToPath(new URL('./src/lib', import.meta.url)) } },
 	plugins: [
-		process.env.INWD_PUBLIC !== '1' && nightPreviewPlugin(),
 		sveltekit({
 			preprocess: vitePreprocess(),
 			adapter: adapter({ pages: 'build', assets: 'build', strict: true }),
