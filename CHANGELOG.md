@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.7.4] - 2026-12-11
+
+### Fixed
+
+- Show the homepage service postcards in landscape format on mobile, with their textured, perforated print mats above the captions.
+
+## [2.7.3] - 2026-12-11
+
+### Fixed
+
+- Remove the rectangular frame from the mobile homepage photograph and retain its painted edge and title spacing.
+
+## [2.7.2] - 2026-12-11
+
+### Fixed
+
+- Space the homepage photograph below the heading and give it a visible postcard border in the stacked mobile layout.
+
 ## [2.7.1] - 2026-12-11
 
 ### Changed

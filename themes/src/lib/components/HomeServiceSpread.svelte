@@ -99,11 +99,9 @@
 	@media (max-width:48rem) {
 		.collection__prints {display:block;margin-top:1.55rem;}
 		.print + .print {border-top:1px solid #d0ccbf;}
-		.print__link {grid-template: auto / minmax(0,.83fr) minmax(0,1.17fr);gap:clamp(.9rem,4vw,1.8rem);align-items:center;padding-block:1.45rem;}
-		.print__mount {padding:0 .2rem;}
-		.print__mat {--mat-edge:.65rem;}
-		.print__art {aspect-ratio:.94;}
-		.print__art img {padding:.2rem;}
+		.print__link {gap:1rem; padding-block:1.45rem;}
+		.print__mount {width:min(100%, 24rem); margin-inline:auto; padding:.5rem .75rem;}
+		.print__mat {--mat-edge:clamp(.9rem, 4vw, 1.25rem);}
 		.print__caption {padding:0;}
 		h3 {font-size:clamp(1.72rem,5.7vw,2.5rem);}
 		.print__caption p {font-size:.92rem;line-height:1.42;margin:.5rem 0 .75rem;}

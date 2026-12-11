@@ -263,7 +263,7 @@
 	.opening__actions a:focus-visible {outline:2px solid #256b78;outline-offset:3px;}
 	@media(max-width: 50rem) {
 		.opening__canvas {grid-template: 'heading' auto 'photo' auto 'copy' auto / minmax(0, 1fr); gap:1.1rem; padding:clamp(1.4rem, 5vw, 3rem) clamp(1rem, 5vw, 2rem) 2.5rem;}
-		.opening h1 {font-size:clamp(3.9rem, 14vw, 6rem); line-height:.85; max-width:12ch;}
+		.opening h1 {margin-block-end:0; font-size:clamp(3.9rem, 14vw, 6rem); line-height:.85; max-width:12ch;}
 		.opening__copy {width:min(100%, 31rem); margin:0; padding:0;}
 		.opening__intro {margin:.6rem 0 .8rem;}
 	}
