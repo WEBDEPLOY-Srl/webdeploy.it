@@ -21,7 +21,7 @@ local Leaflet with OpenStreetMap tiles.
 
 ## Review the light and dark designs
 
-The `themes/` workspace serves the light design directly at each page URL, with the dark design on routes available only in that theme. Search engines and visitors without JavaScript receive the page heading, copy and links in the HTML. Select **Compare themes** to open both designs side by side. Drag the divider or use its arrow keys to adjust the split. The comparison and its individual panes send a `noindex` directive.
+The `themes/` workspace serves the light design directly at each page URL, with the dark design on routes available only in that theme. Search engines and visitors without JavaScript receive the page heading, copy and links in the HTML. With JavaScript enabled, both designs open automatically. Drag the divider or use its arrow keys to adjust the split. The individual pane documents are excluded from indexing.
 
 Run these commands from the repository root.
 
@@ -34,7 +34,7 @@ npm run preview -- --host 127.0.0.1 --port 4389
 
 Open [the local site](http://127.0.0.1:4389/) or [the theme comparison](http://127.0.0.1:4389/?compare=1). For live edits to the light SvelteKit application, run `npm run dev`. The review build prepares the dark pages from the vanilla sources with the design changes in `themes/night/`. Run `npm run check` for TypeScript and Svelte diagnostics. The browser suite runs with `npm run test:e2e` after a build and installation of the configured Playwright browsers.
 
-The theme server uses Vite to serve the light build, the dark-only pages and the comparison. Deployments of this workspace need that routing and both builds to serve every URL in its sitemap. The production nginx image publishes the prerendered inWD pages over the vanilla build, which supplies the newsletter, security and error pages. Theme comparison is available only in the review workspace.
+The theme server uses Vite to serve the light build, the dark-only pages and the comparison. Deployments of this workspace need that routing and both builds to serve every URL in its sitemap. The production nginx image publishes the prerendered inWD pages over the vanilla build, which supplies the newsletter, security and error pages. The production build serves the same draggable split at the canonical URL.
 
 ## Build and preview
 

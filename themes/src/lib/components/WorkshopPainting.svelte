@@ -159,7 +159,6 @@
 			alt="A person stands on a stone jetty facing the lake and its forested shore." fetchpriority="high" />
 		<canvas bind:this={canvas} aria-hidden="true" hidden></canvas>
 	</div>
-	<figcaption>- Lago Santo Parmense.</figcaption>
 </figure>
 
 <style>
@@ -188,10 +187,4 @@
 		inset: 0;
 	}
 	canvas[hidden] { display: none; }
-	figcaption {
-		margin: .2rem 5% 0;
-		text-align: end;
-		color: #435a68;
-		font: italic 500 clamp(1rem, 1.25vw, 1.2rem)/1.25 'Cormorant Garamond', Georgia, serif;
-	}
 </style>
